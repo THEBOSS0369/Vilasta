@@ -1,126 +1,117 @@
 "use client";
 
-import Link from "next/link";
-import PropertyCard, { type PropertyData } from "./PropertyCard";
-import { ArrowRight } from "lucide-react";
-
-const properties: PropertyData[] = [
-  {
-    id: "skyline-penthouse",
-    title: "Skyline Penthouse — Bandra West",
-    location: "Bandra West, Mumbai",
-    price: "₹12.5 Cr",
-    beds: 4,
-    baths: 5,
-    sqft: "4,200 sq.ft",
-    type: "Penthouse",
-    tag: "Exclusive",
-    gradient:
-      "linear-gradient(135deg, #1a2a4a 0%, #2d1b69 50%, #0a192f 100%)",
-  },
-  {
-    id: "green-valley-villa",
-    title: "Green Valley Estate — Jubilee Hills",
-    location: "Jubilee Hills, Hyderabad",
-    price: "₹8.8 Cr",
-    beds: 5,
-    baths: 6,
-    sqft: "6,500 sq.ft",
-    type: "Villa",
-    tag: "Trending",
-    gradient:
-      "linear-gradient(135deg, #1a3a2a 0%, #0d4a30 50%, #0a1f15 100%)",
-  },
-  {
-    id: "heritage-manor",
-    title: "Heritage Manor — Koregaon Park",
-    location: "Koregaon Park, Pune",
-    price: "₹6.2 Cr",
-    beds: 4,
-    baths: 4,
-    sqft: "3,800 sq.ft",
-    type: "Villa",
-    gradient:
-      "linear-gradient(135deg, #3a2a0a 0%, #5c3d0a 50%, #1f1508 100%)",
-  },
-  {
-    id: "urban-loft-dlf",
-    title: "Urban Loft — DLF Cyber City",
-    location: "DLF Phase 2, Gurugram",
-    price: "₹4.5 Cr",
-    beds: 3,
-    baths: 3,
-    sqft: "2,200 sq.ft",
-    type: "Apartment",
-    tag: "New",
-    gradient:
-      "linear-gradient(135deg, #1a1a3a 0%, #0d0d4a 50%, #080815 100%)",
-  },
-  {
-    id: "coastal-retreat",
-    title: "Coastal Retreat — Candolim",
-    location: "Candolim, Goa",
-    price: "₹3.9 Cr",
-    beds: 3,
-    baths: 3,
-    sqft: "2,800 sq.ft",
-    type: "Villa",
-    gradient:
-      "linear-gradient(135deg, #0a2a3a 0%, #0d3a4a 40%, #0a1520 100%)",
-  },
-  {
-    id: "golden-residency",
-    title: "Golden Residency — Whitefield",
-    location: "Whitefield, Bengaluru",
-    price: "₹5.1 Cr",
-    beds: 4,
-    baths: 4,
-    sqft: "3,100 sq.ft",
-    type: "Apartment",
-    gradient:
-      "linear-gradient(135deg, #2a1a0a 0%, #3d2808 50%, #160f04 100%)",
-  },
-];
+import { ArrowRight, ArrowLeft } from "lucide-react";
 
 export default function FeaturedProperties() {
+  const tabs = ["Best Selling", "Villas", "Houses", "Apartments", "Resorts"];
+
   return (
-    <section
-      id="properties"
-      className="py-24 px-6 lg:px-10"
-      style={{ background: "var(--home-bg-2)" }}
-    >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div>
-            <p
-              className="text-xs font-semibold tracking-widest uppercase mb-3"
-              style={{ color: "var(--home-gold)" }}
-            >
-              ✦ Curated Selection
-            </p>
-            <h2
-              className="text-4xl md:text-5xl font-bold"
-              style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-            >
-              Featured
-              <br />
-              <span className="gold-text italic">Properties</span>
-            </h2>
-          </div>
-          <Link
-            href="/properties"
-            className="btn-gold-outline px-6 py-3 rounded-xl text-sm flex items-center gap-2 self-start md:self-auto"
-          >
-            View All <ArrowRight size={14} />
-          </Link>
+    <section className="py-24 px-6 lg:px-10 bg-white">
+      <div className="max-w-6xl mx-auto">
+        
+        {/* Header Content */}
+        <div className="text-center mb-10">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+            Explore Our Property
+          </h2>
+          <p className="text-gray-400 text-sm max-w-lg mx-auto">
+            Here you can explore our properties, villas, apartments and resorts perfectly matched to your lifestyle.
+          </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {properties.map((property) => (
-            <PropertyCard key={property.id} property={property} />
-          ))}
+        {/* Filters and Controls */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
+          
+          {/* Tabs */}
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <span className="flex gap-1.5 mr-4 opacity-50">
+              <span className="w-1.5 h-1.5 rounded-full bg-gray-400 block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gray-400 block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gray-400 block" />
+            </span>
+            {tabs.map((tab, i) => (
+              <button
+                key={tab}
+                className={`text-xs font-semibold px-5 py-2.5 rounded-full border transition-colors ${
+                  i === 0
+                    ? "border-gray-200 bg-white text-gray-900 shadow-sm"
+                    : "border-transparent text-gray-400 hover:text-gray-900 hover:bg-gray-50"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center gap-3">
+            <button className="btn-gold px-6 py-2.5 text-xs rounded-full">
+              See All
+            </button>
+            <div className="flex items-center gap-1.5">
+              <button className="w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 text-gray-400 hover:text-gray-900 hover:border-gray-300 transition-colors">
+                <ArrowLeft size={14} />
+              </button>
+              <button className="w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 text-gray-400 hover:text-gray-900 hover:border-gray-300 transition-colors">
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Card 1: Special Dark Card */}
+          <div className="bg-[#111827] rounded-[32px] p-4 flex flex-col group cursor-pointer">
+            <div className="w-full h-64 rounded-[24px] overflow-hidden mb-5">
+              <img 
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                alt="Serenity Creek Property" 
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="px-3 pb-3">
+              <h3 className="text-xl font-bold text-white mb-2">Serenity Creek Property</h3>
+              <p className="text-xs text-gray-400 mb-6">Mumbai, India</p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Buy For</p>
+                  <p className="text-lg font-bold text-white">₹8.5 Cr</p>
+                </div>
+                <button className="btn-gold px-6 py-2.5 text-xs rounded-full">
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Image Overlays */}
+          <div className="rounded-[32px] overflow-hidden relative group cursor-pointer h-[420px]">
+            <img 
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+              alt="Coastal Breeze Estate" 
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+              <h3 className="text-2xl font-bold text-white mb-2">Coastal Breeze Estate</h3>
+              <p className="text-sm text-gray-300">Goa, India</p>
+            </div>
+          </div>
+
+          {/* Card 3: Image Overlays */}
+          <div className="rounded-[32px] overflow-hidden relative group cursor-pointer h-[420px]">
+            <img 
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+              alt="Timber Wolf Cabin" 
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+              <h3 className="text-2xl font-bold text-white mb-2">Timber Wolf Cabin</h3>
+              <p className="text-sm text-gray-300">Pune, India</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

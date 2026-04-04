@@ -1,26 +1,27 @@
-import type { Metadata } from "next";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HeroSection from "@/components/home/HeroSection";
-import FeaturedProperties from "@/components/home/FeaturedProperties";
+import AboutIntroSection from "@/components/home/AboutIntroSection";
 import StatsSection from "@/components/home/StatsSection";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
+import FeaturedProperties from "@/components/home/FeaturedProperties";
+import ServicesSection from "@/components/home/ServicesSection";
+import VideoTourSection from "@/components/home/VideoTourSection";
+import FAQSection from "@/components/home/FAQSection";
+import ContactFormSection from "@/components/home/ContactFormSection";
 import CTASection from "@/components/home/CTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 
-export const metadata: Metadata = {
-  title: "Vilasta | India's Premier Luxury Real Estate Platform",
-  description:
-    "Discover exclusive luxury properties across India's most prestigious cities. Villas, penthouses, apartments — curated by Vilasta's expert agents.",
-};
-
-export default function HomePage() {
+export default function Home() {
   return (
-    <main className="home-page">
+    <main className="home-page min-h-screen">
       <HomeNavbar />
       <HeroSection />
-      <FeaturedProperties />
+      <AboutIntroSection />
       <StatsSection />
-      <TestimonialsSection />
+      <FeaturedProperties />
+      <ServicesSection />
+      <VideoTourSection />
+      <FAQSection />
+      <ContactFormSection />
       <CTASection />
       <HomeFooter />
     </main>

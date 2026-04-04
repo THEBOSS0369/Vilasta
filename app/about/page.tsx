@@ -177,18 +177,10 @@ export default function AboutPage() {
             {values.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="p-8 rounded-2xl transition-all duration-300"
+                className="p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(201,150,44,0.35)]"
                 style={{
                   background: "var(--home-surface)",
                   border: "1px solid var(--home-border)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,150,44,0.35)";
-                  (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,150,44,0.15)";
-                  (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
                 }}
               >
                 <div
