@@ -143,7 +143,7 @@ export default function PropertiesBrowser() {
   }, [activeType, activeCategory, activeLocation, activePrice]);
 
   return (
-    <section className="pt-32 pb-24 bg-white">
+    <section className="pt-40 pb-24 bg-white">
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Top Header */}
