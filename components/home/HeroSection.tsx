@@ -4,20 +4,18 @@ import { MapPin, Home, DollarSign, Bed, Search } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative w-full h-[100vh] min-h-[700px] flex flex-col items-center justify-start pt-36 md:pt-48 pb-20 mb-16 md:mb-20 overflow-hidden">
-      {/* Background Image (Full Cover, perfectly centered) */}
-      <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-        <img
-          src="/images/Hero.png"
-          alt="Modern luxury homes"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Subtle overlay to ensure text legibility */}
-        <div className="absolute inset-0 bg-white/20"></div>
-      </div>
+    <section id="hero" className="relative w-full overflow-visible mb-20 md:mb-24">
+      {/* Background Image (Normal flow to dictate section height perfectly without cropping) */}
+      <img
+        src="/images/Hero.png"
+        alt="Modern luxury homes"
+        className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block"
+      />
+      {/* Subtle overlay to ensure text legibility */}
+      <div className="absolute inset-0 bg-white/10 pointer-events-none z-0"></div>
 
-      {/* Text Content */}
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center z-10 relative animate-fade-in-up">
+      {/* Text Content (Absolutely positioned over the sky) */}
+      <div className="absolute inset-x-0 top-0 z-10 pt-40 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
         <h1
           className="text-5xl md:text-6xl lg:text-7xl font-bold mb-5 tracking-tight leading-tight"
           style={{ color: "var(--home-text)" }}
