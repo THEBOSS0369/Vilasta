@@ -31,9 +31,9 @@ export default function FeaturedProperties() {
           {/* Main Search / Filters (Centered) */}
           <div className="flex flex-wrap items-center justify-center gap-3 w-full xl:w-auto">
             {/* Location Dropdown Mock */}
-            <div className="flex items-center justify-between gap-4 border border-gray-200 rounded-full pl-2 pr-4 py-2 bg-white min-w-[220px]">
+            <div className="flex items-center justify-between gap-4 border border-gray-200 rounded-[14px] pl-2 pr-4 py-2 bg-white min-w-[220px]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[12px] bg-black flex items-center justify-center">
                   <MapPin size={14} className="text-white" />
                 </div>
                 <span className="text-gray-400 text-[14px]">Stockholm, Sweden</span>
@@ -46,26 +46,26 @@ export default function FeaturedProperties() {
 
             {/* Categories */}
             <div className="flex items-center gap-2 flex-wrap justify-center">
-              <button className="flex items-center gap-2 border border-gray-200 rounded-full px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
                 <Building2 size={16} strokeWidth={1.5} /> House
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 rounded-full px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
                 <Building size={16} strokeWidth={1.5} /> Hotel
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 bg-gray-100 rounded-full px-5 py-2.5 text-gray-900 font-medium text-sm">
+              <button className="flex items-center gap-2 border border-gray-200 bg-gray-100 rounded-[14px] px-5 py-2.5 text-gray-900 font-medium text-sm">
                 <Building size={16} strokeWidth={1.5} /> Villa
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 rounded-full px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
                 <Building2 size={16} strokeWidth={1.5} /> Apartment
               </button>
             </div>
 
             {/* Filter */}
-            {/* <button className="flex items-center gap-2 border border-gray-200 rounded-full px-6 py-2.5 text-gray-600 text-sm font-medium hover:bg-gray-50 transition-colors xl:ml-2">
+            {/* <button className="flex items-center gap-2 border border-gray-200 rounded-xl px-6 py-2.5 text-gray-600 text-sm font-medium hover:bg-gray-50 transition-colors xl:ml-2">
               <SlidersHorizontal size={14} /> Filter
             </button> */}
             {/* Search Button */}
-            <button className="flex items-center gap-2 bg-[#A0701F] rounded-full px-8 py-2.5 text-white text-md font-normal hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
+            <button className="flex items-center gap-2 bg-[#A0701F] rounded-[14px] px-8 py-2.5 text-white text-md font-normal hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
               <Search size={14} /> See All Properties
             </button>
           </div>
