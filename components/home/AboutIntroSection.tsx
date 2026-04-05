@@ -51,37 +51,39 @@ export default function AboutIntroSection() {
             />
           </div>
         </div>
+      </div>
 
-        {/* Our Achievements Separator */}
-        <div className="w-full max-w-[1000px] mx-auto flex items-center justify-center mt-32 mb-16">
-          <div className="w-1.5 h-1.5 bg-[#111827]"></div>
-          <div className="flex-1 h-[1px] bg-gray-200 mx-5"></div>
-          <span className="text-[14px] font-medium text-[#111827] px-4 tracking-tight">Our Achievements</span>
-          <div className="flex-1 h-[1px] bg-gray-200 mx-5"></div>
-          <div className="w-1.5 h-1.5 bg-[#111827]"></div>
-        </div>
+      {/* Our Achievements Separator */}
+      <div className="w-full max-w-[1200px] mx-auto flex items-center justify-center mt-32 mb-16 px-6">
+        <div className="w-1.5 h-1.5 bg-[#111827]"></div>
+        <div className="flex-1 h-[1px] bg-gray-200 mx-5"></div>
+        <span className="text-[14px] font-medium text-[#111827] px-4 tracking-tight">Our Achievements</span>
+        <div className="flex-1 h-[1px] bg-gray-200 mx-5"></div>
+        <div className="w-1.5 h-1.5 bg-[#111827]"></div>
+      </div>
 
-        {/* Achievement Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 w-full mx-auto">
+      {/* Achievement Cards (Widened to 1600px to exactly match the Search Bar above) */}
+      <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 w-full mx-auto">
           {/* Card 1 */}
-          <div className="bg-[#f5f5f5] rounded-[24px] py-14 flex flex-col items-center justify-center">
-            <h3 className="text-6xl font-medium text-[#111827] mb-2.5 tracking-tight">500+</h3>
-            <p className="text-[13px] font-medium text-gray-500">Homes Sold</p>
+          <div className="bg-[#f5f5f5] rounded-[32px] py-16 lg:py-24 flex flex-col items-center justify-center">
+            <h3 className="text-7xl lg:text-[84px] font-medium text-[#111827] mb-3 tracking-tight">500+</h3>
+            <p className="text-[15px] font-medium text-gray-500">Homes Sold</p>
           </div>
           {/* Card 2 */}
-          <div className="bg-[#f5f5f5] rounded-[24px] py-14 flex flex-col items-center justify-center">
-            <h3 className="text-6xl font-medium text-[#111827] mb-2.5 tracking-tight">10+</h3>
-            <p className="text-[13px] font-medium text-gray-500">Years Experience</p>
+          <div className="bg-[#f5f5f5] rounded-[32px] py-16 lg:py-24 flex flex-col items-center justify-center">
+            <h3 className="text-7xl lg:text-[84px] font-medium text-[#111827] mb-3 tracking-tight">10+</h3>
+            <p className="text-[15px] font-medium text-gray-500">Years Experience</p>
           </div>
           {/* Card 3 */}
-          <div className="bg-[#f5f5f5] rounded-[24px] py-14 flex flex-col items-center justify-center">
-            <h3 className="text-6xl font-medium text-[#111827] mb-2.5 tracking-tight">98%</h3>
-            <p className="text-[13px] font-medium text-gray-500">Client Satisfaction</p>
+          <div className="bg-[#f5f5f5] rounded-[32px] py-16 lg:py-24 flex flex-col items-center justify-center">
+            <h3 className="text-7xl lg:text-[84px] font-medium text-[#111827] mb-3 tracking-tight">98%</h3>
+            <p className="text-[15px] font-medium text-gray-500">Client Satisfaction</p>
           </div>
           {/* Card 4 */}
-          <div className="bg-[#f5f5f5] rounded-[24px] py-14 flex flex-col items-center justify-center">
-            <h3 className="text-6xl font-medium text-[#111827] mb-2.5 tracking-tight">100+</h3>
-            <p className="text-[13px] font-medium text-gray-500">Projects Completed</p>
+          <div className="bg-[#f5f5f5] rounded-[32px] py-16 lg:py-24 flex flex-col items-center justify-center">
+            <h3 className="text-7xl lg:text-[84px] font-medium text-[#111827] mb-3 tracking-tight">100+</h3>
+            <p className="text-[15px] font-medium text-gray-500">Projects Completed</p>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HeroSection from "@/components/home/HeroSection";
 import AboutIntroSection from "@/components/home/AboutIntroSection";
-import StatsSection from "@/components/home/StatsSection";
+
 import FeaturedProperties from "@/components/home/FeaturedProperties";
 import ServicesSection from "@/components/home/ServicesSection";
 import VideoTourSection from "@/components/home/VideoTourSection";
@@ -16,7 +16,7 @@ export default function Home() {
       <HomeNavbar />
       <HeroSection />
       <AboutIntroSection />
-      <StatsSection />
+
       <FeaturedProperties />
       <ServicesSection />
       <VideoTourSection />
