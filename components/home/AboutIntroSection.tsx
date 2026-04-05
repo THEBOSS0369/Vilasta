@@ -54,7 +54,7 @@ export default function AboutIntroSection() {
       </div>
 
       {/* Our Achievements Separator */}
-      <div className="w-full max-w-[1200px] px-6 lg:px-10 mx-auto flex items-center justify-center mt-32 mb-16">
+      <div className="w-full max-w-[1200px] px-6 lg:px-10 mx-auto flex items-center justify-center mt-32 mb-24 md:mb-32">
         <div className="w-1.5 h-1.5 bg-[#111827]"></div>
         <div className="flex-1 h-[1px] bg-gray-200 mx-5"></div>
         <span className="text-[14px] font-medium text-[#111827] px-4 tracking-tight">Our Achievements</span>
