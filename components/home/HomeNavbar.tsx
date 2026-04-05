@@ -30,10 +30,10 @@ export default function HomeNavbar() {
       <header
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
-          background: scrolled ? "rgba(255, 255, 255, 0.95)" : "transparent",
-          backdropFilter: scrolled ? "blur(10px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(10px)" : "none",
-          borderBottom: scrolled ? "1px solid var(--home-border)" : "none",
+          background: scrolled ? "rgba(255, 255, 255, 0.65)" : "transparent",
+          backdropFilter: scrolled ? "blur(36px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(24px)" : "none",
+          borderBottom: scrolled ? "1px solid rgba(229, 231, 235, 0.6)" : "none",
           paddingTop: scrolled ? "0.5rem" : "0.75rem",
           paddingBottom: scrolled ? "0.5rem" : "0",
         }}
