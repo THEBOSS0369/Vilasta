@@ -1,6 +1,6 @@
 export const allProperties = [
   {
-    id: "1",
+    id: "south_sunlight_apartment",
     title: "South Sunlight Apartment",
     location: "Staten Island",
     address: "6 Nome Ave, Staten Island, NY 10314, USA",
@@ -23,7 +23,7 @@ export const allProperties = [
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    id: "2",
+    id: "marble_house",
     title: "Marble House",
     location: "Queens",
     address: "42 Marble St, Queens, NY 11101, USA",
@@ -46,7 +46,7 @@ export const allProperties = [
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    id: "3",
+    id: "panoramic_penthouse",
     title: "Panoramic Penthouse",
     location: "Manhattan",
     address: "150 W 56th St, New York, NY 10019, USA",
@@ -69,7 +69,7 @@ export const allProperties = [
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    id: "4",
+    id: "eco-friendly_villa",
     title: "Eco-Friendly Villa",
     location: "Staten Island",
     address: "123 Green Ave, Staten Island, NY 10312, USA",
@@ -92,7 +92,7 @@ export const allProperties = [
     image: "https://framerusercontent.com/images/zbnP66tSHsG2ITsRRkXMS0DtIw.jpg?scale-down-to=1024&width=1300&height=817"
   },
   {
-    id: "5",
+    id: "williamsburg_condo",
     title: "Williamsburg Condo",
     location: "Brooklyn",
     address: "88 Bedford Ave, Brooklyn, NY 11211, USA",
@@ -115,7 +115,7 @@ export const allProperties = [
     image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    id: "6",
+    id: "hudson_river_estate",
     title: "Hudson River Estate",
     location: "The Bronx",
     address: "45 Riverdale Ave, The Bronx, NY 10471, USA",
