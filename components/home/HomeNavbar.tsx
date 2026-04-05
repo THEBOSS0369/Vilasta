@@ -87,7 +87,7 @@ export default function HomeNavbar() {
             <a href="/contact" className="flex items-center gap-2 group text-gray-900 hover:text-black">
               <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" />
               <span className="text-[15px] font-medium border-b hover:border-b-[1.5px] border-gray-900 group-hover:border-black pb-[0.5px]">
-              Contact
+              Contact Us
               </span>
             </a>
             <Link
