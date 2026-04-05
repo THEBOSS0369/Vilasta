@@ -1,32 +1,27 @@
 "use client";
 
-import { Play } from "lucide-react";
-
 export default function VideoTourSection() {
   return (
-    <section className="py-12 px-6 lg:px-10 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="relative w-full h-[50vh] md:h-[70vh] rounded-[32px] overflow-hidden group cursor-pointer shadow-xl">
+    <section className="py-24 bg-white relative">
+      <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        <div className="relative w-full h-[500px] md:h-[600px] rounded-[32px] overflow-hidden shadow-sm">
           
           <img 
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-            alt="Video Tour" 
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+            src="/Images/Apartments.png" 
+            alt="Vilasta Apartments" 
+            className="absolute inset-0 w-full h-full object-cover"
           />
           
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500" />
+          {/* Subtle dark gradient overlay at the bottom for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
           
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-                <Play className="text-gray-900 ml-1" size={24} fill="currentColor" />
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Check Our Video Tour?</h3>
-            <p className="text-sm text-gray-200">Experience our properties as if you were there.</p>
+          <div className="absolute bottom-10 left-8 md:bottom-16 md:left-16 z-10 max-w-2xl px-4 md:px-0">
+            <h3 className="text-3xl md:text-[42px] font-medium text-white mb-4 tracking-tight leading-tight">
+              Get to Know Vilasta?
+            </h3>
+            <p className="text-[15px] md:text-[16px] text-gray-200 leading-relaxed font-light max-w-xl">
+              Vilasta is a premium real estate brand that blends modern design <br className="hidden md:block"/> with seamless experiences. We help you.
+            </p>
           </div>
         </div>
       </div>
