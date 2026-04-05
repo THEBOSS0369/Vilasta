@@ -5,24 +5,28 @@ const teamMembers = [
     id: 1,
     name: "Michael Carter",
     title: "Founder & Lead Consultant",
+    description: "With over 20 years in real estate, Michael specializes in luxury homes and investments, helping clients make smart property decisions.",
     image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 2,
     name: "Sophia Martinez",
     title: "Senior Property Advisor",
+    description: "Expert in residential sales, Sophia is known for personalized service and matching families with their dream homes.",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 3,
     name: "Daniel Wong",
     title: "Investment Specialist",
+    description: "Focused on high-return opportunities, Daniel provides insights into market trends and portfolio growth.",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 4,
     name: "Emma Johnson",
     title: "Client Relations Manager",
+    description: "Ensures every client receives clear communication, seamless support, and a stress-free experience.",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }
 ];
@@ -56,12 +60,12 @@ export default function OurTeamSection() {
         {/* Team Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {teamMembers.map((member) => (
-            <div key={member.id} className="flex flex-col">
-              <div className="w-full aspect-[4/5] rounded-[24px] overflow-hidden mb-6 bg-gray-100 shadow-sm">
+            <div key={member.id} className="flex flex-col group cursor-pointer">
+              <div className="w-full aspect-[4/5] rounded-[24px] overflow-hidden mb-6 bg-gray-100 shadow-sm relative">
                 <img 
                   src={member.image} 
                   alt={member.name}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
               <h3 className="text-[22px] font-medium text-[#111827] mb-1">
@@ -70,6 +74,12 @@ export default function OurTeamSection() {
               <p className="text-gray-500 text-[16px] font-light">
                 {member.title}
               </p>
+              {/* Expandable Description purely via CSS Hover */}
+              <div className="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out group-hover:max-h-[150px] group-hover:opacity-100 group-hover:mt-3">
+                <p className="text-gray-500 text-[15px] leading-relaxed font-light">
+                  {member.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
