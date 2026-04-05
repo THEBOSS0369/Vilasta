@@ -23,7 +23,7 @@ export default function Home() {
       <VideoTourSection />
       <TestimonialsSection />
       <FAQSection />
-      <ContactFormSection />
+      {/* <ContactFormSection /> */}
       <CTASection />
       <HomeFooter />
     </main>
