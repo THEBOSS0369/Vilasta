@@ -14,7 +14,7 @@ import {
 
 export default function FeaturedProperties() {
   return (
-    <section className="py-24 bg-white relative">
+    <section className="pt-32 pb-24 bg-white relative">
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Header Content */}
