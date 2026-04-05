@@ -135,13 +135,13 @@ export default function InstructorSection() {
                 </h3>
                 <p
                   className="text-xs mb-1"
-                  style={{ color: "#A78BFA", fontFamily: "'Inter', sans-serif" }}
+                  style={{ color: "#A78BFA",  }}
                 >
                   {inst.role}
                 </p>
                 <p
                   className="text-xs"
-                  style={{ color: "rgba(248,245,255,0.4)", fontFamily: "'Inter', sans-serif" }}
+                  style={{ color: "rgba(248,245,255,0.4)",  }}
                 >
                   {inst.expertise}
                 </p>

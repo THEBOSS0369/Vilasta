@@ -46,7 +46,7 @@ export default function HomeNavbar() {
             <span
               className="text-xl font-bold tracking-tight"
               style={{
-                fontFamily: "'Inter', sans-serif",
+                
                 color: "var(--home-text)",
               }}
             >

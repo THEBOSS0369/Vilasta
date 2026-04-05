@@ -81,7 +81,7 @@ export default function AcademyFooter() {
             </h3>
             <p
               className="text-sm"
-              style={{ color: "rgba(248,245,255,0.5)", fontFamily: "'Inter', sans-serif" }}
+              style={{ color: "rgba(248,245,255,0.5)",  }}
             >
               Get updates on new courses, live sessions and early-bird offers.
             </p>
@@ -95,7 +95,7 @@ export default function AcademyFooter() {
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(124,58,237,0.2)",
                 color: "var(--academy-text)",
-                fontFamily: "'Inter', sans-serif",
+                
               }}
             />
             <button
@@ -143,7 +143,7 @@ export default function AcademyFooter() {
               className="text-sm leading-relaxed mb-5"
               style={{
                 color: "rgba(248,245,255,0.45)",
-                fontFamily: "'Inter', sans-serif",
+                
               }}
             >
               India's #1 real estate learning platform. Expert-led courses that transform careers and build generational wealth.
@@ -186,7 +186,7 @@ export default function AcademyFooter() {
                       className="text-sm transition-colors duration-200"
                       style={{
                         color: "rgba(248,245,255,0.45)",
-                        fontFamily: "'Inter', sans-serif",
+                        
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = "#A78BFA")}
                       onMouseLeave={(e) =>
@@ -211,7 +211,7 @@ export default function AcademyFooter() {
             className="text-xs"
             style={{
               color: "rgba(248,245,255,0.25)",
-              fontFamily: "'Inter', sans-serif",
+              
             }}
           >
             © 2025 Vilasta Academy. All rights reserved.

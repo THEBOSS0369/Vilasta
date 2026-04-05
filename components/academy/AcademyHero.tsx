@@ -108,7 +108,7 @@ export default function AcademyHero() {
           style={{
             color: "rgba(248,245,255,0.6)",
             lineHeight: 1.8,
-            fontFamily: "'Inter', sans-serif",
+            
           }}
         >
           Expert-led courses on investment, property law, management & wealth
@@ -130,7 +130,7 @@ export default function AcademyHero() {
               type="text"
               placeholder="Search for a course, topic or skill..."
               className="flex-1 bg-transparent text-sm outline-none"
-              style={{ color: "var(--academy-text)", fontFamily: "'Inter', sans-serif" }}
+              style={{ color: "var(--academy-text)",  }}
             />
           </div>
           <button
@@ -194,7 +194,7 @@ export default function AcademyHero() {
               </div>
               <div
                 className="text-xs"
-                style={{ color: "rgba(248,245,255,0.5)", fontFamily: "'Inter', sans-serif" }}
+                style={{ color: "rgba(248,245,255,0.5)",  }}
               >
                 {label}
               </div>

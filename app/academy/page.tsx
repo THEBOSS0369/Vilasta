@@ -50,7 +50,7 @@ export default function AcademyPage() {
                   className="text-sm"
                   style={{
                     color: "rgba(248,245,255,0.45)",
-                    fontFamily: "'Inter', sans-serif",
+                    
                   }}
                 >
                   {label}

@@ -23,7 +23,7 @@ export default function HomeFooter() {
               <span
                 className="text-xl font-bold tracking-tight"
                 style={{
-                  fontFamily: "'Inter', sans-serif",
+                  
                   color: "var(--home-text)",
                 }}
               >
