@@ -145,9 +145,12 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 </div>
               </div>
 
-              <button className="w-full bg-black text-white hover:bg-black/80 transition-colors py-4 rounded-full text-[16px] font-medium">
-                My other property
-              </button>
+              <Link 
+                href="/contact"
+                className="block text-center w-full bg-black text-white hover:bg-black/80 transition-colors py-4 rounded-full text-[16px] font-medium"
+              >
+                Contact Us
+              </Link>
 
             </div>
 
