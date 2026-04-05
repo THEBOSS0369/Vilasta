@@ -62,7 +62,7 @@ export default function TestimonialsSection() {
           100% { transform: translateX(calc(-50% - 12px)); } 
         }
         .animate-marquee {
-          animation: marquee 35s linear infinite;
+          animation: marquee 50s linear infinite;
         }
         .animate-marquee:hover {
           animation-play-state: paused;
@@ -95,7 +95,7 @@ export default function TestimonialsSection() {
           {[...testimonials, ...testimonials].map((t, i) => (
             <div 
               key={i} 
-              className="flex flex-col bg-white rounded-[24px] p-8 border border-white shadow-sm min-w-[320px] md:min-w-[400px] transition-transform duration-300 hover:shadow-md hover:-translate-y-1"
+              className="flex flex-col bg-white rounded-[24px] p-8 border border-white shadow-sm w-[300px] md:w-[360px] flex-shrink-0 transition-transform duration-300 hover:shadow-md hover:-translate-y-1"
             >
               <div className="flex gap-1 mb-5">
                 {[...Array(5)].map((_, j) => (
@@ -103,11 +103,11 @@ export default function TestimonialsSection() {
                 ))}
               </div>
               <h4 className="text-[18px] font-medium text-gray-900 mb-3">{t.title}</h4>
-              <p className="text-gray-500 text-[15px] leading-relaxed mb-8 flex-1">{t.text}</p>
+              <p className="text-gray-500 text-[15px] leading-relaxed mb-20 flex-1">{t.text}</p>
               
               <div className="flex items-center gap-3 mt-auto">
-                <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-r from-blue-400 to-indigo-500">
-                  <img src={t.avatar} alt={t.name} className="w-full h-full rounded-full object-cover border-2 border-white" />
+                <div className="w-11 h-11 rounded-full overflow-hidden flex-shrink-0">
+                  <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
                 </div>
                 <span className="text-[15px] font-medium text-gray-900">{t.name}</span>
               </div>
