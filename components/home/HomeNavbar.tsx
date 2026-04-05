@@ -68,17 +68,17 @@ export default function HomeNavbar() {
 
           {/* Contact & CTA */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="tel:+919876543210" className="flex items-center gap-2 group text-gray-900 hover:text-black">
+            <a href="/contact" className="flex items-center gap-2 group text-gray-900 hover:text-black">
               <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" />
               <span className="text-[15px] font-medium border-b hover:border-b-[1.5px] border-gray-900 group-hover:border-black pb-[0.5px]">
-                +91 98765 43210
+              Contact
               </span>
             </a>
             <Link
-              href="/register"
+              href="/academy"
               className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
-              Register
+             Join Academy 
             </Link>
           </div>
 
