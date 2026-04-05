@@ -31,13 +31,14 @@ export default function ServicesSection() {
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Header Block */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10 mb-16">
-          <h2 className="text-5xl md:text-6xl font-medium text-[#111827] tracking-tight max-w-xl leading-[1.1]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 items-start">
+          <h2 className="text-5xl md:text-6xl font-medium text-[#111827] tracking-tight leading-[1.1]">
             What Services We <br className="hidden md:block"/> Provide?
           </h2>
-          <div className="max-w-xl">
-            <p className="text-gray-500 text-[16px] leading-[1.6]">
-              At <span className="font-medium text-gray-900">Vilasta</span>, our services are built to support every stage—buying, selling, renting, or investing—with smart tools, expert support, and solutions tailored to your lifestyle goals.
+          <div className="flex items-start md:mt-2">
+            <p className="text-gray-500 text-[16px] leading-[1.6] max-w-[90%]">
+              At <span className="font-medium text-gray-900">Vilasta</span>, our services are built to support every stage—buying, selling, renting, <br/> or investing with smart tools, expert support, and solutions tailored to <br/> your lifestyle goals.
+
             </p>
           </div>
         </div>
