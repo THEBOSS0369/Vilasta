@@ -46,17 +46,17 @@ export default function FeaturedProperties() {
             </div>
 
             {/* Categories */}
-            <div className="flex items-center gap-2 flex-wrap justify-center">
-              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+            <div className="grid grid-cols-2 md:flex md:flex-row items-center gap-2 w-full md:w-auto justify-center">
+              <button className="flex items-center justify-center gap-2 border border-gray-200 rounded-[14px] px-2 sm:px-5 py-2.5 text-gray-400 text-[13px] sm:text-sm hover:bg-gray-50 transition-colors w-full md:w-auto">
                 <Building2 size={16} strokeWidth={1.5} /> House
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+              <button className="flex items-center justify-center gap-2 border border-gray-200 rounded-[14px] px-2 sm:px-5 py-2.5 text-gray-400 text-[13px] sm:text-sm hover:bg-gray-50 transition-colors w-full md:w-auto">
                 <Building size={16} strokeWidth={1.5} /> Hotel
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 bg-gray-100 rounded-[14px] px-5 py-2.5 text-gray-900 font-medium text-sm">
+              <button className="flex items-center justify-center gap-2 border border-gray-200 bg-gray-100 rounded-[14px] px-2 sm:px-5 py-2.5 text-gray-900 font-medium text-[13px] sm:text-sm w-full md:w-auto">
                 <Building size={16} strokeWidth={1.5} /> Villa
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 rounded-[14px] px-5 py-2.5 text-gray-400 text-sm hover:bg-gray-50 transition-colors">
+              <button className="flex items-center justify-center gap-2 border border-gray-200 rounded-[14px] px-2 sm:px-5 py-2.5 text-gray-400 text-[13px] sm:text-sm hover:bg-gray-50 transition-colors w-full md:w-auto">
                 <Building2 size={16} strokeWidth={1.5} /> Apartment
               </button>
             </div>
@@ -66,8 +66,8 @@ export default function FeaturedProperties() {
               <SlidersHorizontal size={14} /> Filter
             </button> */}
             {/* Search Button */}
-            <Link href="/properties" className="flex items-center gap-2 bg-[#A0701F] rounded-[14px] px-8 py-2.5 text-white text-md font-normal hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
-              <Search size={14} /> See All Properties
+            <Link href="/properties" className="flex items-center justify-center gap-2 bg-[#A0701F] rounded-[14px] px-8 py-3 w-full md:w-auto text-white text-[15px] font-medium hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
+              <Search size={16} /> See All Properties
             </Link>
           </div>
 

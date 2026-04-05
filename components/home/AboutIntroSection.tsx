@@ -11,39 +11,41 @@ export default function AboutIntroSection() {
           <span className="text-[13px] text-gray-600 font-medium tracking-tight">Who we are?</span>
         </div>
 
-        {/* Hero Text exactly matching the screenshot (including typos and specific color stops) */}
-        <h2 className="text-3xl md:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1.12] tracking-tight mb-12 w-full mx-auto flex flex-col items-center justify-center">
-          <span className="text-[#a1a1aa] font-medium block md:whitespace-nowrap">
-            We are a team of passionate expert <span className="text-[#111827] font-medium">creating</span>
+        <h2 className="text-3xl md:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1.3] md:leading-[1.12] tracking-tight mb-12 w-full mx-auto text-center md:flex md:flex-col md:items-center md:justify-center">
+          <span className="inline md:block md:whitespace-nowrap">
+            <span className="text-[#a1a1aa] font-medium">We are a team of passionate experts </span>
+            <span className="text-[#111827] font-medium">creating </span>
           </span>
-          <span className="text-[#111827] font-medium block md:whitespace-nowrap">
-            thoughtful, sustainable, and inspiring spaces.
+          <span className="inline md:block md:whitespace-nowrap">
+            <span className="text-[#111827] font-medium">thoughtful, sustainable, and inspiring spaces. </span>
           </span>
-          <span className="text-[#111827] font-medium block md:whitespace-nowrap">
-            from search to settlement, <span className="text-[#a1a1aa] font-medium">we wrok with purpose</span>
+          <span className="inline md:block md:whitespace-nowrap">
+            <span className="text-[#111827] font-medium">from search to settlement, </span>
+            <span className="text-[#a1a1aa] font-medium">we work with purpose </span>
           </span>
-          <span className="text-[#a1a1aa] font-medium block md:whitespace-nowrap">
-            and recision to bring <span className="text-[#111827] font-medium">your dream house to life.</span>
+          <span className="inline md:block md:whitespace-nowrap">
+            <span className="text-[#a1a1aa] font-medium">and precision to bring </span>
+            <span className="text-[#111827] font-medium">your dream house to life.</span>
           </span>
         </h2>
         
         {/* Thumbnails */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mt-4">
-          <div className="w-full md:w-[200px] h-[100px] rounded-[20px] overflow-hidden shadow-sm">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-5 md:gap-6 mt-4 w-full px-4 lg:px-0">
+          <div className="w-full md:w-[220px] aspect-[16/9] md:aspect-auto md:h-[120px] rounded-[24px] overflow-hidden shadow-sm">
             <img 
               src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
               alt="House interior" 
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="w-full md:w-[200px] h-[100px] rounded-[20px] overflow-hidden shadow-sm">
+          <div className="w-full md:w-[220px] aspect-[16/9] md:aspect-auto md:h-[120px] rounded-[24px] overflow-hidden shadow-sm">
             <img 
               src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
               alt="House exterior" 
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="w-full md:w-[200px] h-[100px] rounded-[20px] overflow-hidden shadow-sm">
+          <div className="w-full md:w-[220px] aspect-[16/9] md:aspect-auto md:h-[120px] rounded-[24px] overflow-hidden shadow-sm">
             <img 
               src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
               alt="House deck" 
