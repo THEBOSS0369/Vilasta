@@ -9,10 +9,8 @@ export default function HeroSection() {
       <img
         src="/images/Hero.png"
         alt="Modern luxury homes"
-        className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block"
+        className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block z-0"
       />
-      {/* Subtle overlay to ensure text legibility */}
-      <div className="absolute inset-0 bg-white/10 pointer-events-none z-0"></div>
 
       {/* Text Content (Absolutely positioned over the sky) */}
       <div className="absolute inset-x-0 top-0 z-10 pt-40 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
