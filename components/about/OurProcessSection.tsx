@@ -87,9 +87,7 @@ export default function OurProcessSection() {
                       <h3 className="text-[28px] md:text-[32px] font-medium text-[#111827] mb-0 leading-none">
                         {step.title}
                       </h3>
-                      <div 
-                        className={`overflow-hidden transition-all duration-500 ease-in-out ${isActive ? 'max-h-[150px] opacity-100 mt-4' : 'max-h-0 opacity-0 mt-0'}`}
-                      >
+                      <div className="mt-4">
                         <p className="text-gray-500 text-[16px] md:text-[18px] leading-relaxed max-w-md font-normal pb-2">
                           {step.description}
                         </p>
