@@ -2,38 +2,17 @@ import type { Metadata } from "next";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import Link from "next/link";
-import { Award, Target, Eye, Heart } from "lucide-react";
 import OurProcessSection from "@/components/about/OurProcessSection";
 import OurTeamSection from "@/components/about/OurTeamSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
+import FAQSection from "@/components/home/FAQSection";
+import CTASection from "@/components/home/CTASection";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Real Estate",
   description:
     "Learn about Vilasta's mission to redefine luxury real estate in India with transparency, expertise, and exceptional client service.",
 };
-
-const values = [
-  {
-    icon: Eye,
-    title: "Transparency",
-    desc: "Complete honesty in every transaction. No hidden fees, no surprises.",
-  },
-  {
-    icon: Award,
-    title: "Excellence",
-    desc: "15 years of delivering world-class real estate experiences.",
-  },
-  {
-    icon: Target,
-    title: "Precision",
-    desc: "Every property is meticulously vetted to match your exact requirements.",
-  },
-  {
-    icon: Heart,
-    title: "Care",
-    desc: "Your home is your sanctuary — we treat it with the reverence it deserves.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -200,57 +179,9 @@ export default function AboutPage() {
       {/* Our Team Section */}
       <OurTeamSection />
 
-      {/* Values */}
-      <section className="py-24 px-6 lg:px-10 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <p
-              className="text-xs font-semibold tracking-widest uppercase mb-3"
-              style={{ color: "var(--home-gold)" }}
-            >
-              ✦ What We Stand For
-            </p>
-            <h2
-              className="text-4xl md:text-5xl font-bold"
-              style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-            >
-              Our Core{" "}
-              <span className="gold-text italic">Values</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(201,150,44,0.35)]"
-                style={{
-                  background: "var(--home-surface)",
-                  border: "1px solid var(--home-border)",
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                  style={{
-                    background: "rgba(201,150,44,0.1)",
-                    border: "1px solid rgba(201,150,44,0.2)",
-                  }}
-                >
-                  <Icon size={22} style={{ color: "var(--home-gold)" }} strokeWidth={1.5} />
-                </div>
-                <h3
-                  className="text-lg font-bold mb-2"
-                  style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-                >
-                  {title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--home-text-muted)" }}>
-                  {desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TestimonialsSection />
+      <FAQSection />
+      <CTASection />
 
       <HomeFooter />
     </main>
