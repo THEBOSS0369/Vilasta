@@ -169,10 +169,10 @@ export default function PropertiesBrowser() {
         </div>
 
         {/* Dashboard Frame */}
-        <div className="flex flex-col xl:flex-row gap-8 items-start">
+        <div className="flex flex-col lg:flex-row lg:justify-between items-start gap-12 lg:gap-0">
           
           {/* Left Filter Sidebar */}
-          <div className="w-full xl:w-[320px] shrink-0 border border-gray-200/80 rounded-[32px] p-8 shadow-sm bg-white">
+          <div className="w-full lg:w-[28%] shrink-0 border border-gray-200/80 rounded-[32px] p-8 shadow-sm bg-white">
             <h2 className="text-[24px] font-medium text-[#111827] mb-2">Explore : All</h2>
             <p className="text-gray-500 text-[15px] leading-relaxed font-light mb-8">
               Browse our latest properties — from cozy family homes to luxury estates. Each listing is carefully selected to match different lifestyles and budgets.
@@ -225,7 +225,7 @@ export default function PropertiesBrowser() {
           </div>
 
           {/* Right Properties Grid */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="w-full lg:w-[66%] grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {filteredProperties.length === 0 ? (
                <div className="col-span-1 md:col-span-2 py-20 flex justify-center items-center rounded-[32px] bg-gray-50 border border-gray-100">
                   <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
