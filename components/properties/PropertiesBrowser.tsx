@@ -70,14 +70,14 @@ export default function PropertiesBrowser() {
         <div className="flex flex-col lg:flex-row lg:justify-between items-start gap-12 lg:gap-0">
           
           {/* Left Filter Sidebar */}
-          <div className="w-full lg:w-[28%] shrink-0 border border-gray-200/80 rounded-[32px] p-8 shadow-sm bg-white">
+          <div className="w-full lg:w-[28%] shrink-0 border border-gray-200/80 rounded-[32px] p-6 lg:p-8 shadow-sm bg-white">
             <h2 className="text-[24px] font-medium text-[#111827] mb-2">Explore : All</h2>
             <p className="text-gray-500 text-[15px] leading-relaxed font-light lg:mb-8">
               Browse our latest properties — from cozy family homes to luxury estates. Each listing is carefully selected to match different lifestyles and budgets.
             </p>
 
             {/* Mobile Toggle Separator */}
-            <div className="lg:hidden relative flex items-center justify-center my-6">
+            <div className={`lg:hidden relative flex items-center justify-center mt-6 ${isMobileFiltersOpen ? 'mb-8' : 'mb-0'}`}>
               <div className="absolute inset-x-0 h-[1px] bg-gray-200"></div>
               <button 
                 onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
