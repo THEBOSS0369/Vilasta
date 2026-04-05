@@ -41,12 +41,12 @@ export default function HomeNavbar() {
         <nav className="max-w-[1600px] w-full mx-auto px-6 lg:px-12 flex items-center justify-between h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div
+            {/* <div
               className="w-7 h-7 rounded-md flex items-center justify-center transform rotate-45"
               style={{ background: "var(--home-gold)" }}
             >
               <div className="w-3 h-3 bg-white transform -rotate-45" />
-            </div>
+            </div> */}
             <span
               className="text-2xl font-bold tracking-tight"
               style={{ color: "var(--home-text)" }}
