@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 
 const navLinks = [
@@ -111,48 +111,71 @@ export default function HomeNavbar() {
       </header>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 md:hidden flex justify-end"
-          onClick={() => setMobileOpen(false)}
-        >
-          <div className="absolute inset-0 bg-gray-900/40 backdrop-blur-sm" />
-          <div
-            className="relative w-72 h-full bg-white flex flex-col pt-24 px-8 gap-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-            style={{ borderLeft: "1px solid var(--home-border)" }}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 md:hidden flex justify-end"
+            onClick={() => setMobileOpen(false)}
           >
-            {navLinks.map((link) => {
-              const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className={`text-lg font-medium py-2 border-b ${isActive ? 'text-gray-900' : 'text-gray-500'} transition-colors`}
-                  style={{
-                    borderColor: isActive ? "var(--home-text)" : "var(--home-surface-2)",
-                  }}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7 }}
+              className="absolute inset-0 bg-gray-900/40 backdrop-blur-sm" 
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-72 h-full bg-white flex flex-col pt-24 px-8 gap-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              style={{ borderLeft: "1px solid var(--home-border)" }}
+            >
+              {navLinks.map((link) => {
+                const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className={`text-lg font-medium py-2 border-b ${isActive ? 'text-gray-900' : 'text-gray-500'} transition-colors`}
+                    style={{
+                      borderColor: isActive ? "var(--home-text)" : "var(--home-surface-2)",
+                    }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <div className="mt-4 flex flex-col gap-6">
+                <a 
+                  href="/contact" 
                   onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 group text-gray-900 py-2"
                 >
-                  {link.label}
+                  <Phone size={17} strokeWidth={2.5} className="text-gray-800" />
+                  <span className="text-[16px] font-medium border-b border-gray-900 pb-[0.5px]">
+                    Contact Us
+                  </span>
+                </a>
+                <Link
+                  href="/academy"
+                  onClick={() => setMobileOpen(false)}
+                  className="bg-[#A0701F] text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-[#8A5F19] transition-colors"
+                >
+                  Join Academy
                 </Link>
-              );
-            })}
-            <div className="mt-4 flex flex-col gap-4">
-              <a href="tel:+919876543210" className="text-base font-semibold text-gray-800 text-center">
-                +91 98765 43210
-              </a>
-              <Link
-                href="/register"
-                className="bg-[#A0701F] text-white px-5 py-3 text-[14px] font-medium rounded-full text-center"
-                onClick={() => setMobileOpen(false)}
-              >
-                Register
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
