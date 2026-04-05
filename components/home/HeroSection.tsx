@@ -63,7 +63,7 @@ export default function HeroSection() {
     <section id="hero" className="relative w-full overflow-visible mb-20 md:mb-24">
       {/* Background Image (Normal flow to dictate section height perfectly without cropping) */}
       <img
-        src="/images/Hero.png"
+        src="/images/Hero_2.png"
         alt="Modern luxury homes"
         className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block z-0"
       />
