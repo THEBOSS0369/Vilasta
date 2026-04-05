@@ -3,6 +3,7 @@ import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import Link from "next/link";
 import { Award, Target, Eye, Heart } from "lucide-react";
+import OurProcessSection from "@/components/about/OurProcessSection";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Real Estate",
@@ -192,7 +193,11 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24 px-6 lg:px-10" style={{ background: "var(--home-bg)" }}>
+      {/* Our Process Section */}
+      <OurProcessSection />
+
+      {/* Values */}
+      <section className="py-24 px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <p
