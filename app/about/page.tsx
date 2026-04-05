@@ -39,7 +39,7 @@ export default function AboutPage() {
       <HomeNavbar />
 
       {/* Hero & Stats Unified Section */}
-      <section className="pt-32 pb-24 bg-[#FAF9F6]">
+      <section className="pt-32 pb-24 bg-white">
         <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Top Header Row */}
