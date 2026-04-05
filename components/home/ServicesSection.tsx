@@ -36,7 +36,7 @@ export default function ServicesSection() {
             What Services We <br className="hidden md:block"/> Provide?
           </h2>
           <div className="max-w-xl">
-            <p className="text-gray-500 text-[15px] leading-[1.6]">
+            <p className="text-gray-500 text-[16px] leading-[1.6]">
               At <span className="font-medium text-gray-900">Vilasta</span>, our services are built to support every stage—buying, selling, renting, or investing—with smart tools, expert support, and solutions tailored to your lifestyle goals.
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function ServicesSection() {
           {services.map((service, i) => (
             <div
               key={i}
-              className="border border-gray-200 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm"
+              className="border border-gray-300 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm"
             >
               <div className="w-[52px] h-[52px] rounded-full bg-[#eae5d8] border border-gray-200 flex items-center justify-center text-gray-800 mb-12">
                 <service.icon size={22} strokeWidth={1.5} />
