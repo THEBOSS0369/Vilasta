@@ -5,6 +5,7 @@ import AboutIntroSection from "@/components/home/AboutIntroSection";
 import FeaturedProperties from "@/components/home/FeaturedProperties";
 import ServicesSection from "@/components/home/ServicesSection";
 import VideoTourSection from "@/components/home/VideoTourSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FAQSection from "@/components/home/FAQSection";
 import ContactFormSection from "@/components/home/ContactFormSection";
 import CTASection from "@/components/home/CTASection";
@@ -20,6 +21,7 @@ export default function Home() {
       <FeaturedProperties />
       <ServicesSection />
       <VideoTourSection />
+      <TestimonialsSection />
       <FAQSection />
       <ContactFormSection />
       <CTASection />

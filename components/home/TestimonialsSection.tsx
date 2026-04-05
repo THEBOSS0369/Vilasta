@@ -1,155 +1,117 @@
 "use client";
 
-import { Star, Quote } from "lucide-react";
-import { useState } from "react";
+import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    id: 1,
-    name: "Arjun Mehta",
-    role: "Tech Entrepreneur, Bengaluru",
-    rating: 5,
-    text: "Vilasta made buying our family villa in Jubilee Hills absolutely seamless. Their attention to detail and aftercare is second to none. Truly the gold standard in Indian real estate.",
-    avatar: "AM",
-    avatarColor: "#C9962C",
+    title: "Support You Can Rely On",
+    text: `"Truly dedicated and reliable. From the first meeting to closing, their support made the entire process stress-free."`,
+    name: "Mia F.",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg"
   },
   {
-    id: 2,
-    name: "Priya Sharma",
-    role: "CFO, Mumbai",
-    rating: 5,
-    text: "I've worked with multiple agencies and no one comes close to Vilasta's professionalism. Found our dream Bandra penthouse in under two weeks. Phenomenal service.",
-    avatar: "PS",
-    avatarColor: "#E5B94B",
+    title: "Exceptional Service",
+    text: `"Every detail was handled with care. Their team made us feel confident and informed during the whole process."`,
+    name: "David S.",
+    avatar: "https://randomuser.me/api/portraits/men/32.jpg"
   },
   {
-    id: 3,
-    name: "Rahul Verma",
-    role: "NRI Investor, Dubai",
-    rating: 5,
-    text: "Managing cross-border property investments can be stressful, but Vilasta's team handled everything from virtual tours to documentation. Truly world-class.",
-    avatar: "RV",
-    avatarColor: "#C9962C",
+    title: "Stress-Free Experience",
+    text: `"Buying a home seemed overwhelming, but their guidance made it easy, clear, and enjoyable from start to finish."`,
+    name: "Olivia C.",
+    avatar: "https://randomuser.me/api/portraits/women/68.jpg"
   },
   {
-    id: 4,
-    name: "Deepika Rao",
-    role: "Creative Director, Pune",
-    rating: 5,
-    text: "They didn't just find me a property — they found me a home. The Heritage Manor in Koregaon Park is everything I dreamed of. Vilasta understood my vision perfectly.",
-    avatar: "DR",
-    avatarColor: "#E5B94B",
+    title: "Above and Beyond",
+    text: `"They went out of their way to find the perfect home for us. Everything went smoothly and exceeded our expectations."`,
+    name: "Peter M.",
+    avatar: "https://randomuser.me/api/portraits/men/46.jpg"
   },
+  {
+    title: "A Trusted Partner",
+    text: `"I wouldn't trust anyone else with my property investments. Vilasta is simply the best in the business."`,
+    name: "Sarah L.",
+    avatar: "https://randomuser.me/api/portraits/women/12.jpg"
+  },
+  {
+    title: "Fast & Efficient",
+    text: `"We sold our house in record time for a great price! The marketing was phenomenal and incredibly effective."`,
+    name: "Michael R.",
+    avatar: "https://randomuser.me/api/portraits/men/22.jpg"
+  },
+  {
+    title: "Expert Guidance",
+    text: `"Their knowledge of the local market helped us secure a great deal on our first home. Highly recommended!"`,
+    name: "Emma J.",
+    avatar: "https://randomuser.me/api/portraits/women/33.jpg"
+  },
+  {
+    title: "Highly Professional",
+    text: `"Communication was top notch. Every question was answered promptly and they always had our best interests in mind."`,
+    name: "James T.",
+    avatar: "https://randomuser.me/api/portraits/men/55.jpg"
+  }
 ];
 
 export default function TestimonialsSection() {
-  const [active, setActive] = useState(0);
-
   return (
-    <section
-      id="testimonials"
-      className="py-24 px-6 lg:px-10 relative overflow-hidden"
-      style={{ background: "var(--home-bg-2)" }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
+    <section className="py-24 bg-[#FAF9F6] relative overflow-hidden">
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(calc(-50% - 12px)); } 
+        }
+        .animate-marquee {
+          animation: marquee 35s linear infinite;
+        }
+        .animate-marquee:hover {
+          animation-play-state: paused;
+        }
+      `}} />
+
+      <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        {/* Header Block */}
+        <div className="flex flex-col items-center text-center mb-16">
+          <div className="flex items-center gap-2 border border-gray-200/60 bg-white rounded-full px-4 py-1.5 mb-6 shadow-sm">
+            <div className="w-2 h-2 rounded-full bg-gray-400"></div>
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest">Testimonials</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-medium text-[#111827] mb-4 tracking-tight">What our clients say</h2>
+          <p className="text-gray-500 text-[16px] max-w-xl">
+            Real stories from homeowners and investors who trusted us to guide their real estate journey.
+          </p>
+        </div>
+      </div>
+
+      {/* Marquee Row */}
+      <div 
+        className="w-full overflow-hidden"
         style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,150,44,0.06) 0%, transparent 70%)",
+          maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         }}
-      />
-
-      <div className="max-w-5xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center mb-14">
-          <p
-            className="text-xs font-semibold tracking-widest uppercase mb-3"
-            style={{ color: "var(--home-gold)" }}
-          >
-            ✦ Client Stories
-          </p>
-          <h2
-            className="text-4xl md:text-5xl font-bold"
-            style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-          >
-            What Our
-            <br />
-            <span className="gold-text italic">Clients Say</span>
-          </h2>
-        </div>
-
-        {/* Active Testimonial */}
-        <div
-          className="relative p-8 md:p-12 rounded-3xl mb-8 transition-all duration-400"
-          style={{
-            background: "var(--home-surface)",
-            border: "1px solid rgba(201,150,44,0.18)",
-            boxShadow: "0 20px 60px rgba(0,0,0,0.35)",
-          }}
-          key={active}
-        >
-          <Quote
-            size={48}
-            className="absolute top-6 right-8 opacity-10"
-            style={{ color: "var(--home-gold)" }}
-          />
-          <div className="flex gap-1 mb-6">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} size={16} fill="#C9962C" stroke="transparent" />
-            ))}
-          </div>
-          <p
-            className="text-xl md:text-2xl font-medium leading-relaxed mb-8"
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              color: "var(--home-text)",
-              fontStyle: "italic",
-            }}
-          >
-            "{testimonials[active].text}"
-          </p>
-          <div className="flex items-center gap-4">
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold"
-              style={{
-                background: `${testimonials[active].avatarColor}22`,
-                border: `2px solid ${testimonials[active].avatarColor}`,
-                color: testimonials[active].avatarColor,
-                fontFamily: "'Space Grotesk', sans-serif",
-              }}
+      >
+        <div className="flex w-max animate-marquee gap-6 py-4 px-6">
+          {[...testimonials, ...testimonials].map((t, i) => (
+            <div 
+              key={i} 
+              className="flex flex-col bg-white rounded-[24px] p-8 border border-white shadow-sm min-w-[320px] md:min-w-[400px] transition-transform duration-300 hover:shadow-md hover:-translate-y-1"
             >
-              {testimonials[active].avatar}
+              <div className="flex gap-1 mb-5">
+                {[...Array(5)].map((_, j) => (
+                  <Star key={j} className="text-[#FBBF24]" size={16} fill="currentColor" stroke="transparent" />
+                ))}
+              </div>
+              <h4 className="text-[18px] font-medium text-gray-900 mb-3">{t.title}</h4>
+              <p className="text-gray-500 text-[15px] leading-relaxed mb-8 flex-1">{t.text}</p>
+              
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-r from-blue-400 to-indigo-500">
+                  <img src={t.avatar} alt={t.name} className="w-full h-full rounded-full object-cover border-2 border-white" />
+                </div>
+                <span className="text-[15px] font-medium text-gray-900">{t.name}</span>
+              </div>
             </div>
-            <div>
-              <p
-                className="font-semibold"
-                style={{ color: "var(--home-text)", fontFamily: "'Playfair Display', serif" }}
-              >
-                {testimonials[active].name}
-              </p>
-              <p className="text-sm" style={{ color: "var(--home-text-muted)" }}>
-                {testimonials[active].role}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Nav dots */}
-        <div className="flex items-center justify-center gap-3">
-          {testimonials.map((t, i) => (
-            <button
-              key={t.id}
-              onClick={() => setActive(i)}
-              className="transition-all duration-300 rounded-full"
-              style={{
-                width: i === active ? 28 : 8,
-                height: 8,
-                background:
-                  i === active ? "var(--home-gold)" : "rgba(201,150,44,0.25)",
-              }}
-              aria-label={`Testimonial ${i + 1}`}
-            />
           ))}
         </div>
       </div>
