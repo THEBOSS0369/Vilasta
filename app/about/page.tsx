@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
+import Link from "next/link";
 import { Award, Target, Eye, Heart } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -37,121 +38,73 @@ export default function AboutPage() {
     <main className="home-page">
       <HomeNavbar />
 
-      {/* Hero */}
-      <section
-        className="relative pt-32 pb-24 px-6 lg:px-10 overflow-hidden"
-        style={{ background: "var(--home-bg)" }}
-      >
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,150,44,0.1) 0%, transparent 65%)",
-          }}
-        />
-        <div className="max-w-5xl mx-auto relative z-10 text-center">
-          <p
-            className="text-xs font-semibold tracking-widest uppercase mb-4"
-            style={{ color: "var(--home-gold)" }}
-          >
-            ✦ Our Story
-          </p>
-          <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
-            style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-          >
-            Redefining
-            <br />
-            <span className="gold-text italic">Luxury Living</span>
-            <br />
-            in India
-          </h1>
-          <p
-            className="text-lg max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "var(--home-text-muted)" }}
-          >
-            Founded in 2010, Vilasta has spent 15 years connecting India's most
-            discerning buyers with properties that transcend the ordinary. We
-            don't just sell homes — we curate lifestyles.
-          </p>
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="py-24 px-6 lg:px-10" style={{ background: "var(--home-bg-2)" }}>
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <p
-              className="text-xs font-semibold tracking-widest uppercase mb-4"
-              style={{ color: "var(--home-gold)" }}
-            >
-              ✦ Our Mission
-            </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold mb-6"
-              style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-text)" }}
-            >
-              Building Trust,
-              <br />
-              One{" "}
-              <span className="gold-text italic">Home at a Time</span>
-            </h2>
-            <p
-              className="text-base leading-relaxed mb-6"
-              style={{ color: "var(--home-text-muted)" }}
-            >
-              We believe every client deserves a personal advisor, not just an
-              agent. Our team of 200+ specialists across 48 cities ensures
-              you always have a trusted expert in your corner — from first
-              viewing to final handover.
-            </p>
-            <p
-              className="text-base leading-relaxed"
-              style={{ color: "var(--home-text-muted)" }}
-            >
-              Whether you're buying your first home, expanding an investment
-              portfolio, or relocating from abroad, Vilasta's white-glove
-              service is tailored to your unique journey.
-            </p>
-          </div>
-          {/* Visual card */}
-          <div
-            className="rounded-3xl p-10 relative overflow-hidden"
-            style={{
-              background: "var(--home-surface)",
-              border: "1px solid var(--home-border)",
-            }}
-          >
-            <div
-              aria-hidden
-              className="absolute -top-12 -right-12 w-48 h-48 rounded-full"
-              style={{
-                background: "radial-gradient(circle, rgba(201,150,44,0.08) 0%, transparent 70%)",
-                filter: "blur(20px)",
-              }}
-            />
-            <div className="relative z-10 grid grid-cols-2 gap-6">
-              {[
-                { val: "2010", label: "Founded" },
-                { val: "48", label: "Cities" },
-                { val: "200+", label: "Specialists" },
-                { val: "₹2,400Cr+", label: "Transacted" },
-              ].map(({ val, label }) => (
-                <div key={label} className="flex flex-col gap-1">
-                  <span
-                    className="text-3xl font-bold"
-                    style={{ fontFamily: "'Playfair Display', serif", color: "var(--home-gold)" }}
-                  >
-                    {val}
-                  </span>
-                  <span className="text-sm" style={{ color: "var(--home-text-muted)" }}>
-                    {label}
-                  </span>
+      {/* Hero & Stats Unified Section */}
+      <section className="pt-32 pb-24 bg-[#FAF9F6]">
+        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+          
+          {/* Top Header Row */}
+          <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
+            <div className="flex-1 max-w-2xl">
+              <div className="flex items-center gap-2 mb-6">
+                <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
                 </div>
-              ))}
+                <span className="text-[14px] font-semibold text-[#111827] tracking-widest uppercase">ABOUT US</span>
+              </div>
+              <h1 className="text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.1] tracking-tight">
+                Building dreams, <br/>one home at a time
+              </h1>
+            </div>
+            
+            <div className="flex-1 max-w-md pt-2 md:pt-16">
+              <p className="text-gray-600 text-[18px] md:text-[20px] leading-relaxed mb-8 font-light">
+                We're more than real estate agents — we're your trusted partners, helping you find the right property with confidence and ease.
+              </p>
+              <Link href="/contact" className="bg-[#111827] text-white px-8 py-3.5 rounded-full text-[15px] font-medium hover:bg-gray-800 transition-colors inline-block shadow-lg">
+                Contact us
+              </Link>
             </div>
           </div>
+
+          {/* Images Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
+            <div className="col-span-1 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
+              <img src="/Images/Hero.png" alt="Interior Details" className="w-full h-full object-cover" />
+            </div>
+            <div className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
+              <img src="/Images/Apartments.png" alt="Modern House Exterior" className="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          {/* Stats Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200/60 pb-12">
+            
+            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pr-8">
+              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>
+              <h4 className="text-[18px] text-[#111827] font-medium">Properties sold</h4>
+              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
+                Over $150M in sales, helping clients find homes and investments with ease and confidence.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:px-12">
+              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">500+</h2>
+              <h4 className="text-[18px] text-[#111827] font-medium">Happy clients</h4>
+              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
+                More than 500 satisfied clients trust us to make their real estate journey smooth and successful.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pl-12">
+              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">20+</h2>
+              <h4 className="text-[18px] text-[#111827] font-medium">Years of expertise</h4>
+              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
+                Over 20 years of experience guiding clients with market insight and professional advice.
+              </p>
+            </div>
+
+          </div>
+
         </div>
       </section>
 
