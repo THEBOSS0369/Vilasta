@@ -5,6 +5,7 @@ import HomeFooter from "@/components/home/HomeFooter";
 import { Bed, Bath, Square, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import CTASection from "@/components/home/CTASection";
 
 // Generate static params for all properties so they compile statically
 export function generateStaticParams() {
@@ -205,11 +206,22 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 </Link>
               ))}
             </div>
+            
+            {/* CTA Button */}
+            <div className="mt-16 flex justify-center">
+              <Link 
+                href="/properties"
+                className="bg-black text-white px-8 py-4 rounded-full text-[16px] font-medium hover:bg-black/80 transition-colors shadow-sm"
+              >
+                See All Properties
+              </Link>
+            </div>
           </div>
 
         </div>
       </section>
       
+      <CTASection />
       <HomeFooter />
     </main>
   );
