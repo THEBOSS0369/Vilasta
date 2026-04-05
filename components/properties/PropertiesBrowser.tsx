@@ -52,7 +52,7 @@ const allProperties = [
     category: "Apartments",
     agent: {
       name: "Rachel Gray",
-      image: "https://images.unsplash.com/photo-1573496359142-auto=format&fit=crop&w=150&q=80"
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80"
     },
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
   },
@@ -71,7 +71,7 @@ const allProperties = [
       name: "Daniel Wong",
       image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80"
     },
-    image: "https://images.unsplash.com/photo-1600607687931-cebc5a7dd22a?auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/zbnP66tSHsG2ITsRRkXMS0DtIw.jpg?scale-down-to=1024&width=1300&height=817"
   },
   {
     id: 5,
@@ -105,7 +105,7 @@ const allProperties = [
       name: "Emma Johnson",
       image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80"
     },
-    image: "https://images.unsplash.com/photo-1628012198083-207dca261c6b?auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/BCsBn4mJ5TslXew2e8cpiTNDhLo.jpg?width=841&height=533"
   }
 ];
 
