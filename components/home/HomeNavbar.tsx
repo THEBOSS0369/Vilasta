@@ -56,7 +56,7 @@ export default function HomeNavbar() {
           </Link>
 
           {/* Desktop Nav (Perfect Nestora Style White Pill) */}
-          <ul className="hidden md:flex items-center gap-1.5 bg-white rounded-full p-2 shadow-sm">
+          <ul className="hidden md:flex items-center bg-white rounded-full shadow-sm overflow-hidden p-1.5">
             {navLinks.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
               
