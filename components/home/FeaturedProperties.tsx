@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { 
   MapPin, 
   ChevronDown, 
@@ -65,9 +66,9 @@ export default function FeaturedProperties() {
               <SlidersHorizontal size={14} /> Filter
             </button> */}
             {/* Search Button */}
-            <button className="flex items-center gap-2 bg-[#A0701F] rounded-[14px] px-8 py-2.5 text-white text-md font-normal hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
+            <Link href="/properties" className="flex items-center gap-2 bg-[#A0701F] rounded-[14px] px-8 py-2.5 text-white text-md font-normal hover:bg-[#8A5F19] transition-colors ml-0 xl:ml-2 shadow-md">
               <Search size={14} /> See All Properties
-            </button>
+            </Link>
           </div>
 
           {/* Right Sort (Absolute on large screens to keep center balanced) */}
@@ -93,9 +94,9 @@ export default function FeaturedProperties() {
                 <p className="flex items-center gap-1.5 text-gray-300 text-[15px]"><MapPin size={16}/> Bogor Tengah</p>
                 <p className="text-[22px] font-semibold text-white tracking-tight">$250,000</p>
               </div>
-              <button className="w-full bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md">
+              <Link href="/properties" className="w-full block text-center bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md hover:bg-[#8A5F19] transition-colors">
                 Details
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -113,9 +114,9 @@ export default function FeaturedProperties() {
                 <p className="flex items-center gap-1.5 text-gray-300 text-[15px]"><MapPin size={16}/> Goa, India</p>
                 <p className="text-[22px] font-semibold text-white tracking-tight">$450,000</p>
               </div>
-              <button className="w-full bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md">
+              <Link href="/properties" className="w-full block text-center bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md hover:bg-[#8A5F19] transition-colors">
                 Details
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -133,9 +134,9 @@ export default function FeaturedProperties() {
                 <p className="flex items-center gap-1.5 text-gray-300 text-[15px]"><MapPin size={16}/> Pune, India</p>
                 <p className="text-[22px] font-semibold text-white tracking-tight">$120,000</p>
               </div>
-              <button className="w-full bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md">
+              <Link href="/properties" className="w-full block text-center bg-[#A0701F] text-white py-3.5 rounded-[14px] text-[15px] font-medium shadow-md hover:bg-[#8A5F19] transition-colors">
                 Details
-              </button>
+              </Link>
             </div>
           </div>
 
