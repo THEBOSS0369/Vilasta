@@ -4,6 +4,7 @@ import HomeFooter from "@/components/home/HomeFooter";
 import Link from "next/link";
 import { Award, Target, Eye, Heart } from "lucide-react";
 import OurProcessSection from "@/components/about/OurProcessSection";
+import OurTeamSection from "@/components/about/OurTeamSection";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Real Estate",
@@ -195,6 +196,9 @@ export default function AboutPage() {
       {/* Values */}
       {/* Our Process Section */}
       <OurProcessSection />
+
+      {/* Our Team Section */}
+      <OurTeamSection />
 
       {/* Values */}
       <section className="py-24 px-6 lg:px-10 bg-white">
