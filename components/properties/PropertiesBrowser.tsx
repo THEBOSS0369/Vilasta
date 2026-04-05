@@ -3,111 +3,8 @@
 import React, { useState, useMemo } from "react";
 import { Bed, Bath, Square, MapPin } from "lucide-react";
 
-// Mock Data
-const allProperties = [
-  {
-    id: 1,
-    title: "South Sunlight Apartment",
-    location: "Staten Island",
-    price: 1200,
-    priceDisplay: "$1,200/mo",
-    beds: 4,
-    baths: 2,
-    sqft: 1600,
-    type: "Rent",
-    category: "Apartments",
-    agent: {
-      name: "Rachel Gray",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 2,
-    title: "Marble House",
-    location: "Queens",
-    price: 550000,
-    priceDisplay: "$550,000",
-    beds: 4,
-    baths: 3,
-    sqft: 2500,
-    type: "Sell",
-    category: "Houses",
-    agent: {
-      name: "Steve Parker",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 3,
-    title: "Panoramic Penthouse",
-    location: "Manhattan",
-    price: 8500,
-    priceDisplay: "$8,500/mo",
-    beds: 3,
-    baths: 3,
-    sqft: 2100,
-    type: "Rent",
-    category: "Apartments",
-    agent: {
-      name: "Rachel Gray",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 4,
-    title: "Eco-Friendly Villa",
-    location: "Staten Island",
-    price: 1250000,
-    priceDisplay: "$1,250,000",
-    beds: 5,
-    baths: 4,
-    sqft: 3200,
-    type: "Sell",
-    category: "Villas",
-    agent: {
-      name: "Daniel Wong",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://framerusercontent.com/images/zbnP66tSHsG2ITsRRkXMS0DtIw.jpg?scale-down-to=1024&width=1300&height=817"
-  },
-  {
-    id: 5,
-    title: "Williamsburg Condo",
-    location: "Brooklyn",
-    price: 850000,
-    priceDisplay: "$850,000",
-    beds: 2,
-    baths: 2,
-    sqft: 1100,
-    type: "Sell",
-    category: "Condos",
-    agent: {
-      name: "Steve Parker",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 6,
-    title: "Hudson River Estate",
-    location: "The Bronx",
-    price: 4500000,
-    priceDisplay: "$4,500,000",
-    beds: 6,
-    baths: 6,
-    sqft: 8500,
-    type: "Sell",
-    category: "Villas",
-    agent: {
-      name: "Emma Johnson",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80"
-    },
-    image: "https://framerusercontent.com/images/BCsBn4mJ5TslXew2e8cpiTNDhLo.jpg?width=841&height=533"
-  }
-];
+import Link from "next/link";
+import { allProperties } from "@/lib/data/properties";
 
 const FilterPill = ({ label, isActive, onClick }: { label: string, isActive: boolean, onClick: () => void }) => (
   <button 
@@ -231,7 +128,8 @@ export default function PropertiesBrowser() {
                   <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
                </div>
             ) : filteredProperties.map((prop) => (
-              <div 
+              <Link 
+                href={`/properties/${prop.id}`}
                 key={prop.id} 
                 className="bg-[#FAFAFA] rounded-[32px] p-4 flex flex-col group transition-all duration-300 hover:shadow-md cursor-pointer border border-transparent hover:border-gray-200"
               >
@@ -280,7 +178,7 @@ export default function PropertiesBrowser() {
                   </div>
                 </div>
 
-              </div>
+              </Link>
             ))}
           </div>
 
