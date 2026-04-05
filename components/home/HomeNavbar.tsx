@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "/", active: true },
+  { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
   { label: "Properties", href: "/properties" },
   { label: "Services", href: "/services" },
@@ -13,6 +15,7 @@ const navLinks = [
 ];
 
 export default function HomeNavbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -54,16 +57,29 @@ export default function HomeNavbar() {
 
           {/* Desktop Nav (Perfect Nestora Style White Pill) */}
           <ul className="hidden md:flex items-center gap-1.5 bg-white rounded-full p-2 shadow-sm">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className={`text-[15px] font-medium transition-colors duration-200 px-7 py-2.5 rounded-full flex items-center justify-center ${link.active ? 'bg-black text-white' : 'text-gray-900 hover:bg-gray-50'}`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+              
+              return (
+                <li key={link.label} className="relative">
+                  {isActive && (
+                    <motion.div
+                      layoutId="active-nav-pill"
+                      className="absolute inset-0 bg-black rounded-full z-0"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <Link
+                    href={link.href}
+                    className={`relative z-10 text-[15px] font-medium transition-colors duration-200 px-7 py-2.5 rounded-full flex items-center justify-center ${
+                      isActive ? 'text-white' : 'text-gray-900 hover:bg-gray-50'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Contact & CTA */}
@@ -106,19 +122,22 @@ export default function HomeNavbar() {
             onClick={(e) => e.stopPropagation()}
             style={{ borderLeft: "1px solid var(--home-border)" }}
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-lg font-medium py-2 border-b ${link.active ? 'text-gray-900' : 'text-gray-500'} transition-colors`}
-                style={{
-                  borderColor: "var(--home-surface-2)",
-                }}
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`text-lg font-medium py-2 border-b ${isActive ? 'text-gray-900' : 'text-gray-500'} transition-colors`}
+                  style={{
+                    borderColor: isActive ? "var(--home-text)" : "var(--home-surface-2)",
+                  }}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <div className="mt-4 flex flex-col gap-4">
               <a href="tel:+919876543210" className="text-base font-semibold text-gray-800 text-center">
                 +91 98765 43210
