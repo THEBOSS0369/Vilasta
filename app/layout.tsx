@@ -30,9 +30,9 @@ const dmSans = DM_Sans({ subsets: ["latin"], fallback: ["sans-serif"] });
 
 // const activeFont = inter;                 // <-- Currently using Inter
 // const activeFont = spaceGrotesk;       // <-- Uncomment to use Space Grotesk
-// const activeFont = hankenGrotesk;      // <-- Uncomment to use Hanken Grotesk
+const activeFont = hankenGrotesk;      // <-- Uncomment to use Hanken Grotesk
 // const activeFont = schibstedGrotesk;   // <-- Uncomment to use Schibsted Grotesk
-const activeFont = dmSans;             // <-- Uncomment to use DM Sans
+// const activeFont = dmSans;             // <-- Uncomment to use DM Sans
 
 
 export const metadata: Metadata = {

@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/", active: true },
-  { label: "Property", href: "/properties" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "About us", href: "/about" },
+  { label: "Properties", href: "/properties" },
+  { label: "Services", href: "/services" },
+  { label: "FAQs", href: "/faqs" },
 ];
 
 export default function HomeNavbar() {
@@ -30,37 +31,34 @@ export default function HomeNavbar() {
           backdropFilter: scrolled ? "blur(10px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(10px)" : "none",
           borderBottom: scrolled ? "1px solid var(--home-border)" : "none",
-          paddingTop: scrolled ? "0.5rem" : "1.5rem",
+          paddingTop: scrolled ? "0.5rem" : "0.75rem",
           paddingBottom: scrolled ? "0.5rem" : "0",
         }}
       >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16">
+        <nav className="max-w-[1600px] w-full mx-auto px-6 lg:px-12 flex items-center justify-between h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div
-              className="w-6 h-6 rounded-sm flex items-center justify-center transform rotate-45"
+              className="w-7 h-7 rounded-md flex items-center justify-center transform rotate-45"
               style={{ background: "var(--home-gold)" }}
             >
-              <div className="w-2.5 h-2.5 bg-white transform -rotate-45" />
+              <div className="w-3 h-3 bg-white transform -rotate-45" />
             </div>
             <span
-              className="text-xl font-bold tracking-tight"
-              style={{
-                
-                color: "var(--home-text)",
-              }}
+              className="text-2xl font-bold tracking-tight"
+              style={{ color: "var(--home-text)" }}
             >
               Vilasta
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <ul className="hidden md:flex items-center gap-2 bg-white/80 rounded-full px-2 py-1.5 border border-gray-100 shadow-sm" style={{ backdropFilter: "blur(10px)" }}>
+          {/* Desktop Nav (Perfect Nestora Style White Pill) */}
+          <ul className="hidden md:flex items-center gap-1.5 bg-white rounded-full p-2 shadow-sm">
             {navLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className={`text-sm font-medium transition-colors duration-200 px-4 py-2 rounded-full ${link.active ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'}`}
+                  className={`text-[15px] font-medium transition-colors duration-200 px-7 py-2.5 rounded-full flex items-center justify-center ${link.active ? 'bg-black text-white' : 'text-gray-900 hover:bg-gray-50'}`}
                 >
                   {link.label}
                 </Link>
@@ -69,17 +67,18 @@ export default function HomeNavbar() {
           </ul>
 
           {/* Contact & CTA */}
-          <div className="hidden md:flex items-center gap-6">
-            <a href="tel:+919876543210" className="text-sm font-semibold text-gray-800 hover:text-gray-500 transition-colors">
-              +91 98765 43210
+          <div className="hidden md:flex items-center gap-8">
+            <a href="tel:+919876543210" className="flex items-center gap-2 group text-gray-900 hover:text-black">
+              <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" />
+              <span className="text-[15px] font-medium border-b hover:border-b-[1.5px] border-gray-900 group-hover:border-black pb-[0.5px]">
+                +91 98765 43210
+              </span>
             </a>
             <Link
-              href="/academy"
-              id="join-academy-nav-btn"
-              className="btn-gold px-6 py-2.5 text-sm rounded-full flex items-center gap-1.5 cursor-pointer shadow-md"
+              href="/register"
+              className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
-              <span>Join Academy</span>
-              <ArrowUpRight size={16} />
+              Register
             </Link>
           </div>
 
@@ -125,12 +124,11 @@ export default function HomeNavbar() {
                 +91 98765 43210
               </a>
               <Link
-                href="/academy"
-                className="btn-gold px-5 py-3 text-sm rounded-full text-center flex items-center justify-center gap-2"
+                href="/register"
+                className="bg-[#A0701F] text-white px-5 py-3 text-[14px] font-medium rounded-full text-center"
                 onClick={() => setMobileOpen(false)}
               >
-                Join Academy
-                <ArrowUpRight size={16} />
+                Register
               </Link>
             </div>
           </div>
