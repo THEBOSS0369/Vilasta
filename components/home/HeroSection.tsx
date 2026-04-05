@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Home, DollarSign, Bed, Search } from "lucide-react";
+import { Search, ChevronsUpDown } from "lucide-react";
 
 export default function HeroSection() {
   return (
@@ -27,67 +27,70 @@ export default function HeroSection() {
       </div>
 
       {/* Floating Search Bar */}
-      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-full max-w-4xl px-4 z-20">
-        <div className="bg-white rounded-xl p-3 md:rounded-full md:p-2.5 shadow-[0_15px_40px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0 border border-gray-100">
-            
-            {/* Location */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Location</span>
-              <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>Mumbai, India</option>
-                  <option>New Delhi, India</option>
-                  <option>Bengaluru, India</option>
-                </select>
-              </div>
+      <div className="absolute -bottom-[66px] left-1/2 -translate-x-1/2 w-full max-w-[1600px] px-6 lg:px-12 z-20">
+        <div className="bg-white rounded-[12px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
+          
+          {/* Building Type */}
+          <div className="flex-1 w-full flex flex-col gap-2.5">
+            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Building Type</label>
+            <div className="relative">
+              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>Penthouse</option>
+              </select>
+              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             </div>
+          </div>
 
-            {/* Property */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Property</span>
-              <div className="flex items-center gap-2">
-                <Home size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>Villa</option>
-                  <option>Apartment</option>
-                  <option>Penthouse</option>
-                </select>
-              </div>
+          {/* Category */}
+          <div className="flex-1 w-full flex flex-col gap-2.5">
+            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Category</label>
+            <div className="relative">
+              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[14px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
+                <option>Buy</option>
+                <option>Rent</option>
+                <option>Lease</option>
+              </select>
+              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             </div>
+          </div>
 
-            {/* Price */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Max Price</span>
-              <div className="flex items-center gap-2">
-                <DollarSign size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>₹10 Cr</option>
-                  <option>₹20 Cr</option>
-                  <option>₹50 Cr</option>
-                </select>
-              </div>
+          {/* Price */}
+          <div className="flex-1 w-full flex flex-col gap-2.5">
+            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Price</label>
+            <div className="relative">
+              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
+                <option>$100k - $1M</option>
+                <option>$1M - $5M</option>
+                <option>$5M+</option>
+              </select>
+              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             </div>
+          </div>
 
-            {/* Beds */}
-            <div className="flex-1 flex flex-col px-6 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Beds</span>
-              <div className="flex items-center gap-2">
-                <Bed size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>3 Beds</option>
-                  <option>4 Beds</option>
-                  <option>5+ Beds</option>
-                </select>
-              </div>
+          {/* Location */}
+          <div className="flex-1 w-full flex flex-col gap-2.5">
+            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Location</label>
+            <div className="relative">
+              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
+                <option>Canada</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+              </select>
+              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             </div>
+          </div>
 
-            {/* Search Button */}
-            <button className="w-full md:w-auto btn-gold px-8 py-4 rounded-full flex items-center justify-center gap-2 text-sm ml-2">
-              <Search size={16} />
+          {/* Search Button */}
+          <div className="w-full md:w-auto flex">
+            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-full rounded-[14px] flex items-center justify-center gap-2.5 text-[15px] font-medium transition-colors w-full md:w-auto shadow-md min-w-[160px]">
+              <Search size={18} strokeWidth={2} />
               Search
             </button>
           </div>
+
+        </div>
         </div>
     </section>
   );
