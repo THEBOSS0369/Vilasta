@@ -38,7 +38,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-24 bg-white relative">
+    <section id="faq" className="py-24 bg-white relative">
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Header Block */}

@@ -10,8 +10,8 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
   { label: "Properties", href: "/properties" },
-  { label: "Services", href: "/services" },
-  { label: "FAQs", href: "/faqs" },
+  { label: "Services", href: "/#services" },
+  { label: "FAQs", href: "/#faq" },
 ];
 
 export default function HomeNavbar() {

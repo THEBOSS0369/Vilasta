@@ -27,7 +27,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section className="py-24 bg-white relative">
+    <section id="services" className="py-24 bg-white relative">
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Header Block */}
