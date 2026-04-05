@@ -68,22 +68,22 @@ export default function HeroSection() {
         className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block z-0"
       />
 
-      {/* Text Content (Absolutely positioned over the sky) */}
-      <div className="absolute inset-x-0 top-0 z-10 pt-40 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
+      {/* Text Content */}
+      <div className="absolute inset-x-0 top-0 z-10 pt-32 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
         <h1
-          className="text-5xl md:text-6xl lg:text-7xl font-bold mb-5 tracking-tight leading-tight"
+          className="text-[40px] leading-[1.2] md:text-6xl lg:text-[72px] font-bold mb-5 md:mb-6 tracking-tight md:leading-tight"
           style={{ color: "var(--home-text)" }}
         >
-          Discover Homes Built on<br />Trust & Elegance
+          Discover Homes Built on<br className="hidden md:block" /> Trust & Elegance
         </h1>
-        <p className="text-gray-600 font-medium max-w-2xl mx-auto text-sm md:text-base leading-relaxed animate-delay-100 mb-10">
+        <p className="text-gray-700 font-medium max-w-[90%] md:max-w-2xl mx-auto text-[15px] md:text-[18px] leading-[1.6] md:leading-relaxed animate-delay-100 mb-10">
           Find your dream home with ease. We offer an extensive selection of premium
           properties across India to suit every lifestyle and budget.
         </p>
       </div>
 
       {/* Floating Search Bar */}
-      <div className="absolute -bottom-[66px] left-1/2 -translate-x-1/2 w-full max-w-[1600px] px-6 lg:px-12 z-20">
+      <div className="relative -mt-8 z-20 w-full max-w-[1600px] mx-auto px-6 lg:px-12 md:mt-0 md:absolute md:-bottom-[66px] md:left-1/2 md:-translate-x-1/2">
         <div className="bg-white rounded-[24px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
           
           <CustomDropdown label="Building Type" placeholder="Apartment" options={["Apartment", "Villa", "Penthouse", "Townhouse", "Studio"]} />
