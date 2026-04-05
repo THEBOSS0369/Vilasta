@@ -36,7 +36,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
     <main className="bg-white min-h-screen">
       <HomeNavbar />
       
-      <section className="pt-40 pb-24">
+      <section className="pt-30 md:pt-40 pb-24">
         <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Header Block */}

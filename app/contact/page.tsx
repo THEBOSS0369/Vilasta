@@ -8,7 +8,7 @@ export default function ContactPage() {
     <main className="bg-white min-h-screen flex flex-col">
       <HomeNavbar />
       
-      <section className="flex-1 pt-40 pb-32">
+      <section className="flex-1 pt-30 md:pt-40 pb-32">
         <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           <div className="flex flex-col lg:flex-row justify-between items-start gap-16 lg:gap-12 xl:gap-24">
