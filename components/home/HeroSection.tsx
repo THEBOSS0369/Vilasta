@@ -1,6 +1,62 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import { Search, ChevronsUpDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const CustomDropdown = ({ label, options, placeholder }: { label: string, options: string[], placeholder: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState(placeholder);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  return (
+    <div className="flex-1 w-full flex flex-col gap-2.5 relative" ref={dropdownRef}>
+      <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">{label}</label>
+      <div 
+        className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 cursor-pointer flex items-center justify-between transition-colors hover:bg-gray-200"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="truncate pr-2">{selected}</span>
+        <ChevronsUpDown size={15} className="text-gray-400 flex-shrink-0" />
+      </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.15 }}
+            className="absolute top-[88px] left-0 w-full bg-white border border-gray-100 rounded-[12px] shadow-[0_15px_40px_rgba(0,0,0,0.12)] z-50 overflow-hidden flex flex-col py-2"
+          >
+            {options.map((opt) => (
+              <div 
+                key={opt}
+                className={`px-6 py-3 cursor-pointer text-[14px] font-medium transition-colors ${selected === opt ? 'bg-gray-50 text-gray-900' : 'text-gray-600 hover:bg-[#f3f4f6] hover:text-gray-900'}`}
+                onClick={() => {
+                  setSelected(opt);
+                  setIsOpen(false);
+                }}
+              >
+                {opt}
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export default function HeroSection() {
   return (
@@ -28,70 +84,23 @@ export default function HeroSection() {
 
       {/* Floating Search Bar */}
       <div className="absolute -bottom-[66px] left-1/2 -translate-x-1/2 w-full max-w-[1600px] px-6 lg:px-12 z-20">
-        <div className="bg-white rounded-[12px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
+        <div className="bg-white rounded-[24px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
           
-          {/* Building Type */}
-          <div className="flex-1 w-full flex flex-col gap-2.5">
-            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Building Type</label>
-            <div className="relative">
-              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
-                <option>Apartment</option>
-                <option>Villa</option>
-                <option>Penthouse</option>
-              </select>
-              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-            </div>
-          </div>
+          <CustomDropdown label="Building Type" placeholder="Apartment" options={["Apartment", "Villa", "Penthouse", "Townhouse", "Studio"]} />
+          <CustomDropdown label="Category" placeholder="Buy" options={["Buy", "Rent", "Lease", "Sublet"]} />
+          <CustomDropdown label="Price" placeholder="$100k - $1M" options={["$100k - $1M", "$1M - $5M", "$5M+", "Custom Range"]} />
+          <CustomDropdown label="Location" placeholder="Canada" options={["Canada", "United States", "United Kingdom", "Australia", "UAE"]} />
 
-          {/* Category */}
-          <div className="flex-1 w-full flex flex-col gap-2.5">
-            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Category</label>
-            <div className="relative">
-              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[14px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
-                <option>Buy</option>
-                <option>Rent</option>
-                <option>Lease</option>
-              </select>
-              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Price */}
-          <div className="flex-1 w-full flex flex-col gap-2.5">
-            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Price</label>
-            <div className="relative">
-              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
-                <option>$100k - $1M</option>
-                <option>$1M - $5M</option>
-                <option>$5M+</option>
-              </select>
-              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="flex-1 w-full flex flex-col gap-2.5">
-            <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">Location</label>
-            <div className="relative">
-              <select className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 appearance-none outline-none cursor-pointer pr-10">
-                <option>Canada</option>
-                <option>United States</option>
-                <option>United Kingdom</option>
-              </select>
-              <ChevronsUpDown size={15} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Search Button */}
-          <div className="w-full md:w-auto flex">
-            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-full rounded-[14px] flex items-center justify-center gap-2.5 text-[15px] font-medium transition-colors w-full md:w-auto shadow-md min-w-[160px]">
-              <Search size={18} strokeWidth={2} />
+          {/* Search Button (Exactly equal width to dropdowns) */}
+          <div className="flex-1 w-full flex flex-col justify-end">
+            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md">
+              <Search size={19} strokeWidth={2.5} />
               Search
             </button>
           </div>
 
         </div>
-        </div>
+      </div>
     </section>
   );
 }
