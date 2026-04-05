@@ -163,7 +163,7 @@ export default function PropertiesBrowser() {
 
           <div className="flex-1 max-w-md pt-2 text-left md:text-right">
             <p className="text-gray-600 text-[18px] md:text-[20px] leading-relaxed font-light md:text-left">
-              Stay ahead of the curve with our newest listings — handpicked homes and investments recently added to the market.
+              Stay ahead of the curve with our newest listings <br/> — handpicked homes and investments recently added to the market.
             </p>
           </div>
         </div>

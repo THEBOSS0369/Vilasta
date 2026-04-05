@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import PropertiesBrowser from "@/components/properties/PropertiesBrowser";
+import FAQSection from "@/components/home/FAQSection";
+import CTASection from "@/components/home/CTASection";
 
 export const metadata: Metadata = {
   title: "Latest Properties | Vilasta Real Estate",
@@ -16,6 +18,9 @@ export default function PropertiesPage() {
       
       {/* Dynamic Properties Browser Dashboard */}
       <PropertiesBrowser />
+
+      <FAQSection />
+      <CTASection />
 
       <HomeFooter />
     </main>
