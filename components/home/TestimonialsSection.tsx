@@ -53,6 +53,57 @@ const testimonials = [
   }
 ];
 
+const testimonials2 = [
+  {
+    title: "Seamless Journey",
+    text: `"I was dreading the paperwork, but Vilasta made it a breeze. We literally moved in two weeks after our first viewing!"`,
+    name: "William H.",
+    avatar: "https://randomuser.me/api/portraits/men/11.jpg"
+  },
+  {
+    title: "Best Local Knowledge",
+    text: `"Finding a pet-friendly apartment within my budget seemed impossible until I met this team. Their local insight is unmatched."`,
+    name: "Emily W.",
+    avatar: "https://randomuser.me/api/portraits/women/14.jpg"
+  },
+  {
+    title: "Amazing ROI",
+    text: `"Their investment consulting is incredible. They pointed me toward an up-and-coming neighborhood that has already appreciated 15%."`,
+    name: "Marcus L.",
+    avatar: "https://randomuser.me/api/portraits/men/29.jpg"
+  },
+  {
+    title: "Highly Recommend",
+    text: `"Very transparent about all costs involved. No hidden fees, no surprises. Straightforward, honest, and completely professional."`,
+    name: "Sophia B.",
+    avatar: "https://randomuser.me/api/portraits/women/24.jpg"
+  },
+  {
+    title: "A Class Apart",
+    text: `"The 3D tours saved me so much time. I was able to effortlessly narrow down my choices from the absolute comfort of my couch."`,
+    name: "Aarav P.",
+    avatar: "https://randomuser.me/api/portraits/men/51.jpg"
+  },
+  {
+    title: "Unmatched Support",
+    text: `"Even after the sale was finalized, they reached out to ensure we were settling in well and gave us excellent contractor recommendations."`,
+    name: "Isabella K.",
+    avatar: "https://randomuser.me/api/portraits/women/59.jpg"
+  },
+  {
+    title: "Smooth Negotiation",
+    text: `"They fiercely negotiated on our behalf and secured the property for significantly under asking price. Couldn't be happier!"`,
+    name: "Thomas G.",
+    avatar: "https://randomuser.me/api/portraits/men/63.jpg"
+  },
+  {
+    title: "The Gold Standard",
+    text: `"Professional, punctual, and highly attentive. The entire buying process felt like an absolute white-glove VIP experience."`,
+    name: "Priya M.",
+    avatar: "https://randomuser.me/api/portraits/women/71.jpg"
+  }
+];
+
 export default function TestimonialsSection() {
   return (
     <section className="py-24 bg-[#FAF9F6] relative overflow-hidden">
@@ -65,6 +116,16 @@ export default function TestimonialsSection() {
           animation: marquee 50s linear infinite;
         }
         .animate-marquee:hover {
+          animation-play-state: paused;
+        }
+        @keyframes marquee-reverse {
+          0% { transform: translateX(calc(-50% - 12px)); }
+          100% { transform: translateX(0); }
+        }
+        .animate-marquee-reverse {
+          animation: marquee-reverse 50s linear infinite;
+        }
+        .animate-marquee-reverse:hover {
           animation-play-state: paused;
         }
       `}} />
@@ -83,16 +144,42 @@ export default function TestimonialsSection() {
         </div>
       </div>
 
-      {/* Marquee Row */}
+      {/* Marquee Rows Container */}
       <div 
-        className="w-full overflow-hidden"
+        className="w-full overflow-hidden flex flex-col gap-6"
         style={{
           maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         }}
       >
-        <div className="flex w-max animate-marquee gap-6 py-4 px-6">
+        {/* Top Row (Right to Left) */}
+        <div className="flex w-max animate-marquee gap-6 py-2 px-6">
           {[...testimonials, ...testimonials].map((t, i) => (
+            <div 
+              key={i} 
+              className="flex flex-col bg-white rounded-[24px] p-8 border border-white shadow-sm w-[300px] md:w-[360px] flex-shrink-0 transition-transform duration-300 hover:shadow-md hover:-translate-y-1"
+            >
+              <div className="flex gap-1 mb-5">
+                {[...Array(5)].map((_, j) => (
+                  <Star key={j} className="text-[#FBBF24]" size={16} fill="currentColor" stroke="transparent" />
+                ))}
+              </div>
+              <h4 className="text-[18px] font-medium text-gray-900 mb-3">{t.title}</h4>
+              <p className="text-gray-500 text-[15px] leading-relaxed mb-20 flex-1">{t.text}</p>
+              
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-11 h-11 rounded-full overflow-hidden flex-shrink-0">
+                  <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
+                </div>
+                <span className="text-[15px] font-medium text-gray-900">{t.name}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Row (Left to Right) */}
+        <div className="flex w-max animate-marquee-reverse gap-6 py-2 px-6">
+          {[...testimonials2, ...testimonials2].map((t, i) => (
             <div 
               key={i} 
               className="flex flex-col bg-white rounded-[24px] p-8 border border-white shadow-sm w-[300px] md:w-[360px] flex-shrink-0 transition-transform duration-300 hover:shadow-md hover:-translate-y-1"
