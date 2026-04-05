@@ -15,13 +15,13 @@ export default function CTASection() {
             className="absolute inset-0 w-full h-full object-cover"
           />
           {/* Dark Overlay for readability */}
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-black/20" />
           
           <div className="relative z-10 text-center w-full max-w-4xl px-6 flex flex-col items-center">
             <h2 className="text-4xl md:text-[56px] font-semibold text-white mb-6 tracking-tight leading-[1.1]">
               Ready to find your dream home?
             </h2>
-            <p className="text-gray-200 text-[16px] md:text-[18px] mb-10 leading-relaxed font-normal max-w-2xl">
+            <p className="text-white text-[16px] md:text-[18px] mb-10 leading-relaxed font-normal max-w-2xl">
               Whether you’re buying, selling, or investing, our team is here to guide you every step of the way. Let’s make your next move simple and successful.
             </p>
             
