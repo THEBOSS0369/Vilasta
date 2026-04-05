@@ -4,6 +4,7 @@ import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import { Bed, Bath, Square, MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 // Generate static params for all properties so they compile statically
 export function generateStaticParams() {
@@ -19,6 +20,11 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   if (!property) {
     notFound();
   }
+
+  // Derive 3 Reccomended properties
+  const exactMatches = allProperties.filter(p => p.id !== property.id && p.type === property.type && p.category === property.category);
+  const otherMatches = allProperties.filter(p => p.id !== property.id && !exactMatches.includes(p));
+  const recommendedProperties = [...exactMatches, ...otherMatches].slice(0, 3);
 
   // Generating dummy text based on property name naturally
   const descriptionText = `${property.title} is a radiant urban residence designed to maximize natural light and create a vibrant living space. Positioned perfectly, this property enjoys an abundance of sunshine throughout the day, enhancing its warm and inviting atmosphere. The sleek, contemporary design is complemented by high-quality finishes and an open layout, making it a perfect retreat for those seeking both style and comfort.`;
@@ -144,6 +150,61 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
 
             </div>
 
+          </div>
+
+          {/* Related Properties Section */}
+          <div className="mt-32 pt-16 border-t border-gray-100">
+            <h2 className="text-[40px] font-medium text-[#111827] tracking-tight mb-12">Related properties</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {recommendedProperties.map((prop) => (
+                <Link 
+                  href={`/properties/${prop.id}`}
+                  key={prop.id} 
+                  className="bg-[#FAFAFA] rounded-[32px] p-4 flex flex-col group transition-all duration-300 hover:shadow-md cursor-pointer border border-transparent hover:border-gray-200"
+                >
+                  <div className="w-full aspect-[4/3] rounded-[24px] overflow-hidden relative mb-5 bg-gray-200">
+                    <div className="absolute top-4 left-4 z-10 flex gap-2">
+                      <span className="bg-black text-white text-[13px] px-4 py-1.5 rounded-full font-medium">{prop.category}</span>
+                      <span className="bg-white text-black text-[13px] px-4 py-1.5 rounded-full font-medium shadow-sm">{prop.type}</span>
+                    </div>
+                    <img src={prop.image} alt={prop.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+
+                  <div className="px-2 pb-2 mt-auto">
+                    <div className="flex items-center gap-1.5 text-gray-400 mb-2">
+                      <MapPin size={16} strokeWidth={2}/>
+                      <span className="text-[15px]">{prop.location}</span>
+                    </div>
+                    
+                    <h3 className="text-[26px] font-medium text-[#111827] mb-4 leading-tight">
+                      {prop.title}
+                    </h3>
+
+                    <div className="flex items-center gap-6 text-gray-500 text-[15px] mb-8 font-light">
+                      <div className="flex items-center gap-2">
+                        <Bed size={18} strokeWidth={1.5} className="text-gray-400"/> Beds: <span className="font-medium text-[#111827]">{prop.beds}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Bath size={18} strokeWidth={1.5} className="text-gray-400"/> Baths: <span className="font-medium text-[#111827]">{prop.baths}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Square size={16} strokeWidth={1.5} className="text-gray-400"/> Sqft: <span className="font-medium text-[#111827]">{prop.sqft}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-gray-200/60 pt-5">
+                      <div className="flex items-center gap-3">
+                        <img src={prop.agent.image} alt={prop.agent.name} className="w-10 h-10 rounded-full object-cover"/>
+                        <span className="text-[15px] text-gray-600 font-medium">{prop.agent.name}</span>
+                      </div>
+                      <div className="text-[26px] font-semibold text-[#111827]">
+                        {prop.priceDisplay}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
 
         </div>
