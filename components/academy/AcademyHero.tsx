@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Play } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 export default function AcademyHero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -13,8 +13,9 @@ export default function AcademyHero() {
     offset: ["start start", "end end"],
   });
 
-  // Scale from 0.7 (approx previous 5xl width) to 1 (full 1600px width) as we scroll
-  const scale = useTransform(scrollYProgress, [0, 0.3], [0.7, 1]);
+  // Scale from 0.7 to 1 as we scroll more slowly through the hero
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.7, 0.9]);
+  const scale = useSpring(scaleValue, { stiffness: 90, damping: 20 });
   const opacity = useTransform(scrollYProgress, [0, 0.2], [0.8, 1]);
 
   return (
@@ -67,7 +68,8 @@ export default function AcademyHero() {
           className="relative w-full"
         >
           <div className="bg-white p-3 rounded-[44px] shadow-[0_45px_90px_rgba(34,120,120,0.12)] border border-gray-100/50">
-            <div className="relative aspect-[16/9] md:aspect-[21/9] rounded-[36px] overflow-hidden bg-[#E6F0F0]">
+            {/* Aspect ratio updated to match 2568/2184 approx (1.17/1) */}
+            <div className="relative aspect-[16/14] md:aspect-[25/11] rounded-[36px] bg-[#E6F0F0]">
               
               {/* Overlapping Avatars inside image */}
               <div className="absolute top-8 left-8 z-20 flex -space-x-3">
@@ -82,11 +84,9 @@ export default function AcademyHero() {
               <img 
                 src="https://framerusercontent.com/images/dMeuBameXsoi2ab6R6K60DXaMN8.png?scale-down-to=2048&width=2568&height=2184" 
                 alt="Academy Masterclass" 
-                className="w-full h-full object-cover object-center transform transition-transform duration-1000"
+                className="w-full h-full object-cover object-center "
               />
 
-              {/* Subtle Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#227878]/10 to-transparent"></div>
             </div>
           </div>
           
