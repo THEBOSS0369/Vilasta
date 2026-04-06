@@ -10,8 +10,8 @@ const navLinks = [
   { label: "Home", href: "/academy" },
   { label: "About Us", href: "/academy/about" },
   { label: "Courses", href: "/academy/courses" },
-  { label: "Services", href: "/academy/#services" },
   { label: "FAQs", href: "/academy/#faq" },
+  { label: "Contact Us", href: "/academy/contact" },
 ];
 
 export default function AcademyNavbar() {
@@ -50,7 +50,7 @@ export default function AcademyNavbar() {
           </Link>
 
           {/* Desktop Nav (Light Theme Pill) */}
-          <ul className="hidden md:flex items-center bg-white rounded-full shadow-sm overflow-hidden p-1.5 border border-gray-100">
+          <ul className="hidden md:flex items-center bg-[#f2f7f8] rounded-full overflow-hidden p-1.5 border border-[#e5f0f2]">
             {navLinks.map((link) => {
               const isActive = link.href === "/academy" ? pathname === "/academy" : pathname?.startsWith(link.href);
               
@@ -59,14 +59,14 @@ export default function AcademyNavbar() {
                   {isActive && (
                     <motion.div
                       layoutId="active-nav-pill-academy"
-                      className="absolute inset-0 bg-black rounded-full z-0"
+                      className="absolute inset-0 bg-white rounded-full z-0 shadow-sm"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
                   <Link
                     href={link.href}
                     className={`relative z-10 text-[15px] font-medium transition-colors duration-200 px-7 py-2.5 rounded-full flex items-center justify-center ${
-                      isActive ? 'text-white' : 'text-gray-900 hover:bg-gray-50'
+                      isActive ? 'text-[#111827]' : 'text-gray-600 hover:text-[#111827] hover:bg-white/40'
                     }`}
                   >
                     {link.label}
