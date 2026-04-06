@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Star, Users, BookOpen, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Star, Users, BookOpen, ArrowRight, MapPin } from "lucide-react";
 
 const courses = [
   {
@@ -14,6 +15,7 @@ const courses = [
     lessons: 20,
     students: 30,
     badge: "New",
+    location: "Live Online",
   },
   {
     id: "elite-brokerage",
@@ -25,6 +27,7 @@ const courses = [
     lessons: 32,
     students: 30,
     badge: "Premium",
+    location: "Mumbai, Training Center",
   }
 ];
 
@@ -59,15 +62,21 @@ export default function CoursesGrid() {
                   alt={course.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute top-4 left-4">
+                {/* <div className="absolute top-4 left-4">
                   <span className="bg-[#1e7380] text-white text-[12px] font-bold px-4 py-1.5 rounded-full shadow-lg">
                     {course.category}
                   </span>
-                </div>
+                </div> */}
               </div>
 
               {/* Card Body */}
               <div className="p-5 pb-7">
+                {/* Location */}
+                <div className="flex items-center gap-1 text-gray-400 text-[12px] mb-2 font-light">
+                  <MapPin size={12} className="text-[#1e7380]" />
+                  <span>{course.location}</span>
+                </div>
+                
                 {/* Title */}
                 <h3 className="text-[20px] font-semibold text-[#111827] mb-2 leading-snug min-h-[48px]">
                   {course.title}
@@ -106,7 +115,7 @@ export default function CoursesGrid() {
                 </div>
 
                 {/* Action Button */}
-                <button className="w-full bg-[#1e7380] hover:bg-[#165a64] text-white py-3.5 rounded-full text-[15px] font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-teal-900/5">
+                <button className="w-full bg-black hover:bg-gray-900 text-white py-3.5 rounded-full text-[15px] font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-black/5">
                   Preview This Course
                   <ArrowRight size={16} />
                 </button>
@@ -114,6 +123,22 @@ export default function CoursesGrid() {
             </motion.div>
           ))}
         </div>
+
+        {/* View All Button */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 flex justify-center"
+        >
+          <Link
+            href="/academy/courses"
+            className="group flex items-center gap-3 bg-white border border-gray-200 hover:border-[#1e7380] px-10 py-4 rounded-full text-[15px] font-semibold text-[#111827] transition-all hover:shadow-md active:scale-95"
+          >
+            View All Courses 
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
