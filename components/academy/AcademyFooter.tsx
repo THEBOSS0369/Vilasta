@@ -43,7 +43,7 @@ const socials = [
 export default function AcademyFooter() {
   return (
     <footer
-      className="relative overflow-hidden bg-white"
+      className="relative overflow-hidden bg-[#fbf7ef]"
       style={{
         borderTop: "1px solid #E5E7EB",
       }}

@@ -19,7 +19,7 @@ export default function AcademyHero() {
   const opacity = 1; // Removed scroll-based opacity to prevent dullness on load
 
   return (
-    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#FFFFFF]">
+    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#fbf7ef]">
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
         
 

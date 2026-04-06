@@ -17,7 +17,7 @@ export default function AcademyPage() {
       <InstructorSection />
 
       {/* Stats banner */}
-      <section className="py-24 px-6 lg:px-12 bg-white border-t border-gray-100">
+      <section className="py-24 px-6 lg:px-12 bg-[#fbf7ef] border-t border-gray-100">
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {[

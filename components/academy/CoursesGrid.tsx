@@ -115,7 +115,7 @@ export default function CoursesGrid() {
   return (
     <section
       id="courses"
-      className="py-24 px-6 lg:px-12 bg-white"
+      className="py-24 px-6 lg:px-12 bg-[#fbf7ef]"
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
