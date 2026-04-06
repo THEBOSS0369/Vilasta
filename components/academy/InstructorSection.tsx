@@ -53,7 +53,7 @@ export default function InstructorSection() {
   return (
     <section
       id="instructors"
-      className="py-24 px-6 lg:px-12 bg-[#fbf7ef]"
+      className="py-24 px-6 lg:px-12 bg-white"
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}

@@ -23,7 +23,7 @@ export default function AcademyHero() {
   return (
     <div ref={containerRef} className="overflow-hidden">
       {/* SECTION 1: Light Area (Text & Testimonials) */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-24 bg-[#fbf7ef]">
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-24 bg-white">
         <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center">
           
           {/* Text Area Container (Anchor for Testimonials) */}

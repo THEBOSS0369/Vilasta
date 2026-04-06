@@ -33,7 +33,7 @@ const courses = [
 
 export default function CoursesGrid() {
   return (
-    <section id="courses" className="py-24 px-6 lg:px-12 bg-[#fbf7ef]">
+    <section id="courses" className="py-24 px-6 lg:px-12 bg-white">
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <div className="text-center mb-20">
