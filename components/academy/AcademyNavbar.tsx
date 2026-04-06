@@ -78,10 +78,10 @@ export default function AcademyNavbar() {
 
           {/* Contact & CTA */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="/academy/contact" className="flex items-center gap-2 group text-gray-900 hover:text-black">
-              <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" />
+            <a href="/" className="flex items-center gap-2 group text-gray-900 hover:text-black">
+              {/* <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" /> */}
               <span className="text-[15px] font-medium border-b hover:border-b-[1.5px] border-gray-900 group-hover:border-black pb-[0.5px]">
-                Contact Us
+                Vilasta Realty
               </span>
             </a>
             <Link

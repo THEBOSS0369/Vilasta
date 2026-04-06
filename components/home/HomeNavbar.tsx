@@ -92,7 +92,7 @@ export default function HomeNavbar() {
             </a>
             <Link
               href="/academy"
-              className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
+              className="bg-black hover:bg-black/80 text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
              Join Academy 
             </Link>
