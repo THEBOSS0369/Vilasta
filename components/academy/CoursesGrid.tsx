@@ -133,7 +133,7 @@ export default function CoursesGrid() {
         >
           <Link
             href="/academy/courses"
-            className="group flex items-center gap-3 bg-white border border-gray-200 hover:border-[#1e7380] px-10 py-4 rounded-full text-[15px] font-semibold text-[#111827] transition-all hover:shadow-md active:scale-95"
+            className="group flex items-center justify-center gap-2 bg-[#1e7380] hover:bg-[#165a64] text-white px-9 py-3.5 text-[15px] font-medium rounded-full transition-colors active:scale-95 shadow-sm hover:shadow-md"
           >
             View All Courses 
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />

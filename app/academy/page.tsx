@@ -3,6 +3,7 @@ import AcademyHero from "@/components/academy/AcademyHero";
 import AcademyWhyChooseUs from "@/components/academy/AcademyWhyChooseUs";
 import AcademyMission from "@/components/academy/AcademyMission";
 import CoursesGrid from "@/components/academy/CoursesGrid";
+import AcademyTestimonials from "@/components/academy/AcademyTestimonials";
 import InstructorSection from "@/components/academy/InstructorSection";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function AcademyPage() {
       <AcademyWhyChooseUs />
       <AcademyMission />
       <CoursesGrid />
+      <AcademyTestimonials />
       <InstructorSection />
 
       {/* Stats banner */}
