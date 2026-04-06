@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CoursesPage() {
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pt-32 lg:pt-40 pb-0">
+    <div className="bg-white min-h-screen pt-32 lg:pt-40 pb-0">
       {/* Header */}
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 mb-16 text-center">
          <h1 className="text-4xl md:text-5xl lg:text-[64px] font-bold text-[#111827] tracking-tight mb-6">
