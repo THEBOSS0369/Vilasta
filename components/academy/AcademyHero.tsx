@@ -24,24 +24,24 @@ export default function AcademyHero() {
         
 
 
-        {/* Headline - Updated to 56px per user request */}
+        {/* Headline - Updated to Real Estate Sales focus */}
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="text-[40px] md:text-[56px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-5xl"
         >
-          Build a <span className="text-[#1e7380]">₹1 cr coaching business</span> using AI even with zero followers
+          Master the Science of <span className="text-[#1e7380]">Real Estate Sales</span> <br/> & Build Your Empire
         </motion.h1>
 
-        {/* Subtitle - Updated to 20px per user request */}
+        {/* Subtitle - More concise Brokerage/Sales focus */}
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8"
         >
-          Join Rahul's masterclass to launch and scale your coaching business with AI, no audience, and no tech skills needed.
+          Master high-ticket negotiation, lead generation, and the elite sales strategies to dominate the real estate market from India's top-performing brokers.
         </motion.p>
 
         {/* Action Buttons */}
@@ -52,13 +52,13 @@ export default function AcademyHero() {
           className="flex flex-col sm:flex-row items-center gap-4 mb-1"
         >
           <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-8 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
-            Book now
+            Explore Courses
           </button>
           <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#1e7380] text-[#1e7380] hover:bg-teal-50 px-8 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
             <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
               <Play size={10} fill="currentColor" className="ml-0.5" />
             </div>
-            Watch the intro
+            Watch Preview
           </button>
         </motion.div>
 
