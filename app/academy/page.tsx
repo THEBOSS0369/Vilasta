@@ -6,6 +6,7 @@ import CoursesGrid from "@/components/academy/CoursesGrid";
 import AcademyTestimonials from "@/components/academy/AcademyTestimonials";
 import AcademyFAQ from "@/components/academy/AcademyFAQ";
 import InstructorSection from "@/components/academy/InstructorSection";
+import AcademyCTA from "@/components/academy/AcademyCTA";
 
 export const metadata: Metadata = {
   title: "Vilasta Academy | Learn Real Estate. Build Wealth.",
@@ -23,6 +24,7 @@ export default function AcademyPage() {
       <AcademyTestimonials />
       <AcademyFAQ />
       <InstructorSection />
+      <AcademyCTA />
 
       {/* Stats banner */}
       <section className="py-24 px-6 lg:px-12 bg-[#fbf7ef] border-t border-gray-100">
