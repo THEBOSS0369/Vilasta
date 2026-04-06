@@ -138,8 +138,8 @@ export default function AcademyHero() {
       {/* SECTION 2: Full-Width Visual Section (Deep Teal) */}
       <section className="bg-[#1e7380] py-20 px-6 lg:px-12 relative">
         <div className="max-w-[1400px] mx-auto">
-          {/* Main Visual Container - Increased height and refined corners */}
-          <div className="relative w-full max-w-5xl mx-auto mb-20 overflow-hidden rounded-[14px] shadow-[0_60px_120px_rgba(0,0,0,0.3)]">
+          {/* Main Visual Container - Increased width to match homepage achievements (1600px) */}
+          <div className="relative w-full max-w-6xl mx-auto mb-20 overflow-hidden rounded-[14px] shadow-[0_60px_120px_rgba(0,0,0,0.3)]">
             <div className="relative aspect-[16/12] md:aspect-[20/12] bg-black/10">
               <img 
                 src="/images/Academy_Hero.png" 
