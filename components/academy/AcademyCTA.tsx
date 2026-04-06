@@ -5,8 +5,8 @@ import * as motion from "framer-motion/client";
 
 export default function AcademyCTA() {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-white">
-      <div className="max-w-[1600px] mx-auto bg-[#1e7380] rounded-[32px] md:rounded-[48px] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between px-10 md:px-20 py-16 lg:py-0 min-h-[460px]">
+    <section className="py-24 bg-white overflow-hidden">
+      <div className="max-w-[1600px] mx-auto bg-[#1e7380]  relative flex flex-col lg:flex-row items-center justify-between px-10 md:px-20 py-16 lg:py-0 min-h-[460px]">
         
         {/* Abstract Wavy SVG Background */}
         <div className="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none">
