@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import OurProcessSection from "@/components/about/OurProcessSection";
 import OurTeamSection from "@/components/about/OurTeamSection";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
-import FAQSection from "@/components/home/FAQSection";
-import CTASection from "@/components/home/CTASection";
+import AcademyFAQ from "@/components/academy/AcademyFAQ";
+import AcademyCTA from "@/components/academy/AcademyCTA";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Academy",
@@ -84,100 +82,11 @@ export default function AcademyAboutPage() {
 
         </div>
       </section>
-      {/* Our History Section */}
-      <section className="py-24 bg-[#FAF9F6]">
-        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
-          
-          {/* Header */}
-          <div className="flex flex-col items-center text-center mb-24">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
-              </div>
-              <span className="text-[14px] font-semibold text-[#111827] tracking-widest uppercase">OUR HISTORY</span>
-            </div>
-            <h2 className="text-4xl md:text-[56px] font-medium text-[#111827] mb-6">A legacy of trust and growth</h2>
-            <p className="text-gray-500 text-[18px] md:text-[20px] max-w-3xl leading-relaxed font-light">
-              From a small vision to a trusted real estate partner, our journey has been defined by dedication, growth, and client success.
-            </p>
-          </div>
-
-          {/* Timeline Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative w-full pt-4">
-            
-            {/* Absolute horizontal line through all dots */}
-            <div className="hidden md:block absolute top-[111px] left-0 right-0 h-[2px] bg-gray-200" />
-            
-            {/* 2005 */}
-            <div className="flex flex-col relative z-10 w-full">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2005</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">FOUNDED</span>
-              
-              <div className="flex items-center mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Started with a simple mission: to make real estate transparent, accessible, and client-focused.
-              </p>
-            </div>
-
-            {/* 2010 */}
-            <div className="flex flex-col relative z-10 w-full">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2010</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">BUILDING REPUTATION</span>
-              
-              <div className="flex items-center mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Earned trust through successful transactions and expanded services in residential and commercial real estate.
-              </p>
-            </div>
-
-            {/* 2015 */}
-            <div className="flex flex-col relative z-10 w-full">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2015</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">EXPANDING HORIZONS</span>
-              
-              <div className="flex items-center mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Reached 250+ closed deals and introduced specialized support for investors and luxury buyers.
-              </p>
-            </div>
-
-            {/* 2025 */}
-            <div className="flex flex-col relative z-10 w-full">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2025</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">LEADING TODAY</span>
-              
-              <div className="flex items-center mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                With $150M+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      {/* Our Process Section */}
-      <OurProcessSection />
-
       {/* Our Team Section */}
       <OurTeamSection />
 
-      <TestimonialsSection />
-      <FAQSection />
-      <CTASection />
+      <AcademyFAQ />
+      <AcademyCTA />
     </div>
   );
 }
