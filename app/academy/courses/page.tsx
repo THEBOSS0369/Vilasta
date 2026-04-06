@@ -3,46 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, MapPin, Users, BookOpen, CheckCircle2 } from "lucide-react";
 import AcademyCTA from "@/components/academy/AcademyCTA";
+import { allCourses as courses } from "@/lib/data/courses";
 
 export const metadata: Metadata = {
   title: "Academy Courses | Vilasta Academy",
   description: "Explore our premium offline real estate courses designed to build top-producing brokers.",
 };
-
-const courses = [
-  {
-    id: "luxury-real-estate-mastery",
-    title: "Luxury Real Estate Mastery",
-    description: "Learn the exact negotiation frameworks, marketing strategies, and client-handling techniques used by top-producing brokers to close high-ticket properties in prime markets.",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    duration: "8 Weeks",
-    format: "In-person Classroom",
-    location: "Gurugram Campus",
-    level: "Advanced",
-    price: "₹1,49,999",
-    features: [
-      "Access to ultra-HNI networking events",
-      "Live negotiation role-playing",
-      "Exclusive prime property site visits",
-    ],
-  },
-  {
-    id: "real-estate-fundamentals",
-    title: "Real Estate Brokerage Fundamentals",
-    description: "A comprehensive deep dive into the real estate business. Master property law, RERA guidelines, contracts, and lead generation to build unshakeable trust with clients.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    duration: "4 Weeks",
-    format: "In-person Classroom",
-    location: "Gurugram Campus",
-    level: "Beginner to Intermediate",
-    price: "₹49,999",
-    features: [
-      "Step-by-step lead generation blueprint",
-      "RERA compliance & contract drafting",
-      "Guaranteed internship placement assistance",
-    ],
-  }
-];
 
 export default function CoursesPage() {
   return (
@@ -85,7 +51,7 @@ export default function CoursesPage() {
                     {course.title}
                   </h3>
                   <span className="text-xl md:text-2xl font-bold tracking-tight text-[#A0701F] shrink-0 mt-1">
-                    {course.price}
+                    {course.priceDisplay}
                   </span>
                 </div>
                 
