@@ -50,28 +50,6 @@ export default function AcademyFooter() {
     >
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 pt-20 pb-10">
         
-        {/* Newsletter Section */}
-        <div className="bg-white rounded-[32px] p-8 md:p-12 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 border border-gray-100 shadow-sm">
-          <div className="max-w-xl text-center lg:text-left">
-            <h3 className="text-3xl md:text-4xl font-bold text-[#111827] mb-4 tracking-tight">
-              Master your future with <span className="text-[#1e7380]">Vilasta</span>
-            </h3>
-            <p className="text-gray-500 text-lg font-light">
-              Join 10,000+ students and get the latest course updates, live session alerts, and exclusive early-bird offers delivered to your inbox.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="w-full sm:w-80 px-6 py-4 rounded-full text-[15px] outline-none bg-gray-50 border border-transparent focus:bg-white focus:border-[#1e7380] transition-all font-light"
-            />
-            <button className="bg-[#1e7380] hover:bg-[#165a64] text-white px-8 py-4 rounded-full text-[15px] font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-teal-900/10 active:scale-95">
-              Subscribe Now <ArrowRight size={16} />
-            </button>
-          </div>
-        </div>
-
         {/* Main Links Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
           {/* Brand Column */}
