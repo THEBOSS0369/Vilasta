@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function AcademyAboutPage() {
   return (
-    <div className="bg-white">
+    <div className="bg-white min-h-screen">
       {/* Hero & Stats Unified Section */}
-      <section className="pt-30 md:pt-40 pb-24 bg-white mt-24">
+      <section className="pt-32 md:pt-40 pb-24 bg-white">
         <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Top Header Row */}
