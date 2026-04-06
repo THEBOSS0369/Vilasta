@@ -20,14 +20,14 @@
     --home-navy: #1F2937; /* Used for dark inverted sections */
 
     /* ── Academy Palette (Light Premium Redesign) ── */
-    --academy-bg: #FDFBF7;
+    --academy-bg: #FFFFFF;
     --academy-bg-2: #FFFFFF;
     --academy-surface: #FFFFFF;
     --academy-surface-2: #F9FAFB;
     --academy-border: #E5E7EB;
-    --academy-purple: #227878; /* Recycled for Academy Teal */
-    --academy-purple-light: #2D9D9D;
-    --academy-purple-dim: rgba(34, 120, 120, 0.08);
+    --academy-purple: #1e7380; /* Updated to Teal Blue */
+    --academy-purple-light: #2d96a6;
+    --academy-purple-dim: rgba(30, 115, 128, 0.08);
     --academy-cyan: #A0701F; /* Recycled for Vilasta Gold */
     --academy-cyan-dim: rgba(160, 112, 31, 0.1);
     --academy-text: #111827;

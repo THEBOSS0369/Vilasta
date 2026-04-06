@@ -86,7 +86,7 @@ export default function AcademyNavbar() {
             </a>
             <Link
               href="/academy/enroll"
-              className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
+              className="bg-[#1e7380] hover:bg-[#165a64] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
               Enroll Now
             </Link>
@@ -158,7 +158,7 @@ export default function AcademyNavbar() {
                 <Link
                   href="/academy/enroll"
                   onClick={() => setMobileOpen(false)}
-                  className="bg-[#A0701F] text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-[#8A5F19] transition-colors"
+                  className="bg-[#1e7380] text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-[#165a64] transition-colors"
                 >
                   Enroll Now
                 </Link>

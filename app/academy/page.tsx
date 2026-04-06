@@ -28,7 +28,7 @@ export default function AcademyPage() {
             ].map(({ val, label }) => (
               <div key={label} className="text-center flex flex-col gap-2">
                 <div className="text-4xl md:text-5xl font-bold text-[#111827] tracking-tight">
-                  <span className="text-[#227878]">{val.slice(0, -1)}</span>
+                  <span className="text-[#1e7380]">{val.slice(0, -1)}</span>
                   <span className="text-gray-300 ml-0.5">{val.slice(-1)}</span>
                 </div>
                 <p className="text-gray-400 text-[13px] font-bold tracking-[0.2em] uppercase">

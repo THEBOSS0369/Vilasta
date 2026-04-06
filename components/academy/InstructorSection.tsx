@@ -53,17 +53,17 @@ export default function InstructorSection() {
   return (
     <section
       id="instructors"
-      className="py-24 px-6 lg:px-12 bg-[#FDFBF7]"
+      className="py-24 px-6 lg:px-12 bg-[#FFFFFF]"
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <div className="text-center mb-20">
-          <p className="text-[#227878] text-[13px] font-bold tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
+          <p className="text-[#1e7380] text-[13px] font-bold tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
             <Award size={14} />
             World-Class Faculty
           </p>
           <h2 className="text-[40px] md:text-[56px] font-bold text-[#111827] leading-[1.1] tracking-tight">
-            Learn from <span className="text-[#227878]">The Best</span>
+            Learn from <span className="text-[#1e7380]">The Best</span>
           </h2>
         </div>
 
@@ -72,7 +72,7 @@ export default function InstructorSection() {
           {instructors.map((inst) => (
             <div
               key={inst.id}
-              className="bg-white rounded-[32px] p-8 flex flex-col items-center text-center gap-6 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(34,120,120,0.06)] border border-gray-100 group hover:-translate-y-2"
+              className="bg-white rounded-[32px] p-8 flex flex-col items-center text-center gap-6 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(30,115,128,0.1)] border border-gray-100 group hover:-translate-y-2"
             >
               {/* Avatar Avatar Container */}
               <div
@@ -84,7 +84,7 @@ export default function InstructorSection() {
               >
                 {inst.initials}
                 <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white border border-gray-100 flex items-center justify-center shadow-sm">
-                  <Award size={14} className="text-[#227878]" />
+                  <Award size={14} className="text-[#1e7380]" />
                 </div>
               </div>
 
@@ -93,7 +93,7 @@ export default function InstructorSection() {
                 <h3 className="text-[20px] font-bold text-[#111827]">
                   {inst.name}
                 </h3>
-                <p className="text-[#227878] text-[13px] font-semibold tracking-wider uppercase">
+                <p className="text-[#1e7380] text-[13px] font-semibold tracking-wider uppercase">
                   {inst.role}
                 </p>
                 <p className="text-gray-400 text-[14px] font-light leading-relaxed px-2">

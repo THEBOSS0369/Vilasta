@@ -19,7 +19,7 @@ export default function AcademyHero() {
   const opacity = 1; // Removed scroll-based opacity to prevent dullness on load
 
   return (
-    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#FDFBF7]">
+    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#FFFFFF]">
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
         
 
@@ -31,7 +31,7 @@ export default function AcademyHero() {
           transition={{ delay: 0.1 }}
           className="text-[40px] md:text-[56px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-5xl"
         >
-          Build a <span className="text-[#227878]">₹1 cr coaching business</span> using AI even with zero followers
+          Build a <span className="text-[#1e7380]">₹1 cr coaching business</span> using AI even with zero followers
         </motion.h1>
 
         {/* Subtitle - Updated to 20px per user request */}
@@ -51,11 +51,11 @@ export default function AcademyHero() {
           transition={{ delay: 0.3 }}
           className="flex flex-col sm:flex-row items-center gap-4 mb-1"
         >
-          <button className="w-full sm:w-auto bg-[#227878] hover:bg-[#1a5d5d] text-white px-8 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-900/10 active:scale-[0.98]">
+          <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-8 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
             Book now
           </button>
-          <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#227878] text-[#227878] hover:bg-teal-50 px-8 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
-            <div className="w-6 h-6 rounded-full border border-[#227878] flex items-center justify-center">
+          <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#1e7380] text-[#1e7380] hover:bg-teal-50 px-8 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+            <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
               <Play size={10} fill="currentColor" className="ml-0.5" />
             </div>
             Watch the intro

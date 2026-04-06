@@ -121,17 +121,17 @@ export default function CoursesGrid() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl">
-            <p className="text-[#227878] text-[13px] font-bold tracking-[0.2em] uppercase mb-4 flex items-center gap-2">
+            <p className="text-[#1e7380] text-[13px] font-bold tracking-[0.2em] uppercase mb-4 flex items-center gap-2">
               <Zap size={14} />
               Expert-Led Curriculum
             </p>
             <h2 className="text-[40px] md:text-[56px] font-bold text-[#111827] leading-[1.1] tracking-tight">
-              Master the art of <span className="text-[#227878]">Real Estate</span>
+              Master the art of <span className="text-[#1e7380]">Real Estate</span>
             </h2>
           </div>
           <Link
             href="/academy/courses"
-            className="group flex items-center gap-3 bg-white border border-gray-200 hover:border-[#227878] px-8 py-4 rounded-full text-[15px] font-medium text-[#111827] transition-all hover:shadow-md"
+            className="group flex items-center gap-3 bg-white border border-gray-200 hover:border-[#1e7380] px-8 py-4 rounded-full text-[15px] font-medium text-[#111827] transition-all hover:shadow-md"
           >
             Explore All Courses 
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
