@@ -1,280 +1,148 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import CourseCard, { type CourseData } from "@/components/academy/CourseCard";
-import { Filter, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Users, BookOpen, CheckCircle2 } from "lucide-react";
+import AcademyCTA from "@/components/academy/AcademyCTA";
 
 export const metadata: Metadata = {
-  title: "All Courses | Vilasta Academy",
-  description:
-    "Browse all real estate courses on Vilasta Academy. Filter by category, level, and price to find the perfect course for your learning journey.",
+  title: "Academy Courses | Vilasta Academy",
+  description: "Explore our premium offline real estate courses designed to build top-producing brokers.",
 };
 
-const allCourses: CourseData[] = [
+const courses = [
+  {
+    id: "luxury-real-estate-mastery",
+    title: "Luxury Real Estate Mastery",
+    description: "Learn the exact negotiation frameworks, marketing strategies, and client-handling techniques used by top-producing brokers to close high-ticket properties in prime markets.",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    duration: "8 Weeks",
+    format: "In-person Classroom",
+    location: "Gurugram Campus",
+    level: "Advanced",
+    price: "₹1,49,999",
+    features: [
+      "Access to ultra-HNI networking events",
+      "Live negotiation role-playing",
+      "Exclusive prime property site visits",
+    ],
+  },
   {
     id: "real-estate-fundamentals",
-    title: "Real Estate Fundamentals: From Zero to First Property",
-    instructor: "Vikram Anand",
-    instructorRole: "15-yr Investment Expert",
-    rating: 4.9,
-    reviews: 3241,
-    students: 8500,
-    hours: "18h 30m",
-    lessons: 64,
-    price: "₹1,999",
-    originalPrice: "₹7,999",
-    category: "Investment",
-    tag: "Bestseller",
-    tagColor: "linear-gradient(135deg, #C9962C, #E5B94B)",
-    gradient: "linear-gradient(135deg, #130933 0%, #1a0a4a 50%, #09031a 100%)",
-    level: "Beginner",
-  },
-  {
-    id: "property-law-india",
-    title: "Property Law Masterclass: RERA, Contracts & Due Diligence",
-    instructor: "Adv. Meena Kapoor",
-    instructorRole: "Supreme Court Advocate",
-    rating: 4.8,
-    reviews: 1876,
-    students: 5200,
-    hours: "24h 15m",
-    lessons: 88,
-    price: "₹2,499",
-    originalPrice: "₹9,999",
-    category: "Law & Compliance",
-    tag: "Top Rated",
-    tagColor: "rgba(6,182,212,0.8)",
-    gradient: "linear-gradient(135deg, #091a33 0%, #0d2a4a 50%, #030d1a 100%)",
-    level: "Intermediate",
-  },
-  {
-    id: "commercial-real-estate",
-    title: "Commercial Real Estate: Office, Retail & Industrial",
-    instructor: "Rajan Sethi",
-    instructorRole: "CRE Portfolio Manager",
-    rating: 4.7,
-    reviews: 984,
-    students: 3100,
-    hours: "21h 00m",
-    lessons: 72,
-    price: "₹3,499",
-    originalPrice: "₹12,999",
-    category: "Commercial",
-    gradient: "linear-gradient(135deg, #0a1a33 0%, #1a3050 50%, #050f1a 100%)",
-    level: "Intermediate",
-  },
-  {
-    id: "nri-investment-guide",
-    title: "NRI Real Estate Investment: Complete Guide 2025",
-    instructor: "Priya Nair",
-    instructorRole: "NRI Financial Advisor",
-    rating: 4.9,
-    reviews: 2109,
-    students: 6700,
-    hours: "15h 45m",
-    lessons: 56,
-    price: "₹1,799",
-    originalPrice: "₹6,999",
-    category: "NRI Guide",
-    tag: "New",
-    tagColor: "rgba(124,58,237,0.85)",
-    gradient: "linear-gradient(135deg, #1a0933 0%, #2a1050 50%, #0a0419 100%)",
-    level: "Beginner",
-  },
-  {
-    id: "luxury-interior-design",
-    title: "Luxury Interior Design for Real Estate Investors",
-    instructor: "Shreya Iyer",
-    instructorRole: "Principal Designer, Mumbai",
-    rating: 4.8,
-    reviews: 1543,
-    students: 4200,
-    hours: "12h 20m",
-    lessons: 44,
-    price: "₹2,199",
-    originalPrice: "₹8,499",
-    category: "Interior Design",
-    gradient: "linear-gradient(135deg, #2a0a1a 0%, #450d2a 50%, #150510 100%)",
-    level: "Intermediate",
-  },
-  {
-    id: "wealth-through-realestate",
-    title: "Wealth Building Through Real Estate: Advanced Strategies",
-    instructor: "Suresh Malhotra",
-    instructorRole: "₹500Cr+ Portfolio Manager",
-    rating: 5.0,
-    reviews: 876,
-    students: 2900,
-    hours: "30h 00m",
-    lessons: 110,
-    price: "₹4,999",
-    originalPrice: "₹18,999",
-    category: "Investment",
-    tag: "Premium",
-    tagColor: "linear-gradient(135deg, #7C3AED, #06B6D4)",
-    gradient: "linear-gradient(135deg, #0a0a33 0%, #1a0a4a 50%, #040414 100%)",
-    level: "Advanced",
-  },
-  {
-    id: "property-management",
-    title: "Property Management Essentials for Landlords",
-    instructor: "Anil Sharma",
-    instructorRole: "Property Management Consultant",
-    rating: 4.6,
-    reviews: 721,
-    students: 2400,
-    hours: "10h 30m",
-    lessons: 38,
-    price: "₹1,499",
-    originalPrice: "₹5,999",
-    category: "Property Management",
-    gradient: "linear-gradient(135deg, #0a2a1a 0%, #0d3a20 50%, #040f09 100%)",
-    level: "Beginner",
-  },
-  {
-    id: "rental-yield-maximizer",
-    title: "Maximize Rental Yield: Advanced Landlord Strategies",
-    instructor: "Kavya Reddy",
-    instructorRole: "Rental Yield Specialist",
-    rating: 4.7,
-    reviews: 532,
-    students: 1800,
-    hours: "8h 45m",
-    lessons: 32,
-    price: "₹1,299",
-    originalPrice: "₹4,999",
-    category: "Investment",
-    gradient: "linear-gradient(135deg, #1a0a2a 0%, #2a0a40 50%, #0a0415 100%)",
-    level: "Intermediate",
-  },
-  {
-    id: "real-estate-taxation",
-    title: "Real Estate Taxation & Tax Saving Strategies",
-    instructor: "CA Rohit Gupta",
-    instructorRole: "Chartered Accountant, 12 yrs",
-    rating: 4.8,
-    reviews: 1102,
-    students: 3900,
-    hours: "14h 15m",
-    lessons: 52,
-    price: "₹1,899",
-    originalPrice: "₹7,499",
-    category: "Law & Compliance",
-    gradient: "linear-gradient(135deg, #0a1533 0%, #101f4a 50%, #04091a 100%)",
-    level: "Intermediate",
-  },
-];
-
-const categories = [
-  "All",
-  "Investment",
-  "Law & Compliance",
-  "Commercial",
-  "NRI Guide",
-  "Interior Design",
-  "Property Management",
+    title: "Real Estate Brokerage Fundamentals",
+    description: "A comprehensive deep dive into the real estate business. Master property law, RERA guidelines, contracts, and lead generation to build unshakeable trust with clients.",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    duration: "4 Weeks",
+    format: "In-person Classroom",
+    location: "Gurugram Campus",
+    level: "Beginner to Intermediate",
+    price: "₹49,999",
+    features: [
+      "Step-by-step lead generation blueprint",
+      "RERA compliance & contract drafting",
+      "Guaranteed internship placement assistance",
+    ],
+  }
 ];
 
 export default function CoursesPage() {
   return (
-    <div style={{ background: "var(--academy-bg)" }}>
-      {/* Page Header */}
-      <section
-        className="relative pt-32 pb-16 px-6 lg:px-10 overflow-hidden"
-        style={{ borderBottom: "1px solid rgba(124,58,237,0.1)" }}
-      >
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.15) 0%, transparent 65%)",
-          }}
-        />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <p
-            className="text-xs font-semibold tracking-widest uppercase mb-3"
-            style={{ color: "#A78BFA", fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            Vilasta Academy
-          </p>
-          <h1
-            className="text-4xl md:text-6xl font-bold mb-4"
-            style={{ fontFamily: "'Space Grotesk', sans-serif", color: "var(--academy-text)" }}
-          >
-            All{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #7C3AED 0%, #9D5FF0 40%, #06B6D4 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Courses
-            </span>
-          </h1>
-          <p
-            className="text-lg max-w-2xl"
-            style={{ color: "rgba(248,245,255,0.5)",  }}
-          >
-            {allCourses.length} expert-led courses to accelerate your real estate journey
-          </p>
-        </div>
-      </section>
-
-      {/* Filter Bar */}
-      <div
-        className="sticky top-20 z-40 px-6 lg:px-10 py-4"
-        style={{
-          background: "rgba(9,3,26,0.9)",
-          backdropFilter: "blur(16px)",
-          borderBottom: "1px solid rgba(124,58,237,0.1)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-3">
-          <div
-            className="flex items-center gap-2 text-sm px-4 py-2 rounded-xl"
-            style={{
-              background: "rgba(124,58,237,0.08)",
-              border: "1px solid rgba(124,58,237,0.2)",
-              color: "#A78BFA",
-              fontFamily: "'Space Grotesk', sans-serif",
-            }}
-          >
-            <Filter size={13} />
-            Filter
-          </div>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              className="px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200"
-              style={{
-                background: cat === "All" ? "rgba(124,58,237,0.2)" : "rgba(124,58,237,0.05)",
-                border: `1px solid ${cat === "All" ? "rgba(124,58,237,0.4)" : "rgba(124,58,237,0.12)"}`,
-                color: cat === "All" ? "#A78BFA" : "rgba(248,245,255,0.5)",
-                fontFamily: "'Space Grotesk', sans-serif",
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-          <div className="ml-auto flex items-center gap-2 text-sm" style={{ color: "rgba(248,245,255,0.4)" }}>
-            <SlidersHorizontal size={13} />
-            <span style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Sort: Popular</span>
-          </div>
-        </div>
+    <div className="bg-[#FAF9F6] min-h-screen pt-32 lg:pt-40 pb-0">
+      {/* Header */}
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 mb-16 text-center">
+         <h1 className="text-4xl md:text-5xl lg:text-[64px] font-bold text-[#111827] tracking-tight mb-6">
+           Our Premium <span className="text-[#1e7380]">Programs</span>
+         </h1>
+         <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
+           Transform your real estate career with our immersive, offline training programs taught by industry leaders.
+         </p>
       </div>
 
       {/* Courses Grid */}
-      <section className="py-16 px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {courses.map((course) => (
+            <div 
+              key={course.id} 
+              className="bg-white border border-gray-100 rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+            >
+              {/* Image Section */}
+              <div className="relative w-full h-[320px] overflow-hidden">
+                <Image 
+                  src={course.image}
+                  alt={course.title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-sm font-semibold text-[#1e7380]">
+                  {course.level}
+                </div>
+              </div>
+
+              {/* Content Section */}
+              <div className="p-8 md:p-10 flex flex-col flex-grow">
+                <div className="flex justify-between items-start mb-4 gap-4">
+                  <h3 className="text-2xl md:text-[28px] font-bold text-[#111827] leading-tight">
+                    {course.title}
+                  </h3>
+                  <span className="text-xl md:text-2xl font-bold tracking-tight text-[#A0701F] shrink-0 mt-1">
+                    {course.price}
+                  </span>
+                </div>
+                
+                <p className="text-gray-500 mb-8 leading-relaxed font-light text-[15px] md:text-base">
+                  {course.description}
+                </p>
+
+                {/* Meta details */}
+                <div className="grid grid-cols-2 gap-4 mb-8">
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#1e7380] shrink-0">
+                      <Clock size={16} />
+                    </div>
+                    <span>{course.duration}</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#1e7380] shrink-0">
+                      <Users size={16} />
+                    </div>
+                    <span>{course.format}</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600 col-span-2">
+                    <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#1e7380] shrink-0">
+                      <MapPin size={16} />
+                    </div>
+                    <span>{course.location}</span>
+                  </div>
+                </div>
+
+                {/* Features Divider */}
+                <div className="h-px w-full bg-gray-100 mb-6"></div>
+
+                {/* Features List */}
+                <ul className="flex flex-col gap-3 mb-10 flex-grow">
+                  {course.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <CheckCircle2 size={18} className="text-[#A0701F] shrink-0 mt-0.5" />
+                      <span className="text-gray-600 text-[15px]">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA Button */}
+                <Link 
+                  href={`/academy/courses/${course.id}`}
+                  className="w-full flex items-center justify-center gap-2 bg-[#1e7380] hover:bg-[#165a64] text-white py-4 rounded-full font-semibold transition-colors mt-auto active:scale-[0.98]"
+                >
+                  View Course Details
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
+
+      <AcademyCTA />
     </div>
   );
 }

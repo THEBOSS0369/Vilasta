@@ -40,12 +40,12 @@ export default function AcademyNavbar() {
       >
         <nav className="max-w-[1600px] w-full mx-auto px-6 lg:px-12 flex items-center justify-between h-[72px]">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href="/academy" className="flex items-center gap-2 group">
             <span
               className="text-2xl font-bold tracking-tight"
               style={{ color: "#111827" }}
             >
-              Vilasta
+              Vilasta Academy
             </span>
           </Link>
 
