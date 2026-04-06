@@ -115,49 +115,31 @@ export default function CoursesGrid() {
   return (
     <section
       id="courses"
-      className="py-24 px-6 lg:px-10"
-      style={{ background: "var(--academy-bg-2)" }}
+      className="py-24 px-6 lg:px-12 bg-white"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1600px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div>
-            <p
-              className="text-xs font-semibold tracking-widest uppercase mb-3 flex items-center gap-1.5"
-              style={{ color: "#A78BFA", fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              <Zap size={12} />
-              Expert Curriculum
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+          <div className="max-w-2xl">
+            <p className="text-[#227878] text-[13px] font-bold tracking-[0.2em] uppercase mb-4 flex items-center gap-2">
+              <Zap size={14} />
+              Expert-Led Curriculum
             </p>
-            <h2
-              className="text-4xl md:text-5xl font-bold"
-              style={{ fontFamily: "'Space Grotesk', sans-serif", color: "var(--academy-text)" }}
-            >
-              Featured
-              <br />
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #7C3AED 0%, #9D5FF0 40%, #06B6D4 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                Courses
-              </span>
+            <h2 className="text-[40px] md:text-[56px] font-bold text-[#111827] leading-[1.1] tracking-tight">
+              Master the art of <span className="text-[#227878]">Real Estate</span>
             </h2>
           </div>
           <Link
             href="/academy/courses"
-            className="btn-purple-outline px-6 py-3 rounded-xl text-sm flex items-center gap-2 self-start md:self-auto"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            className="group flex items-center gap-3 bg-white border border-gray-200 hover:border-[#227878] px-8 py-4 rounded-full text-[15px] font-medium text-[#111827] transition-all hover:shadow-md"
           >
-            All Courses <ArrowRight size={14} />
+            Explore All Courses 
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {courses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}

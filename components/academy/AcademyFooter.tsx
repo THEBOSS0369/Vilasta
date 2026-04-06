@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  GraduationCap,
   MapPin,
   Phone,
   Mail,
@@ -30,7 +29,7 @@ const footerLinks = {
     { label: "Help Center", href: "/academy/help" },
     { label: "Pricing", href: "/academy/pricing" },
     { label: "Refund Policy", href: "/academy/refunds" },
-    { label: "Contact Us", href: "/academy/contact" },
+    { label: "Contact Us", href: "/contact" },
   ],
 };
 
@@ -44,154 +43,74 @@ const socials = [
 export default function AcademyFooter() {
   return (
     <footer
-      className="relative overflow-hidden"
+      className="relative overflow-hidden bg-[#FDFBF7]"
       style={{
-        background: "var(--academy-bg)",
-        borderTop: "1px solid rgba(124,58,237,0.12)",
+        borderTop: "1px solid #E5E7EB",
       }}
     >
-      {/* Top gradient line */}
-      <div
-        aria-hidden
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgba(124,58,237,0.5), rgba(6,182,212,0.4), transparent)",
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-8">
-        {/* Newsletter */}
-        <div
-          className="rounded-2xl p-8 md:p-10 mb-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          style={{
-            background: "var(--academy-surface)",
-            border: "1px solid rgba(124,58,237,0.2)",
-          }}
-        >
-          <div>
-            <h3
-              className="text-2xl font-bold mb-2"
-              style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                color: "var(--academy-text)",
-              }}
-            >
-              Never Miss a New Course
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 pt-20 pb-10">
+        
+        {/* Newsletter Section */}
+        <div className="bg-white rounded-[32px] p-8 md:p-12 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 border border-gray-100 shadow-sm">
+          <div className="max-w-xl text-center lg:text-left">
+            <h3 className="text-3xl md:text-4xl font-bold text-[#111827] mb-4 tracking-tight">
+              Master your future with <span className="text-[#227878]">Vilasta</span>
             </h3>
-            <p
-              className="text-sm"
-              style={{ color: "rgba(248,245,255,0.5)",  }}
-            >
-              Get updates on new courses, live sessions and early-bird offers.
+            <p className="text-gray-500 text-lg font-light">
+              Join 10,000+ students and get the latest course updates, live session alerts, and exclusive early-bird offers delivered to your inbox.
             </p>
           </div>
-          <div className="flex w-full md:w-auto gap-3">
+          <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
             <input
               type="email"
               placeholder="Your email address"
-              className="flex-1 md:w-72 px-4 py-3 rounded-xl text-sm outline-none"
-              style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(124,58,237,0.2)",
-                color: "var(--academy-text)",
-                
-              }}
+              className="w-full sm:w-80 px-6 py-4 rounded-full text-[15px] outline-none bg-gray-50 border border-transparent focus:bg-white focus:border-[#227878] transition-all font-light"
             />
-            <button
-              className="btn-purple px-5 py-3 text-sm rounded-xl flex items-center gap-1.5"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-            >
-              Subscribe <ArrowRight size={13} />
+            <button className="bg-[#227878] hover:bg-[#1a5d5d] text-white px-8 py-4 rounded-full text-[15px] font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-teal-900/10 active:scale-95">
+              Subscribe Now <ArrowRight size={16} />
             </button>
           </div>
         </div>
 
-        {/* Links grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
-          {/* Brand column */}
-          <div className="col-span-2 md:col-span-1">
-            <Link href="/academy" className="flex items-center gap-2.5 mb-5">
-              <div
-                className="w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{ background: "linear-gradient(135deg, #7C3AED, #06B6D4)" }}
-              >
-                <GraduationCap size={14} color="#fff" strokeWidth={2.5} />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span
-                  className="text-sm font-bold tracking-widest uppercase"
-                  style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    background: "linear-gradient(135deg, #9D5FF0 0%, #06B6D4 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  VILASTA
-                </span>
-                <span
-                  className="text-[9px] tracking-[0.18em] uppercase"
-                  style={{ color: "rgba(167, 139, 250, 0.6)" }}
-                >
-                  Academy
-                </span>
-              </div>
+        {/* Main Links Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
+          {/* Brand Column */}
+          <div className="flex flex-col gap-6">
+            <Link href="/" className="flex items-center gap-2">
+              <span className="text-2xl font-bold text-[#111827] tracking-tight">Vilasta</span>
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#227878] mt-1">ACADEMY</span>
             </Link>
-            <p
-              className="text-sm leading-relaxed mb-5"
-              style={{
-                color: "rgba(248,245,255,0.45)",
-                
-              }}
-            >
-              India's #1 real estate learning platform. Expert-led courses that transform careers and build generational wealth.
+            <p className="text-gray-500 text-[15px] leading-relaxed font-light">
+              India's premier real estate learning ecosystem. We bridge the gap between theory and practical wealth creation through expert-led mentorship.
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-4 pt-2">
               {[
-                { Icon: MapPin, val: "DLF Cyber City, Gurugram, India" },
-                { Icon: Phone, val: "+91 98765 43200" },
-                { Icon: Mail, val: "academy@vilasta.in" },
+                { Icon: MapPin, val: "Cyber City, Phase 3, Gurugram" },
+                { Icon: Phone, val: "+91 98765 43210" },
+                { Icon: Mail, val: "hello@vilasta.academy" },
               ].map(({ Icon, val }) => (
-                <span
-                  key={val}
-                  className="flex items-center gap-2 text-xs"
-                  style={{ color: "rgba(248,245,255,0.3)" }}
-                >
-                  <Icon size={11} style={{ color: "#7C3AED" }} />
+                <div key={val} className="flex items-center gap-3 text-[14px] text-gray-600 font-light">
+                  <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#227878]">
+                    <Icon size={14} />
+                  </div>
                   {val}
-                </span>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Link columns */}
+          {/* Dynamic Link Columns */}
           {Object.entries(footerLinks).map(([heading, links]) => (
-            <div key={heading}>
-              <h4
-                className="text-xs font-bold tracking-widest uppercase mb-5"
-                style={{
-                  color: "#7C3AED",
-                  fontFamily: "'Space Grotesk', sans-serif",
-                }}
-              >
+            <div key={heading} className="lg:pl-8">
+              <h4 className="text-[13px] font-bold tracking-widest uppercase text-[#111827] mb-8">
                 {heading}
               </h4>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-4">
                 {links.map(({ label, href }) => (
                   <li key={label}>
                     <Link
                       href={href}
-                      className="text-sm transition-colors duration-200"
-                      style={{
-                        color: "rgba(248,245,255,0.45)",
-                        
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "#A78BFA")}
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.color = "rgba(248,245,255,0.45)")
-                      }
+                      className="text-[15px] text-gray-500 hover:text-[#227878] transition-colors font-light"
                     >
                       {label}
                     </Link>
@@ -202,48 +121,25 @@ export default function AcademyFooter() {
           ))}
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="flex flex-col md:flex-row items-center justify-between pt-6 gap-4"
-          style={{ borderTop: "1px solid rgba(124,58,237,0.1)" }}
-        >
-          <p
-            className="text-xs"
-            style={{
-              color: "rgba(248,245,255,0.25)",
-              
-            }}
-          >
-            © 2025 Vilasta Academy. All rights reserved.
+        {/* Bottom Copyright Bar */}
+        <div className="pt-10 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-[13px] text-gray-400 font-light">
+            © 2025 Vilasta Real Estate Academy. Designed for the builders of tomorrow.
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {socials.map(({ Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
                 aria-label={label}
-                className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200"
-                style={{
-                  background: "rgba(124,58,237,0.08)",
-                  border: "1px solid rgba(124,58,237,0.15)",
-                  color: "rgba(248,245,255,0.4)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(124,58,237,0.2)";
-                  (e.currentTarget as HTMLElement).style.color = "#A78BFA";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,58,237,0.4)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(124,58,237,0.08)";
-                  (e.currentTarget as HTMLElement).style.color = "rgba(248,245,255,0.4)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,58,237,0.15)";
-                }}
+                className="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-[#227878] hover:text-white hover:border-[#227878] transition-all duration-300"
               >
-                <Icon size={14} />
+                <Icon size={18} />
               </a>
             ))}
           </div>
         </div>
+
       </div>
     </footer>
   );
