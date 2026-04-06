@@ -67,48 +67,48 @@ export default function CoursesGrid() {
               </div>
 
               {/* Card Body */}
-              <div className="p-8 pb-10">
+              <div className="p-5 pb-7">
                 {/* Title */}
-                <h3 className="text-2xl font-semibold text-[#111827] mb-4 leading-tight min-h-[64px]">
+                <h3 className="text-[20px] font-semibold text-[#111827] mb-2 leading-snug min-h-[48px]">
                   {course.title}
                 </h3>
 
                 {/* Rating Row */}
-                <div className="flex items-center gap-2 mb-6">
+                <div className="flex items-center gap-2 mb-3">
                   <div className="flex items-center">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        size={16}
+                        size={14}
                         className={i < Math.floor(course.rating) ? "text-yellow-400 fill-yellow-400" : "text-gray-200"}
                       />
                     ))}
                   </div>
-                  <span className="text-gray-400 text-[14px] font-medium">
+                  <span className="text-gray-400 text-[13px] font-medium">
                     ({course.reviews})
                   </span>
                 </div>
 
                 {/* Divider Line */}
-                <div className="h-px bg-gray-100 w-full mb-6"></div>
+                <div className="h-px bg-gray-100 w-full mb-4"></div>
 
                 {/* Info Row (Lessons | Students) */}
-                <div className="flex items-center gap-8 mb-10 text-gray-500">
+                <div className="flex items-center gap-6 mb-6 text-gray-500">
                   <div className="flex items-center gap-2">
-                    <BookOpen size={18} className="text-[#1e7380] opacity-70" />
-                    <span className="text-[15px] font-light">{course.lessons} Lessons</span>
+                    <BookOpen size={16} className="text-[#1e7380] opacity-70" />
+                    <span className="text-[14px] font-light">{course.lessons} Lessons</span>
                   </div>
-                  <div className="w-px h-4 bg-gray-200"></div>
+                  <div className="w-px h-3 bg-gray-200"></div>
                   <div className="flex items-center gap-2">
-                    <Users size={18} className="text-[#1e7380] opacity-70" />
-                    <span className="text-[15px] font-light">{course.students} Students</span>
+                    <Users size={16} className="text-[#1e7380] opacity-70" />
+                    <span className="text-[14px] font-light">{course.students} Students</span>
                   </div>
                 </div>
 
                 {/* Action Button */}
-                <button className="w-full bg-[#1e7380] hover:bg-[#165a64] text-white py-4 rounded-full text-[16px] font-bold flex items-center justify-center gap-3 transition-all active:scale-95 shadow-xl shadow-teal-900/10">
+                <button className="w-full bg-[#1e7380] hover:bg-[#165a64] text-white py-3.5 rounded-full text-[15px] font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-teal-900/5">
                   Preview This Course
-                  <ArrowRight size={18} />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             </motion.div>
