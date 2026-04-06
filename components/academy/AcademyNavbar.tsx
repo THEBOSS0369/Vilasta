@@ -50,7 +50,7 @@ export default function AcademyNavbar() {
           </Link>
 
           {/* Desktop Nav (Light Theme Pill) */}
-          <ul className="hidden md:flex items-center bg-[#f2f7f8] rounded-full overflow-hidden p-1.5 border border-[#e5f0f2]">
+          <ul className="hidden md:flex items-center bg-[#edf3f5] rounded-full overflow-hidden p-1.5 border border-[#e5f0f2]">
             {navLinks.map((link) => {
               const isActive = link.href === "/academy" ? pathname === "/academy" : pathname?.startsWith(link.href);
               

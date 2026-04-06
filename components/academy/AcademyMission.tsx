@@ -5,7 +5,7 @@ import * as motion from "framer-motion/client";
 
 export default function AcademyMission() {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[#f2f7f8]">
+    <section className="py-24 px-6 lg:px-12 bg-[#e7eff2]">
       <div className="max-w-[1600px] mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
         
         {/* Left Side: Image Composition */}
