@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AcademyHero from "@/components/academy/AcademyHero";
 import AcademyWhyChooseUs from "@/components/academy/AcademyWhyChooseUs";
+import AcademyMission from "@/components/academy/AcademyMission";
 import CoursesGrid from "@/components/academy/CoursesGrid";
 import InstructorSection from "@/components/academy/InstructorSection";
 
@@ -15,6 +16,7 @@ export default function AcademyPage() {
     <>
       <AcademyHero />
       <AcademyWhyChooseUs />
+      <AcademyMission />
       <CoursesGrid />
       <InstructorSection />
 
