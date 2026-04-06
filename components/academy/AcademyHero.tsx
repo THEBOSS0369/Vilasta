@@ -18,134 +18,129 @@ export default function AcademyHero() {
   const scale = useSpring(scaleValue, { stiffness: 90, damping: 20 });
   const opacity = 1; // Removed scroll-based opacity to prevent dullness on load
 
+  const logos = ['COURSERA', 'LOGITECH G', 'TRUSTPILOT', 'COURSERA', 'ÛDEMY', 'TEACH:ABLE'];
+
   return (
-    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-40 overflow-hidden bg-[#fbf7ef]">
-      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center">
-        
-        {/* Text Area Container (Anchor for Testimonials) */}
-        <div className="relative text-center flex flex-col items-center z-10 w-full max-w-4xl mb-24">
+    <div ref={containerRef} className="overflow-hidden">
+      {/* SECTION 1: Light Area (Text & Testimonials) */}
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-24 bg-[#fbf7ef]">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center">
           
-          {/* Floating Testimonials - Tightly anchored around the text elements */}
-          <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block">
+          {/* Text Area Container (Anchor for Testimonials) */}
+          <div className="relative text-center flex flex-col items-center z-10 w-full max-w-4xl mb-12">
             
-            {/* Card 1: Top Left */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-              transition={{ delay: 0.5, y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
-              className="absolute -left-40 top-0 flex flex-col items-center gap-2 pointer-events-auto"
-            >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
-                <p className="text-[14px] font-medium text-[#111827]">"Best online sales training!"</p>
-                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
-              </div>
-              <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
+            {/* Floating Testimonials - Tightly anchored around text ONLY */}
+            <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block">
+              {/* Card 1: Top Left */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+                transition={{ delay: 0.5, y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
+                className="absolute -left-40 top-0 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Best online sales training!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
 
-            {/* Card 2: Bottom Left */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
-              transition={{ delay: 0.7, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}
-              className="absolute -left-40 bottom-10 flex flex-col items-center gap-2 pointer-events-auto"
-            >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-6 transition-transform hover:rotate-0 cursor-default">
-                <p className="text-[14px] font-medium text-[#111827]">"Course is amazing!"</p>
-                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
-              </div>
-              <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                <img src="https://i.pravatar.cc/100?img=44" alt="Avatar" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
+              {/* Card 2: Bottom Left */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
+                transition={{ delay: 0.7, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}
+                className="absolute -left-40 bottom-10 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-6 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Course is amazing!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://i.pravatar.cc/100?img=44" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
 
-            {/* Card 3: Top Right */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
-              transition={{ delay: 0.6, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
-              className="absolute -right-40 top-5 flex flex-col items-center gap-2 pointer-events-auto"
-            >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
-                <p className="text-[14px] font-medium text-[#111827]">"Unmatched value here."</p>
-                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
-              </div>
-              <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                <img src="https://i.pravatar.cc/100?img=33" alt="Avatar" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
+              {/* Card 3: Top Right */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+                transition={{ delay: 0.6, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
+                className="absolute -right-40 top-5 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Unmatched value here."</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://i.pravatar.cc/100?img=33" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
 
-            {/* Card 4: Bottom Right */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, 15, 0] }}
-              transition={{ delay: 0.8, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
-              className="absolute -right-40 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
+              {/* Card 4: Bottom Right */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 15, 0] }}
+                transition={{ delay: 0.8, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
+                className="absolute -right-40 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Learned so much!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://i.pravatar.cc/100?img=26" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Headline - Exactly 7 Words */}
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-[44px] md:text-[64px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-4xl relative z-20"
             >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
-                <p className="text-[14px] font-medium text-[#111827]">"Learned so much!"</p>
-                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
-              </div>
-              <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                <img src="https://i.pravatar.cc/100?img=26" alt="Avatar" className="w-full h-full object-cover" />
-              </div>
+              Master <span className="text-[#1e7380]">Real Estate Sales</span> <br/> and Build Wealth
+            </motion.h1>
+
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8 relative z-20"
+            >
+              Learn high-ticket negotiation and elite sales strategies to dominate the real estate market from India's top-performing brokers.
+            </motion.p>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center gap-4 relative z-20"
+            >
+              <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-4 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
+                Explore Courses
+              </button>
+              <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#1e7380] text-[#1e7380] hover:bg-teal-50 px-10 py-4 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+                <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
+                  <Play size={10} fill="currentColor" className="ml-0.5" />
+                </div>
+                Watch Preview
+              </button>
             </motion.div>
           </div>
-
-          {/* Headline - Exactly 7 Words */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-[44px] md:text-[64px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-4xl relative z-20"
-          >
-            Master <span className="text-[#1e7380]">Real Estate Sales</span> <br/> and Build Wealth
-          </motion.h1>
-
-          {/* Subtitle - More concise Brokerage/Sales focus */}
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8 relative z-20"
-          >
-            Learn high-ticket negotiation and elite sales strategies to dominate the real estate market from India's top-performing brokers.
-          </motion.p>
-
-          {/* Action Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center gap-4 relative z-20"
-          >
-            <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-4 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
-              Explore Courses
-            </button>
-            <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#1e7380] text-[#1e7380] hover:bg-teal-50 px-10 py-4 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
-              <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
-                <Play size={10} fill="currentColor" className="ml-0.5" />
-              </div>
-              Watch Preview
-            </button>
-          </motion.div>
         </div>
+      </section>
 
-        {/* Hero Visual Container with Scroll Scaling */}
-        <motion.div 
-          style={{ scale, opacity }}
-          className="relative w-full max-w-6xl mx-auto"
-        >
-          <div className="bg-white p-3 rounded-[44px] shadow-[0_45px_90px_rgba(34,120,120,0.12)] border border-gray-100/50 relative z-10">
-            <div className="relative aspect-[16/14] md:aspect-[25/14] rounded-[36px] bg-white overflow-hidden">
-              <div className="absolute top-8 left-8 z-20 flex -space-x-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="w-11 h-11 rounded-full border-2 border-white overflow-hidden shadow-md">
-                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
-                  </div>
-                ))}
-              </div>
+      {/* SECTION 2: Full-Width Visual Section (Deep Teal) */}
+      <section className="bg-[#1e7380] py-20 px-6 lg:px-12 relative">
+        <div className="max-w-[1400px] mx-auto">
+          {/* Main Visual Container - No scaling to keep it centered and solid */}
+          <div className="relative w-full max-w-5xl mx-auto mb-20 overflow-hidden rounded-[32px] shadow-[0_60px_120px_rgba(0,0,0,0.3)]">
+            <div className="relative aspect-[16/10] md:aspect-[21/10] bg-black/10">
               <img 
                 src="/images/Academy_Hero.png" 
                 alt="Academy Masterclass" 
@@ -153,10 +148,41 @@ export default function AcademyHero() {
               />
             </div>
           </div>
-          <div className="absolute -z-10 -top-16 -right-16 w-64 h-64 bg-teal-100/40 rounded-full blur-[100px]"></div>
-          <div className="absolute -z-10 -bottom-16 -left-16 w-80 h-80 bg-teal-50/60 rounded-full blur-[120px]"></div>
-        </motion.div>
-      </div>
-    </section>
+
+          {/* Infinite Scrolling Logo Slider (Left to Right) */}
+          <div className="relative w-full overflow-hidden mask-fade-edges">
+            <motion.div 
+              className="flex items-center gap-20 whitespace-nowrap"
+              animate={{ x: ["-100%", "0%"] }}
+              transition={{ 
+                duration: 25, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            >
+              {/* Double up the list for infinite animation */}
+              {[...logos, ...logos, ...logos].map((logo, idx) => (
+                <div key={idx} className="flex items-center gap-3">
+                  <span className="text-white/40 text-[20px] md:text-[24px] font-black tracking-tighter uppercase italic hover:text-white/60 transition-colors cursor-default">
+                    {logo === 'TRUSTPILOT' ? (
+                      <span className="flex items-center gap-1.5">
+                        <Star size={18} fill="currentColor" /> {logo}
+                      </span>
+                    ) : logo}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Global Mask effects for smooth infinite scrolling fade at edges */}
+        <style jsx>{`
+          .mask-fade-edges {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+          }
+        `}</style>
+      </section>
+    </div>
   );
 }
