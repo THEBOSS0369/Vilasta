@@ -42,7 +42,7 @@ export default function AcademyCTA() {
           >
             <Link 
               href="/academy/courses" 
-              className="inline-flex items-center justify-center bg-[#b8e0a3] text-[#111827] px-10 py-4 rounded-full font-semibold text-[15px] hover:bg-[#a5cf8f] transition-colors shadow-lg active:scale-95"
+              className="inline-flex items-center justify-center bg-white text-black px-10 py-4 rounded-full font-semibold text-[15px] hover:bg-white/90 transition-colors shadow-lg active:scale-95"
             >
               Browse All Courses
             </Link>
