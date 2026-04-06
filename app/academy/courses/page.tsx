@@ -15,7 +15,7 @@ export default function CoursesPage() {
     <div className="bg-white min-h-screen pt-32 lg:pt-40 pb-0">
       {/* Header */}
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 mb-16 text-center">
-         <h1 className="text-4xl md:text-5xl lg:text-[64px] font-bold text-[#111827] tracking-tight mb-6">
+         <h1 className="text-4xl md:text-5xl lg:text-[64px] font-semibold text-[#111827] tracking-tight mb-6">
            Our Premium <span className="text-[#1e7380]">Programs</span>
          </h1>
          <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
