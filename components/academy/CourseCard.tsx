@@ -123,7 +123,7 @@ export default function CourseCard({ course }: { course: CourseData }) {
         {/* Instructor */}
         <p
           className="text-xs mb-3"
-          style={{ color: "rgba(248,245,255,0.5)", fontFamily: "'Inter', sans-serif" }}
+          style={{ color: "rgba(248,245,255,0.5)",  }}
         >
           By <span style={{ color: "#A78BFA" }}>{course.instructor}</span> · {course.instructorRole}
         </p>

@@ -215,7 +215,7 @@ export default function CoursesPage() {
           </h1>
           <p
             className="text-lg max-w-2xl"
-            style={{ color: "rgba(248,245,255,0.5)", fontFamily: "'Inter', sans-serif" }}
+            style={{ color: "rgba(248,245,255,0.5)",  }}
           >
             {allCourses.length} expert-led courses to accelerate your real estate journey
           </p>

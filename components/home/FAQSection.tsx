@@ -1,24 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 const faqs = [
   {
-    k: "What is an escrow?",
-    v: "An escrow is a financial arrangement where a third party holds and regulates payment of the funds required for two parties involved in a given transaction. It helps make transactions more secure."
+    k: "What is Vilasta?",
+    v: "Vilasta is a modern platform to find, explore, and secure your dream property—whether buying, renting, or investing."
   },
   {
-    k: "How do I know if the property is a good investment?",
-    v: "We provide comprehensive neighborhood analysis, historical appreciation rates, and projected rental yields to ensure you make an informed decision."
+    k: "How do I search for properties on Vilasta?",
+    v: "You can easily search by using our advanced filters on the Explore Properties page, allowing you to sort by location, property type, price range, and more."
   },
   {
-    k: "Can I view the properties virtually?",
-    v: "Yes, we offer immersive 3D virtual tours and live video walkthroughs with our agents for all our premium listings."
+    k: "Is there a fee to use Vilasta?",
+    v: "Browsing properties and using our basic services is completely free. We only charge standard commission fees upon successful property transactions."
   },
   {
-    k: "What are the common fees associated with buying?",
-    v: "Common fees include stamp duty, registration charges, society transfer fees, and our standard advisory commission."
+    k: "Can I list my property on Vilasta?",
+    v: "Yes! You can list your property by creating an account and navigating to our Seller Portal, where our team will guide you through the vetting and listing process."
+  },
+  {
+    k: "Do you offer property management services?",
+    v: "Yes, we offer comprehensive property management services, including tenant screening, automated rent collection, and 24/7 maintenance handling to ensure your investment stays secure."
+  },
+  {
+    k: "How do I schedule a physical or virtual tour?",
+    v: "Once you find a property you love, simply click the 'Schedule Tour' button on the listing. You can pick a convenient time and choose between an in-person viewing or a guided 3D virtual walkthrough."
+  },
+  {
+    k: "What financing options are available?",
+    v: "We partner with top-tier financial institutions to help you secure the best mortgage rates. Our expert advisors will guide you step-by-step from pre-approval all the way to the final closing."
   }
 ];
 
@@ -26,36 +38,43 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-24 px-6 lg:px-10 bg-white">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 lg:gap-20">
+    <section id="faq" className="py-24 bg-white relative">
+      <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
-        {/* Left: FAQs */}
-        <div className="flex-1">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
-            Frequently Asked<br/>Question
+        {/* Header Block */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 items-start">
+          <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] tracking-tight leading-[1.1]">
+            Frequently Asked <br className="hidden md:block"/> Question
           </h2>
-          <p className="text-gray-400 text-sm mb-10 max-w-sm">
-            Everything you need to know about properties and how we deal with the procedure to give you a nice home.
-          </p>
+          <div className="flex items-start md:mt-4">
+            <p className="text-gray-500 text-[16px] leading-[1.6] max-w-[90%]">
+              Absolutely. We work with trusted lenders to help you find the best financing options tailored to your needs. From property search, financing, negotiation, to final closing
+            </p>
+          </div>
+        </div>
 
-          <div className="flex flex-col gap-4">
+        {/* Content Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 w-full items-start">
+          
+          {/* Left: FAQs */}
+          <div className="flex flex-col w-full mt-4">
             {faqs.map((faq, i) => {
               const isOpen = openIndex === i;
               return (
-                <div key={i} className="border-b border-gray-100 pb-4">
+                <div key={i} className="border-b border-gray-200 pb-6 mb-6">
                   <button 
                     onClick={() => setOpenIndex(isOpen ? -1 : i)}
-                    className="w-full flex items-center justify-between text-left py-2 group"
+                    className="w-full flex items-center justify-between text-left group"
                   >
-                    <span className={`font-semibold ${isOpen ? 'text-gray-900' : 'text-gray-600 group-hover:text-gray-900'}`}>
-                      {faq.k}
+                    <span className="text-[22px] font-medium text-[#111827]">
+                      {i + 1}. {faq.k}
                     </span>
                     <span className="text-gray-400">
-                      {isOpen ? <Minus size={18} /> : <Plus size={18} />}
+                      {isOpen ? <ChevronUp size={22} /> : <ChevronDown size={22} />}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="mt-4 text-sm text-gray-500 leading-relaxed pr-8 animate-fade-in">
+                    <div className="mt-6 text-[15px] text-gray-500 leading-relaxed pr-8 animate-fade-in">
                       {faq.v}
                     </div>
                   )}
@@ -63,15 +82,16 @@ export default function FAQSection() {
               );
             })}
           </div>
-        </div>
 
-        {/* Right: Image */}
-        <div className="flex-1 w-full h-[400px] md:h-auto rounded-[32px] overflow-hidden">
-          <img 
-            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-            alt="Modern house details" 
-            className="w-full h-full object-cover"
-          />
+          {/* Right: Image */}
+          <div className="w-full h-[500px] md:h-[600px] rounded-[32px] overflow-hidden">
+            <img 
+              src="/Images/FAQ_Apartment.png" 
+              alt="FAQ Apartment" 
+              className="w-full h-full object-cover"
+            />
+          </div>
+
         </div>
 
       </div>

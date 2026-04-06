@@ -1,105 +1,105 @@
 "use client";
 
 import Link from "next/link";
-import { Share2, MessageCircle, Globe, Rss } from "lucide-react";
+import { Hexagon } from "lucide-react";
 
 export default function HomeFooter() {
   return (
-    <footer className="bg-white pt-20 overflow-hidden relative">
-      <div className="max-w-6xl mx-auto px-6 lg:px-10 border-t border-gray-100 pt-16">
+    <footer className="bg-[#FAF9F6] pt-24 pb-12">
+      <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
         {/* Top Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8 mb-16">
           
           {/* Brand Info */}
-          <div className="md:col-span-4">
-            <Link href="/" className="flex items-center gap-2 mb-6">
-              <div
-                className="w-5 h-5 rounded-sm flex items-center justify-center transform rotate-45"
-                style={{ background: "var(--home-gold)" }}
-              >
-                <div className="w-2 h-2 bg-white transform -rotate-45" />
+          <div className="flex flex-col gap-6 md:pr-8">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="flex items-center justify-center text-[#A57C27]">
+                 <Hexagon size={24} fill="currentColor" fillOpacity={0.2} strokeWidth={2} />
               </div>
-              <span
-                className="text-xl font-bold tracking-tight"
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  color: "var(--home-text)",
-                }}
-              >
-                Vilasta
-              </span>
+              <span className="text-2xl font-bold text-[#111827] tracking-tight">Vilasta</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-8 max-w-sm">
-              We have built a reputation of delivering premium luxury homes that cater to the most discerning clients across India.
-            </p>
+            <div className="text-gray-500 text-[15px] leading-relaxed mt-2">
+              Vilasta Real Estate LLC<br />
+              Office 903, The Binary Tower by Omniyat<br />
+              Business Bay, Dubai, UAE
+            </div>
           </div>
 
-          {/* Links */}
-          <div className="md:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <div>
-              <h4 className="text-gray-900 font-bold mb-4 tracking-wide text-sm">Quick Links</h4>
-              <ul className="flex flex-col gap-3">
-                <li><Link href="/" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Home</Link></li>
-                <li><Link href="/properties" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Villas</Link></li>
-                <li><Link href="/properties" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Apartments</Link></li>
-                <li><Link href="/about" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">About Us</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-gray-900 font-bold mb-4 tracking-wide text-sm">Services We Provide</h4>
-              <ul className="flex flex-col gap-3">
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Escrow</Link></li>
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Legal Help</Link></li>
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Architecture</Link></li>
-                <li><Link href="/contact" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-gray-900 font-bold mb-4 tracking-wide text-sm">Company Info</h4>
-              <ul className="flex flex-col gap-3">
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Careers</Link></li>
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Privacy Policy</Link></li>
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">T&C</Link></li>
-                <li><Link href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">FAQ</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-gray-900 font-bold mb-4 tracking-wide text-sm">Follow Us</h4>
-              <div className="flex flex-col gap-3">
-                <a href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Facebook</a>
-                <a href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">LinkedIn</a>
-                <a href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Twitter</a>
-                <a href="#" className="text-gray-500 hover:text-[var(--home-gold)] text-sm transition-colors">Instagram</a>
-              </div>
-            </div>
+          {/* Sell a home */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-[#111827] font-semibold tracking-wide text-[15px] uppercase">Sell a home</h4>
+            <ul className="flex flex-col gap-4">
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Request an offer</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Pricing</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Reviews</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Store</Link></li>
+            </ul>
+          </div>
+
+          {/* Buy, Rent and Sell */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-[#111827] font-semibold tracking-wide text-[15px] uppercase">Buy, Rent and Sell</h4>
+            <ul className="flex flex-col gap-4">
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Buy and sell properties</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Rent home</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Builder trade-up</Link></li>
+            </ul>
+          </div>
+          
+          {/* About */}
+          <div className="flex flex-col gap-6">
+            <h4 className="text-[#111827] font-semibold tracking-wide text-[15px] uppercase">About</h4>
+            <ul className="flex flex-col gap-4">
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Company</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">How it works</Link></li>
+              <li><Link href="/contact" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Contact</Link></li>
+              <li><Link href="#" className="text-gray-500 hover:text-[#111827] text-[15px] transition-colors">Investors</Link></li>
+            </ul>
           </div>
         </div>
 
-      </div>
-
-      {/* Large Bottom Image */}
-      <div className="w-full h-40 md:h-64 lg:h-80 w-full relative">
-        <img 
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-          alt="Roof architecture" 
-          className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
-        />
-        {/* Gradient fade to merge image with bottom border if wanted */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
-      </div>
-
-      {/* Copyright Bar */}
-      <div className="border-t border-gray-100 bg-white relative z-10">
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-400">© 2024 Vilasta Estate. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Share2 size={16} className="text-gray-400 hover:text-[var(--home-gold)] cursor-pointer transition-colors" />
-            <MessageCircle size={16} className="text-gray-400 hover:text-[var(--home-gold)] cursor-pointer transition-colors" />
-            <Globe size={16} className="text-gray-400 hover:text-[var(--home-gold)] cursor-pointer transition-colors" />
-            <Rss size={16} className="text-gray-400 hover:text-[var(--home-gold)] cursor-pointer transition-colors" />
-          </div>
+        {/* Large Image */}
+        <div className="w-full h-[250px] md:h-[400px] mb-8">
+          <img 
+            src="/Images/Footer_Apartment.png" 
+            alt="Vilasta Footer Architecture" 
+            className="w-full h-full object-cover object-top"
+          />
         </div>
+
+        {/* Bottom Row */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 text-[13px]">
+          
+          <div className="text-gray-500 uppercase tracking-wide">
+            ©VILASTA 2026 ALL RIGHT RESERVED
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-8 md:gap-12 font-medium text-gray-500 tracking-wide">
+            <Link href="/" className="hover:text-[#111827] uppercase">HOME</Link>
+            <Link href="/properties" className="hover:text-[#111827] uppercase">PROPERTY</Link>
+            <Link href="#" className="hover:text-[#111827] uppercase">BLOG</Link>
+            <Link href="/about" className="hover:text-[#111827] uppercase">ABOUT</Link>
+            <Link href="/contact" className="hover:text-[#111827] uppercase">CONTACT</Link>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <a href="#" className="w-8 h-8 rounded-full bg-[#A57C27] flex items-center justify-center text-white hover:-translate-y-1 transition-transform">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+            </a>
+            <a href="#" className="text-gray-800 hover:-translate-y-1 transition-transform">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" className="text-gray-800 hover:-translate-y-1 transition-transform">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" className="text-gray-800 hover:-translate-y-1 transition-transform">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+          </div>
+
+        </div>
+
       </div>
     </footer>
   );

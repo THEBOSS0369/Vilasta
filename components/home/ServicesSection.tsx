@@ -1,67 +1,68 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { Home, Building2, ScrollText, Users } from "lucide-react";
 
 const services = [
   {
-    num: "01",
+    icon: Home,
+    title: "Property Buying & Selling",
+    desc: "Find the perfect home with expert help, smart filters, and personalized listings that suit your lifestyle, location preferences, and financial goals.",
+  },
+  {
+    icon: Building2,
+    title: "Rental Solutions",
+    desc: "Browse a variety of rental homes and apartments using intelligent filters tailored to your needs, lease terms, location, lifestyle, and monthly rental budget.",
+  },
+  {
+    icon: ScrollText,
     title: "Property Management",
-    desc: "From finding great tenants to handling maintenance, we take care of it all.",
+    desc: "Hassle-free management with tenant care, maintenance, and rent collection—so your property stays profitable and secure.",
   },
   {
-    num: "02",
-    title: "Escrow Services",
-    desc: "A safe, secure way to transfer funds. We ensure complete transparency and peace of mind.",
-  },
-  {
-    num: "03",
-    title: "Legal Assistance",
-    desc: "Expert legal guidance throughout your real estate journey to protect your investments.",
-  },
-  {
-    num: "04",
-    title: "Architecture & Design",
-    desc: "Transforming empty spaces into beautiful homes with our award-winning design partners.",
+    icon: Users,
+    title: "Real Estate Consulting",
+    desc: "Get expert guidance on buying, selling, or investing—backed by market insights and tailored strategies.",
   },
 ];
 
 export default function ServicesSection() {
   return (
-    <section className="py-24 px-6 lg:px-10 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="services" className="py-24 bg-white relative">
+      <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4">
-            What Services We Provide?
+        {/* Header Block */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 items-start">
+          <h2 className="text-5xl md:text-6xl font-medium text-[#111827] tracking-tight leading-[1.1]">
+            What Services We <br className="hidden md:block"/> Provide?
           </h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto">
-            A real estate company's core services often extend far beyond simply helping you buy or sell a home. We offer an end-to-end suite of solutions.
-          </p>
+          <div className="flex items-start md:mt-2">
+            <p className="text-gray-500 text-[16px] leading-[1.6] max-w-[90%]">
+              At <span className="font-medium text-gray-900">Vilasta</span>, our services are built to support every stage—buying, selling, renting, <br/> or investing with smart tools, expert support, and solutions tailored to <br/> your lifestyle goals.
+
+            </p>
+          </div>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           {services.map((service, i) => (
             <div
               key={i}
-              className="group border border-gray-100 rounded-3xl p-8 hover:border-[var(--home-gold)] transition-colors duration-300 flex flex-col justify-between items-start cursor-pointer hover:shadow-sm"
-              style={{ minHeight: "220px" }}
+              className="border border-gray-300 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm"
             >
-              <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-xs font-semibold text-gray-500 mb-6 group-hover:bg-[var(--home-gold)] group-hover:border-[var(--home-gold)] group-hover:text-white transition-all">
-                {service.num}
+              <div className="w-[52px] h-[52px] rounded-full bg-[#eae5d8] border border-gray-200 flex items-center justify-center text-gray-800 mb-12">
+                <service.icon size={22} strokeWidth={1.5} />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{service.title}</h3>
-              <p className="text-sm text-gray-400 mb-8 max-w-sm leading-relaxed">{service.desc}</p>
-              
-              <div className="mt-auto w-full flex justify-end">
-                <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:border-[var(--home-gold)] group-hover:text-[var(--home-gold)] transition-all">
-                  <ArrowUpRight size={18} />
-                </div>
-              </div>
+              <h3 className="text-[26px] font-medium text-[#111827] tracking-tight mb-3">
+                {service.title}
+              </h3>
+              <p className="text-gray-500 text-[15px] leading-relaxed max-w-[90%]">
+                {service.desc}
+              </p>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

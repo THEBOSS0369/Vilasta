@@ -70,7 +70,6 @@
   .home-page {
     background-color: var(--home-bg);
     color: var(--home-text);
-    font-family: 'Inter', sans-serif;
   }
 
   .gold-text {
@@ -122,7 +121,6 @@
   .academy-page {
     background-color: var(--academy-bg);
     color: var(--academy-text);
-    font-family: 'Inter', sans-serif;
   }
 
   .academy-gradient-radial {
@@ -202,7 +200,4 @@
   .animate-float { animation: float 4s ease-in-out infinite; }
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.8); }
+

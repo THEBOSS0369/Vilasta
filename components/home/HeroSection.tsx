@@ -1,96 +1,104 @@
 "use client";
 
-import { MapPin, Home, DollarSign, Bed, Search } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Search, ChevronsUpDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const CustomDropdown = ({ label, options, placeholder }: { label: string, options: string[], placeholder: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState(placeholder);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  return (
+    <div className="flex-1 w-full flex flex-col gap-2.5 relative" ref={dropdownRef}>
+      <label className="text-[14px] font-medium text-gray-900 px-2 tracking-wide">{label}</label>
+      <div 
+        className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 cursor-pointer flex items-center justify-between transition-colors hover:bg-gray-200"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="truncate pr-2">{selected}</span>
+        <ChevronsUpDown size={15} className="text-gray-400 flex-shrink-0" />
+      </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.15 }}
+            className="absolute top-[88px] left-0 w-full bg-white border border-gray-100 rounded-[12px] shadow-[0_15px_40px_rgba(0,0,0,0.12)] z-50 overflow-hidden flex flex-col py-2"
+          >
+            {options.map((opt) => (
+              <div 
+                key={opt}
+                className={`px-6 py-3 cursor-pointer text-[14px] font-medium transition-colors ${selected === opt ? 'bg-gray-50 text-gray-900' : 'text-gray-600 hover:bg-[#f3f4f6] hover:text-gray-900'}`}
+                onClick={() => {
+                  setSelected(opt);
+                  setIsOpen(false);
+                }}
+              >
+                {opt}
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="pt-36 pb-20 px-6 lg:px-10 bg-white relative">
+    <section id="hero" className="relative w-full overflow-visible mb-20 md:mb-24">
+      {/* Background Image (Normal flow to dictate section height perfectly without cropping) */}
+      <img
+        src="/images/Hero_2.png"
+        alt="Modern luxury homes"
+        className="w-full h-auto min-h-[85vh] md:min-h-[700px] object-cover block z-0"
+      />
+
       {/* Text Content */}
-      <div className="max-w-4xl mx-auto text-center mb-10 z-10 relative animate-fade-in-up">
+      <div className="absolute inset-x-0 top-0 z-10 pt-32 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
         <h1
-          className="text-5xl md:text-6xl lg:text-7xl font-bold mb-5 tracking-tight leading-tight"
+          className="text-[40px] leading-[1.2] md:text-6xl lg:text-[72px] font-bold mb-5 md:mb-6 tracking-tight md:leading-tight"
           style={{ color: "var(--home-text)" }}
         >
-          Discover Homes Built on<br />Trust & Elegance
+          Discover Homes Built on<br className="hidden md:block" /> Trust & Elegance
         </h1>
-        <p className="text-gray-500 max-w-2xl mx-auto text-sm md:text-base leading-relaxed animate-delay-100">
+        <p className="text-gray-700 font-medium max-w-[90%] md:max-w-2xl mx-auto text-[15px] md:text-[18px] leading-[1.6] md:leading-relaxed animate-delay-100 mb-10">
           Find your dream home with ease. We offer an extensive selection of premium
           properties across India to suit every lifestyle and budget.
         </p>
       </div>
 
-      {/* Hero Image Container */}
-      <div className="max-w-6xl mx-auto relative animate-fade-in-up animate-delay-200">
-        <div className="w-full h-[45vh] md:h-[60vh] rounded-3xl overflow-hidden relative shadow-2xl">
-          <img
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-            alt="Modern luxury homes"
-            className="w-full h-full object-cover"
-          />
-        </div>
+      {/* Floating Search Bar */}
+      <div className="relative -mt-8 z-20 w-full max-w-[1600px] mx-auto px-6 lg:px-12 md:mt-0 md:absolute md:-bottom-[66px] md:left-1/2 md:-translate-x-1/2">
+        <div className="bg-white rounded-[24px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
+          
+          <CustomDropdown label="Building Type" placeholder="Apartment" options={["Apartment", "Villa", "Penthouse", "Townhouse", "Studio"]} />
+          <CustomDropdown label="Category" placeholder="Buy" options={["Buy", "Rent", "Lease", "Sublet"]} />
+          <CustomDropdown label="Price" placeholder="$100k - $1M" options={["$100k - $1M", "$1M - $5M", "$5M+", "Custom Range"]} />
+          <CustomDropdown label="Location" placeholder="Canada" options={["Canada", "United States", "United Kingdom", "Australia", "UAE"]} />
 
-        {/* Floating Search Bar */}
-        <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-full max-w-4xl px-4 z-20">
-          <div className="bg-white rounded-full p-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0 border border-gray-100">
-            
-            {/* Location */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Location</span>
-              <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>Mumbai, India</option>
-                  <option>New Delhi, India</option>
-                  <option>Bengaluru, India</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Property */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Property</span>
-              <div className="flex items-center gap-2">
-                <Home size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>Villa</option>
-                  <option>Apartment</option>
-                  <option>Penthouse</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Price */}
-            <div className="flex-1 flex flex-col px-6 border-r border-gray-100 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Max Price</span>
-              <div className="flex items-center gap-2">
-                <DollarSign size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>₹10 Cr</option>
-                  <option>₹20 Cr</option>
-                  <option>₹50 Cr</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Beds */}
-            <div className="flex-1 flex flex-col px-6 w-full md:w-auto py-2 md:py-0">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 px-1">Beds</span>
-              <div className="flex items-center gap-2">
-                <Bed size={16} className="text-gray-400" />
-                <select className="bg-transparent text-sm font-semibold text-gray-800 outline-none cursor-pointer appearance-none w-full">
-                  <option>3 Beds</option>
-                  <option>4 Beds</option>
-                  <option>5+ Beds</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Search Button */}
-            <button className="w-full md:w-auto btn-gold px-8 py-4 rounded-full flex items-center justify-center gap-2 text-sm ml-2">
-              <Search size={16} />
+          {/* Search Button (Exactly equal width to dropdowns) */}
+          <div className="flex-1 w-full flex flex-col justify-end">
+            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md">
+              <Search size={19} strokeWidth={2.5} />
               Search
             </button>
           </div>
+
         </div>
       </div>
     </section>
