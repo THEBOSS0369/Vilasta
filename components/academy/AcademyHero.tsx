@@ -33,9 +33,9 @@ export default function AcademyHero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
               transition={{ delay: 0.5, y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
-              className="absolute -left-16 top-0 flex flex-col items-center gap-2 pointer-events-auto"
+              className="absolute -left-40 top-0 flex flex-col items-center gap-2 pointer-events-auto"
             >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
+              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
                 <p className="text-[14px] font-medium text-[#111827]">"Best online sales training!"</p>
                 <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
               </div>
@@ -49,7 +49,7 @@ export default function AcademyHero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
               transition={{ delay: 0.7, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}
-              className="absolute -left-24 bottom-10 flex flex-col items-center gap-2 pointer-events-auto"
+              className="absolute -left-40 bottom-10 flex flex-col items-center gap-2 pointer-events-auto"
             >
               <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-6 transition-transform hover:rotate-0 cursor-default">
                 <p className="text-[14px] font-medium text-[#111827]">"Course is amazing!"</p>
@@ -65,9 +65,9 @@ export default function AcademyHero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
               transition={{ delay: 0.6, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
-              className="absolute -right-16 top-5 flex flex-col items-center gap-2 pointer-events-auto"
+              className="absolute -right-40 top-5 flex flex-col items-center gap-2 pointer-events-auto"
             >
-              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
+              <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
                 <p className="text-[14px] font-medium text-[#111827]">"Unmatched value here."</p>
                 <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
               </div>
@@ -81,7 +81,7 @@ export default function AcademyHero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1, y: [0, 15, 0] }}
               transition={{ delay: 0.8, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
-              className="absolute -right-24 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
+              className="absolute -right-40 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
             >
               <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
                 <p className="text-[14px] font-medium text-[#111827]">"Learned so much!"</p>
