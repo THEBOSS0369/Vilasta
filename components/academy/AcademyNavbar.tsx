@@ -7,11 +7,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
+  { label: "Home", href: "/academy" },
+  { label: "About Us", href: "/academy/about" },
   { label: "Courses", href: "/academy/courses" },
-  { label: "Services", href: "/#services" },
-  { label: "FAQs", href: "/#faq" },
+  { label: "Services", href: "/academy/#services" },
+  { label: "FAQs", href: "/academy/#faq" },
 ];
 
 export default function AcademyNavbar() {
