@@ -16,10 +16,10 @@ export default function AcademyHero() {
   // Scale from 0.7 to 1 as we scroll more slowly through the hero
   const scaleValue = useTransform(scrollYProgress, [0, 1], [0.7, 0.9]);
   const scale = useSpring(scaleValue, { stiffness: 90, damping: 20 });
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [0.8, 1]);
+  const opacity = 1; // Removed scroll-based opacity to prevent dullness on load
 
   return (
-    <section ref={containerRef} className="relative pt-32 pb-24 md:pt-48 md:pb-40 overflow-hidden bg-[#FDFBF7]">
+    <section ref={containerRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#FDFBF7]">
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
         
 
@@ -29,7 +29,7 @@ export default function AcademyHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-[40px] md:text-[56px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-8 max-w-5xl"
+          className="text-[40px] md:text-[56px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-5xl"
         >
           Build a <span className="text-[#227878]">₹1 cr coaching business</span> using AI even with zero followers
         </motion.h1>
@@ -39,7 +39,7 @@ export default function AcademyHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-12"
+          className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8"
         >
           Join Rahul's masterclass to launch and scale your coaching business with AI, no audience, and no tech skills needed.
         </motion.p>
@@ -49,12 +49,12 @@ export default function AcademyHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center gap-4 mb-24"
+          className="flex flex-col sm:flex-row items-center gap-4 mb-1"
         >
-          <button className="w-full sm:w-auto bg-[#227878] hover:bg-[#1a5d5d] text-white px-10 py-4 rounded-full text-[16px] font-semibold transition-all shadow-lg shadow-teal-900/10 active:scale-[0.98]">
+          <button className="w-full sm:w-auto bg-[#227878] hover:bg-[#1a5d5d] text-white px-8 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-900/10 active:scale-[0.98]">
             Book now
           </button>
-          <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#227878] text-[#227878] hover:bg-teal-50 px-10 py-4 rounded-full text-[16px] font-semibold transition-all active:scale-[0.98]">
+          <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#227878] text-[#227878] hover:bg-teal-50 px-8 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
             <div className="w-6 h-6 rounded-full border border-[#227878] flex items-center justify-center">
               <Play size={10} fill="currentColor" className="ml-0.5" />
             </div>
@@ -69,7 +69,7 @@ export default function AcademyHero() {
         >
           <div className="bg-white p-3 rounded-[44px] shadow-[0_45px_90px_rgba(34,120,120,0.12)] border border-gray-100/50">
             {/* Aspect ratio updated to match 2568/2184 approx (1.17/1) */}
-            <div className="relative aspect-[16/14] md:aspect-[25/11] rounded-[36px] bg-[#E6F0F0]">
+            <div className="relative aspect-[16/14] md:aspect-[25/14] rounded-[36px] bg-white overflow-hidden">
               
               {/* Overlapping Avatars inside image */}
               <div className="absolute top-8 left-8 z-20 flex -space-x-3">
@@ -80,9 +80,9 @@ export default function AcademyHero() {
                 ))}
               </div>
 
-              {/* Main Instructor Image - Updated to user provided URL */}
+              {/* Main Instructor Image - Updated to local public path */}
               <img 
-                src="https://framerusercontent.com/images/dMeuBameXsoi2ab6R6K60DXaMN8.png?scale-down-to=2048&width=2568&height=2184" 
+                src="/images/Academy_Hero.png" 
                 alt="Academy Masterclass" 
                 className="w-full h-full object-cover object-center "
               />
