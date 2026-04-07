@@ -110,7 +110,7 @@ export default function AcademyWhyChooseUs() {
                   <Icon className="w-6 h-6 text-[#1e7380] group-hover:text-white transition-colors duration-500" strokeWidth={1.5} />
                 </div>
                 
-                <h3 className="text-xl md:text-[22px] font-bold text-gray-900 mb-4 tracking-tight">
+                <h3 className="text-xl md:text-[22px] font-medium text-gray-900 mb-4 tracking-tight">
                   {feature.title}
                 </h3>
                 

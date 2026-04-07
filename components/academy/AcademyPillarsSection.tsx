@@ -50,7 +50,7 @@ export default function AcademyPillarsSection() {
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-start md:mt-2"
           >
-            <p className="text-gray-500 text-[18px] md:text-[20px] leading-relaxed max-w-[95%] font-light">
+            <p className="text-gray-500 text-[16px] md:text-[18px] leading-relaxed max-w-[95%] font-light">
               At <span className="font-bold text-[#1e7380]">Vilasta Academy</span>, we follow a rigorous, 360-degree approach that ensures our graduates don't just learn real estate — they dominate the luxury market.
             </p>
           </motion.div>
