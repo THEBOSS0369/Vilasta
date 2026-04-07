@@ -154,7 +154,29 @@ export default function AcademyHero() {
                 alt="Academy Masterclass" 
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1e7380]/40 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-[#1e7380]/20 to-transparent pointer-events-none"></div>
+
+              {/* Text Overlay for Offline Campus */}
+              <div className="absolute bottom-8 left-6 md:bottom-16 md:left-16 z-10 max-w-2xl text-left">
+                <motion.h3 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="text-3xl md:text-[40px] font-bold text-white mb-4 tracking-tight leading-tight drop-shadow-lg"
+                >
+                  Experience elite in-person training.
+                </motion.h3>
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="text-[16px] md:text-[18px] text-gray-200 leading-relaxed font-light max-w-xl opacity-95 drop-shadow-md"
+                >
+                  Step inside our state-of-the-art offline campus. See firsthand how our industry-leading instructors transform raw ambition into actionable, high-ticket real estate closing strategies.
+                </motion.p>
+              </div>
             </div>
           </motion.div>
 
