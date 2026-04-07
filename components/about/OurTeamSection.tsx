@@ -6,7 +6,7 @@ const teamMembers = [
     name: "Michael Carter",
     title: "Founder & Lead Consultant",
     description: "With over 20 years in real estate, Michael specializes in luxury homes and investments, helping clients make smart property decisions.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/ySy6aS5uM73dYJiJehkEpy1uCow.png?scale-down-to=1024&width=1000&height=1429"
   },
   {
     id: 2,

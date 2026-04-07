@@ -6,6 +6,7 @@ import { Bed, Bath, Square, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import CTASection from "@/components/home/CTASection";
+import { FadeIn, StaggerContainer, StaggerItem, ImageReveal } from "@/components/academy/CourseAnimations";
 
 // Generate static params for all properties so they compile statically
 export function generateStaticParams() {
@@ -37,10 +38,10 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
       <HomeNavbar />
       
       <section className="pt-30 md:pt-40 pb-24">
-        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Header Block */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+          <StaggerItem className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
             <div>
               <div className="flex gap-2 mb-4">
                 <span className="bg-black text-white text-[13px] px-4 py-1.5 rounded-full font-medium">For {property.type}</span>
@@ -52,10 +53,10 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
               <span className="text-4xl md:text-5xl lg:text-[56px] font-medium text-[#111827] tracking-tight">{property.priceDisplay}</span>
               <span className="text-gray-500 font-light text-lg">{property.pricePostfix}</span>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Stats Bar */}
-          <div className="border-t border-gray-200/60 pt-6 flex flex-col md:flex-row items-start md:items-center gap-12 mb-12">
+          <StaggerItem className="border-t border-gray-200/60 pt-6 flex flex-col md:flex-row items-start md:items-center gap-12 mb-12">
             <div>
               <p className="text-gray-500 text-sm mb-2">Features</p>
               <div className="flex items-center gap-6 text-gray-500 text-[15px] font-light">
@@ -78,15 +79,17 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 <span className="font-medium text-[#111827]">{property.location}</span>
               </div>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Massive Hero Image */}
-          <div className="w-full aspect-[21/9] rounded-[32px] overflow-hidden bg-gray-100 mb-16 relative">
-            <img src={property.image} alt={property.title} className="w-full h-full object-cover" />
-          </div>
+          <StaggerItem className="w-full aspect-[21/9] rounded-[32px] overflow-hidden bg-gray-100 mb-16 relative">
+            <ImageReveal className="w-full h-full">
+              <img src={property.image} alt={property.title} className="w-full h-full object-cover" />
+            </ImageReveal>
+          </StaggerItem>
 
           {/* Content Split */}
-          <div className="flex flex-col lg:flex-row justify-between items-start gap-16 lg:gap-0">
+          <StaggerItem className="flex flex-col lg:flex-row justify-between items-start gap-16 lg:gap-0">
             
             {/* Left Content Column */}
             <div className="w-full lg:w-[65%] text-left">
@@ -154,10 +157,10 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
 
             </div>
 
-          </div>
+          </StaggerItem>
 
           {/* Related Properties Section */}
-          <div className="mt-32 pt-16 border-t border-gray-100">
+          <FadeIn delay={0.2} className="mt-32 pt-16 border-t border-gray-100">
             <h2 className="text-[40px] font-medium text-[#111827] tracking-tight mb-12">Related properties</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {recommendedProperties.map((prop) => (
@@ -219,12 +222,14 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 See All Properties
               </Link>
             </div>
-          </div>
+          </FadeIn>
 
-        </div>
+        </StaggerContainer>
       </section>
       
-      <CTASection />
+      <FadeIn delay={0.1}>
+        <CTASection />
+      </FadeIn>
       <HomeFooter />
     </main>
   );
