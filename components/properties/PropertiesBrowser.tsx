@@ -2,6 +2,8 @@
 
 import React, { useState, useMemo } from "react";
 import { Bed, Bath, Square, MapPin, ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FadeIn } from "@/components/academy/CourseAnimations";
 
 import Link from "next/link";
 import { allProperties } from "@/lib/data/properties";
@@ -70,7 +72,7 @@ export default function PropertiesBrowser() {
         <div className="flex flex-col lg:flex-row lg:justify-between items-start gap-12 lg:gap-0">
           
           {/* Left Filter Sidebar */}
-          <div className="w-full lg:w-[28%] shrink-0 border border-gray-200/80 rounded-[32px] p-6 lg:p-8 shadow-sm bg-white">
+          <FadeIn delay={0.2} className="w-full lg:w-[28%] shrink-0 border border-gray-200/80 rounded-[32px] p-6 lg:p-8 shadow-sm bg-white">
             <h2 className="text-[24px] font-medium text-[#111827] mb-2">Explore : All</h2>
             <p className="text-gray-500 text-[15px] leading-relaxed font-light lg:mb-8">
               Browse our latest properties — from cozy family homes to luxury estates. Each listing is carefully selected to match different lifestyles and budgets.
@@ -131,20 +133,31 @@ export default function PropertiesBrowser() {
               </div>
 
             </div>
-          </div>
+          </FadeIn>
 
           {/* Right Properties Grid */}
-          <div className="w-full lg:w-[66%] grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {filteredProperties.length === 0 ? (
-               <div className="col-span-1 md:col-span-2 py-20 flex justify-center items-center rounded-[32px] bg-gray-50 border border-gray-100">
-                  <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
-               </div>
-            ) : filteredProperties.map((prop) => (
-              <Link 
-                href={`/properties/${prop.id}`}
-                key={prop.id} 
-                className="bg-[#FAFAFA] rounded-[32px] p-4 flex flex-col group transition-all duration-300 hover:shadow-md cursor-pointer border border-transparent hover:border-gray-200"
-              >
+          <motion.div layout className="w-full lg:w-[66%] grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            <AnimatePresence mode="popLayout">
+              {filteredProperties.length === 0 ? (
+                 <motion.div 
+                   initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                   className="col-span-1 md:col-span-2 py-20 flex justify-center items-center rounded-[32px] bg-gray-50 border border-gray-100"
+                 >
+                    <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
+                 </motion.div>
+              ) : filteredProperties.map((prop) => (
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  key={prop.id}
+                >
+                  <Link 
+                    href={`/properties/${prop.id}`}
+                    className="bg-[#FAFAFA] rounded-[32px] p-4 flex flex-col group transition-all duration-300 hover:shadow-md cursor-pointer border border-transparent hover:border-gray-200 h-full"
+                  >
                 {/* Image & Pill Badges */}
                 <div className="w-full aspect-[4/3] rounded-[24px] overflow-hidden relative mb-5 bg-gray-200">
                   <div className="absolute top-4 left-4 z-10 flex gap-2">
@@ -191,8 +204,10 @@ export default function PropertiesBrowser() {
                 </div>
 
               </Link>
+            </motion.div>
             ))}
-          </div>
+          </AnimatePresence>
+        </motion.div>
 
         </div>
 

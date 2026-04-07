@@ -4,6 +4,7 @@ import HomeFooter from "@/components/home/HomeFooter";
 import PropertiesBrowser from "@/components/properties/PropertiesBrowser";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
+import { FadeIn } from "@/components/academy/CourseAnimations";
 
 export const metadata: Metadata = {
   title: "Latest Properties | Vilasta Real Estate",
@@ -19,8 +20,13 @@ export default function PropertiesPage() {
       {/* Dynamic Properties Browser Dashboard */}
       <PropertiesBrowser />
 
-      <FAQSection />
-      <CTASection />
+      <FadeIn delay={0.1}>
+        <FAQSection />
+      </FadeIn>
+      
+      <FadeIn delay={0.1}>
+        <CTASection />
+      </FadeIn>
 
       <HomeFooter />
     </main>
