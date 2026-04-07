@@ -59,7 +59,7 @@ export default function AcademyCTA() {
             className="relative w-[320px] md:w-[400px] h-[360px] md:h-[450px] rounded-t-full rounded-b-[32px] overflow-hidden border-8 border-white/10 shadow-2xl lg:translate-y-8"
           >
             <Image 
-              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              src="/Images/Academy_Cta.png"
               alt="Real Estate Professional"
               fill
               className="object-cover"

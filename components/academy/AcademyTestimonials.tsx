@@ -40,7 +40,7 @@ export default function AcademyTestimonials() {
             className="relative w-full h-[400px] lg:h-full rounded-[20px] overflow-hidden"
           >
             <Image 
-              src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              src="/images/Academy_Student_1.png"
               alt="Happy student"
               fill
               className="object-cover"
@@ -84,7 +84,7 @@ export default function AcademyTestimonials() {
             className="relative w-full h-[400px] lg:h-full rounded-[20px] overflow-hidden"
           >
             <Image 
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              src="/images/Academy_Student_2.png"
               alt="Happy student"
               fill
               className="object-cover"
