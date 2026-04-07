@@ -2,36 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Star, Users, BookOpen, ArrowRight, MapPin } from "lucide-react";
-
-const courses = [
-  {
-    id: "sales-launchpad",
-    title: "Real Estate Sales Launchpad: From Rookie to Pro",
-    category: "Sales Mastery",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1000",
-    rating: 4.7,
-    reviews: "4.7/5 Student Rating",
-    lessons: 20,
-    students: 30,
-    badge: "New",
-    location: "Live Online",
-  },
-  {
-    id: "elite-brokerage",
-    title: "Elite Brokerage: High-Ticket & Luxury Sales",
-    category: "Business Growth",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1000",
-    rating: 4.9,
-    reviews: "4.9/5 Student Rating",
-    lessons: 32,
-    students: 30,
-    badge: "Premium",
-    location: "Mumbai, Training Center",
-  }
-];
+import { Star, Users, ArrowRight, MapPin, Clock } from "lucide-react";
+import { allCourses } from "@/lib/data/courses";
 
 export default function CoursesGrid() {
+  // We take up to 2 courses to mimic the previous layout (or all if there are fewer)
+  const displayCourses = allCourses.slice(0, 2);
+
   return (
     <section id="courses" className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
       <div className="max-w-[1200px] mx-auto">
@@ -59,7 +36,7 @@ export default function CoursesGrid() {
 
         {/* Grid */}
         <div className="max-w-[900px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {courses.map((course, idx) => (
+          {displayCourses.map((course, idx) => (
             <motion.div
               key={course.id}
               initial={{ opacity: 0, y: 40 }}
@@ -77,6 +54,9 @@ export default function CoursesGrid() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute top-4 left-4 z-10 flex gap-2">
+                  <span className="bg-[#111827] text-white text-[13px] px-4 py-1.5 rounded-full font-medium">{course.category}</span>
+                </div>
               </div>
 
               {/* Card Body */}
@@ -92,35 +72,35 @@ export default function CoursesGrid() {
                   {course.title}
                 </h3>
 
-                {/* Rating Row */}
+                {/* Rating Row (Mocked for visual parity) */}
                 <div className="flex items-center gap-2 mb-6">
                   <div className="flex items-center gap-0.5">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         size={14}
-                        className={i < Math.floor(course.rating) ? "text-[#A0701F] fill-[#A0701F]" : "text-gray-200"}
+                        className="text-[#A0701F] fill-[#A0701F]"
                       />
                     ))}
                   </div>
                   <span className="text-gray-400 text-[14px] font-light">
-                    {course.reviews}
+                    5.0/5 Student Rating
                   </span>
                 </div>
 
-                {/* Info Row (Lessons | Students) */}
+                {/* Info Row (Duration | Format) */}
                 <div className="flex items-center gap-6 mb-8 mt-auto">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-[#f0f7f8] flex items-center justify-center">
-                      <BookOpen size={14} className="text-[#1e7380]" />
+                      <Clock size={14} className="text-[#1e7380]" />
                     </div>
-                    <span className="text-[14px] text-gray-600 font-medium">{course.lessons} Lessons</span>
+                    <span className="text-[14px] text-gray-600 font-medium">{course.duration}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-[#f0f7f8] flex items-center justify-center">
                       <Users size={14} className="text-[#1e7380]" />
                     </div>
-                    <span className="text-[14px] text-gray-600 font-medium">{course.students} Students</span>
+                    <span className="text-[14px] text-gray-600 font-medium">{course.format}</span>
                   </div>
                 </div>
 
