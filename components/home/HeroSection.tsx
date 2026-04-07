@@ -93,7 +93,7 @@ export default function HeroSection() {
 
           {/* Search Button (Exactly equal width to dropdowns) */}
           <div className="flex-1 w-full flex flex-col justify-end">
-            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md">
+            <button className="bg-black hover:bg-black/80 text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md">
               <Search size={19} strokeWidth={2.5} />
               Search
             </button>
