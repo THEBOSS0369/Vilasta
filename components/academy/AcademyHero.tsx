@@ -154,7 +154,7 @@ export default function AcademyHero() {
                 alt="Academy Masterclass" 
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-[#1e7380]/20 to-transparent pointer-events-none"></div>
+              <div className="absolute inset-x-0 bottom-0 h-2/3 md:h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
 
               {/* Text Overlay for Offline Campus */}
               <div className="absolute bottom-8 left-6 md:bottom-16 md:left-16 z-10 max-w-2xl text-left">
