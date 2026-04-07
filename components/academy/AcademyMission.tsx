@@ -1,22 +1,36 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import * as motion from "framer-motion/client";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 export default function AcademyMission() {
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"],
+  });
+
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
+  const smoothScale = useSpring(scaleValue, { stiffness: 100, damping: 30 });
+  const scaleValueSmall = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const smoothScaleSmall = useSpring(scaleValueSmall, { stiffness: 100, damping: 30 });
+
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[#e7eff2]">
+    <section ref={containerRef} className="py-24 px-6 lg:px-12 bg-[#e7eff2] overflow-hidden">
       <div className="max-w-[1600px] mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
         
         {/* Left Side: Image Composition */}
         <div className="relative w-full max-w-[500px] mx-auto lg:mx-0 aspect-[4/5] lg:aspect-[4/4.5] xl:max-w-none xl:w-[90%]">
           {/* Main Image */}
           <motion.div
+            style={{ scale: smoothScale }}
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="absolute top-0 left-0 w-[85%] h-[85%] rounded-[24px] overflow-hidden"
+            className="absolute top-0 left-0 w-[85%] h-[85%] rounded-[24px] overflow-hidden shadow-lg origin-bottom-left"
           >
             <Image 
               src="/images/Learning_Hero_1.png"
@@ -28,11 +42,12 @@ export default function AcademyMission() {
 
           {/* Overlapping Image */}
           <motion.div
+            style={{ scale: smoothScaleSmall }}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] border-8 md:border-[12px] border-[#f2f7f8] overflow-hidden z-10"
+            className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] border-8 md:border-[12px] border-[#e7eff2] overflow-hidden z-10 shadow-2xl origin-top-right"
           >
             <Image 
               src="/images/Learning_Hero_2.png"

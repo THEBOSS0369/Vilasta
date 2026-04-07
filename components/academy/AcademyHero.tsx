@@ -7,17 +7,21 @@ import Link from "next/link";
 
 export default function AcademyHero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const visualRef = useRef<HTMLElement>(null);
   
-  // Scroll-based scaling for the image card
+  // Apple-style scroll reveal for the large hero image
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
+    target: visualRef,
+    offset: ["start end", "center center"], // Animates as it enters the viewport
   });
 
-  // Scale from 0.7 to 1 as we scroll more slowly through the hero
-  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.7, 0.9]);
-  const scale = useSpring(scaleValue, { stiffness: 90, damping: 20 });
-  const opacity = 1; // Removed scroll-based opacity to prevent dullness on load
+  // Scale from 0.8 to 1 and fade in
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+  const opacityValue = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+  
+  // Apply smooth spring physics
+  const scale = useSpring(scaleValue, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const opacity = useSpring(opacityValue, { stiffness: 100, damping: 30 });
 
   const logos = ['COURSERA', 'LOGITECH G', 'TRUSTPILOT', 'COURSERA', 'ÛDEMY', 'TEACH:ABLE'];
 
@@ -137,18 +141,22 @@ export default function AcademyHero() {
       </section>
 
       {/* SECTION 2: Full-Width Visual Section (Deep Teal) */}
-      <section className="bg-[#1e7380] py-20 px-6 lg:px-12 relative">
+      <section ref={visualRef} className="bg-[#1e7380] py-20 px-6 lg:px-12 relative overflow-hidden">
         <div className="max-w-[1400px] mx-auto">
-          {/* Main Visual Container - Increased width to match homepage achievements (1600px) */}
-          <div className="relative w-full max-w-6xl mx-auto mb-20 overflow-hidden rounded-[14px] shadow-[0_60px_120px_rgba(0,0,0,0.3)]">
-            <div className="relative aspect-[16/12] md:aspect-[20/12] bg-black/10">
+          {/* Main Visual Container */}
+          <motion.div 
+            style={{ scale, opacity }}
+            className="relative w-full max-w-6xl mx-auto mb-20 overflow-hidden rounded-[20px] md:rounded-[32px] shadow-[0_40px_100px_rgba(0,0,0,0.5)] transform-gpu"
+          >
+            <div className="relative aspect-[16/12] md:aspect-[21/10] bg-black">
               <img 
                 src="/images/Academy_Hero.png" 
                 alt="Academy Masterclass" 
-                className="w-full h-full object-cover object-center rounded-[14px]"
+                className="w-full h-full object-cover object-center"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1e7380]/40 to-transparent"></div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Infinite Scrolling Logo Slider (Left to Right) */}
           <div className="relative w-full overflow-hidden mask-fade-edges">

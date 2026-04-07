@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { Plus, Minus } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 
 const faqs = [
   {
@@ -38,47 +38,57 @@ const faqs = [
 
 export default function AcademyFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const containerRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"],
+  });
+
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const smoothScale = useSpring(scaleValue, { stiffness: 100, damping: 30 });
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section className="py-24 px-6 lg:px-12 bg-white">
+    <section ref={containerRef} className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-20">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4 tracking-tight"
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-[48px] font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]"
           >
             Frequently asked questions
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-gray-500 text-lg"
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-gray-500 text-lg md:text-[20px] font-light"
           >
             Find the information you need about our real estate programs.
           </motion.p>
         </div>
 
         {/* 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           
           {/* Left Column: Image */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            style={{ scale: smoothScale }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative w-full aspect-square lg:aspect-[4/5] rounded-[24px] overflow-hidden sticky top-32"
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full aspect-square lg:aspect-[4/5] rounded-[32px] overflow-hidden sticky top-32 shadow-2xl"
           >
             <Image 
               src="/Images/Academy_Faq_1.png"
@@ -86,36 +96,35 @@ export default function AcademyFAQ() {
               fill
               className="object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent"></div>
           </motion.div>
 
           {/* Right Column: FAQ Accordion */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col gap-4"
-          >
+          <div className="flex flex-col gap-5">
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
 
               return (
-                <div 
+                <motion.div 
                   key={index}
-                  className={`border rounded-2xl overflow-hidden transition-colors duration-300 ${
-                    isOpen ? "bg-[#f2f7f8] border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className={`border rounded-[24px] overflow-hidden transition-all duration-500 ${
+                    isOpen ? "bg-[#f2f7f8] border-transparent shadow-[0_12px_24px_-8px_rgba(0,0,0,0.05)]" : "bg-white border-gray-100/80 hover:border-gray-200 hover:shadow-sm"
                   }`}
                 >
                   <button 
                     onClick={() => toggleFAQ(index)}
-                    className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
+                    className="w-full flex items-center justify-between p-7 text-left focus:outline-none group"
                   >
-                    <span className="font-semibold text-gray-900 text-[17px] pr-8">
+                    <span className={`font-bold text-[18px] pr-8 transition-colors duration-300 ${isOpen ? "text-[#1e7380]" : "text-gray-900 group-hover:text-[#1e7380]"}`}>
                       {faq.question}
                     </span>
-                    <span className="text-gray-900 shrink-0">
-                      {isOpen ? <Minus size={20} strokeWidth={2.5} /> : <Plus size={20} strokeWidth={2.5} />}
-                    </span>
+                    <div className={`p-2 rounded-full transition-all duration-500 ${isOpen ? "bg-[#1e7380] text-white rotate-180" : "bg-gray-100 text-gray-500 group-hover:bg-gray-200"}`}>
+                      {isOpen ? <Minus size={18} strokeWidth={3} /> : <Plus size={18} strokeWidth={3} />}
+                    </div>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -124,21 +133,21 @@ export default function AcademyFAQ() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <div className="px-6 pb-6">
-                          <div className="h-px w-full bg-gray-200/60 mb-5"></div>
-                          <p className="text-gray-500 leading-relaxed text-[15px]">
+                        <div className="px-7 pb-7">
+                          <div className="h-px w-full bg-gray-200/60 mb-6"></div>
+                          <p className="text-gray-500 leading-relaxed text-[16px] font-light">
                             {faq.answer}
                           </p>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
 
         </div>
       </div>

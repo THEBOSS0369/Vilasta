@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import AcademyHero from "@/components/academy/AcademyHero";
 import AcademyWhyChooseUs from "@/components/academy/AcademyWhyChooseUs";
+import AcademyPillarsSection from "@/components/academy/AcademyPillarsSection";
 import AcademyMission from "@/components/academy/AcademyMission";
 import CoursesGrid from "@/components/academy/CoursesGrid";
+import AcademyVideoSection from "@/components/academy/AcademyVideoSection";
 import AcademyTestimonials from "@/components/academy/AcademyTestimonials";
 import AcademyFAQ from "@/components/academy/AcademyFAQ";
 import AcademyCTA from "@/components/academy/AcademyCTA";
@@ -18,8 +20,10 @@ export default function AcademyPage() {
     <>
       <AcademyHero />
       <AcademyWhyChooseUs />
+      <AcademyPillarsSection />
       <AcademyMission />
       <CoursesGrid />
+      <AcademyVideoSection />
       <AcademyTestimonials />
       <AcademyFAQ />
       <AcademyCTA />
