@@ -7,6 +7,7 @@ import OurTeamSection from "@/components/about/OurTeamSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
+import { FadeIn, StaggerContainer, StaggerItem, ImageReveal } from "@/components/academy/CourseAnimations";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Real Estate",
@@ -21,10 +22,10 @@ export default function AboutPage() {
 
       {/* Hero & Stats Unified Section */}
       <section className="pt-30 md:pt-40 pb-24 bg-white">
-        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Top Header Row */}
-          <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
+          <StaggerItem className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
             <div className="flex-1 max-w-2xl">
               <div className="flex items-center gap-2 mb-6">
                 <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
@@ -45,20 +46,20 @@ export default function AboutPage() {
                 Contact us
               </Link>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Images Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
-            <div className="col-span-1 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
+          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
+            <ImageReveal className="col-span-1 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
               <img src="/Images/Hero.png" alt="Interior Details" className="w-full h-full object-cover" />
-            </div>
-            <div className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
+            </ImageReveal>
+            <ImageReveal className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
               <img src="/Images/Apartments.png" alt="Modern House Exterior" className="w-full h-full object-cover" />
-            </div>
-          </div>
+            </ImageReveal>
+          </StaggerItem>
 
           {/* Stats Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200/60 pb-12">
+          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200/60 pb-12">
             
             <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pr-8">
               <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>
@@ -84,16 +85,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-          </div>
+          </StaggerItem>
 
-        </div>
+        </StaggerContainer>
       </section>
       {/* Our History Section */}
       <section className="py-24 bg-[#FAF9F6]">
-        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Header */}
-          <div className="flex flex-col items-center text-center mb-24">
+          <StaggerItem className="flex flex-col items-center text-center mb-24">
             <div className="flex items-center gap-2 mb-6">
               <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
                 <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
@@ -104,7 +105,7 @@ export default function AboutPage() {
             <p className="text-gray-500 text-[18px] md:text-[20px] max-w-3xl leading-relaxed font-light">
               From a small vision to a trusted real estate partner, our journey has been defined by dedication, growth, and client success.
             </p>
-          </div>
+          </StaggerItem>
 
           {/* Timeline Grid */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative w-full pt-4">
@@ -113,7 +114,7 @@ export default function AboutPage() {
             <div className="hidden md:block absolute top-[111px] left-0 right-0 h-[2px] bg-gray-200" />
             
             {/* 2005 */}
-            <div className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2005</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">FOUNDED</span>
               
@@ -124,10 +125,10 @@ export default function AboutPage() {
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
                 Started with a simple mission: to make real estate transparent, accessible, and client-focused.
               </p>
-            </div>
+            </StaggerItem>
 
             {/* 2010 */}
-            <div className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2010</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">BUILDING REPUTATION</span>
               
@@ -138,10 +139,10 @@ export default function AboutPage() {
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
                 Earned trust through successful transactions and expanded services in residential and commercial real estate.
               </p>
-            </div>
+            </StaggerItem>
 
             {/* 2015 */}
-            <div className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2015</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">EXPANDING HORIZONS</span>
               
@@ -152,10 +153,10 @@ export default function AboutPage() {
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
                 Reached 250+ closed deals and introduced specialized support for investors and luxury buyers.
               </p>
-            </div>
+            </StaggerItem>
 
             {/* 2025 */}
-            <div className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2025</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">LEADING TODAY</span>
               
@@ -166,22 +167,32 @@ export default function AboutPage() {
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
                 With $150M+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey.
               </p>
-            </div>
+            </StaggerItem>
 
           </div>
-        </div>
+        </StaggerContainer>
       </section>
 
       {/* Values */}
       {/* Our Process Section */}
-      <OurProcessSection />
+      <FadeIn delay={0.1}>
+        <OurProcessSection />
+      </FadeIn>
 
       {/* Our Team Section */}
-      <OurTeamSection />
+      <FadeIn delay={0.1}>
+        <OurTeamSection />
+      </FadeIn>
 
-      <TestimonialsSection />
-      <FAQSection />
-      <CTASection />
+      <FadeIn delay={0.1}>
+        <TestimonialsSection />
+      </FadeIn>
+      <FadeIn delay={0.1}>
+        <FAQSection />
+      </FadeIn>
+      <FadeIn delay={0.1}>
+        <CTASection />
+      </FadeIn>
 
       <HomeFooter />
     </main>
