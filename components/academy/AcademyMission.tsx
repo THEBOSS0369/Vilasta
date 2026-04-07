@@ -19,7 +19,7 @@ export default function AcademyMission() {
             className="absolute top-0 left-0 w-[85%] h-[85%] rounded-[24px] overflow-hidden"
           >
             <Image 
-              src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+              src="/images/Learning_Hero_1.png"
               alt="Real estate training session"
               fill
               className="object-cover"
@@ -35,7 +35,7 @@ export default function AcademyMission() {
             className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] border-8 md:border-[12px] border-[#f2f7f8] overflow-hidden z-10"
           >
             <Image 
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              src="/images/Learning_Hero_2.png"
               alt="Team discussion"
               fill
               className="object-cover"

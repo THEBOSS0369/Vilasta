@@ -85,10 +85,10 @@ export default function AcademyNavbar() {
               </span>
             </a>
             <Link
-              href="/academy/enroll"
+              href="/academy/courses"
               className="bg-[#1e7380] hover:bg-[#165a64] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
-              Enroll Now
+              Join our Course
             </Link>
           </div>
 

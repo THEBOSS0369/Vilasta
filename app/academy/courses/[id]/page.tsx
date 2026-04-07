@@ -141,7 +141,7 @@ export default async function CourseDetailsPage({ params }: { params: Promise<{ 
               </div>
 
               <Link 
-                href="/academy/enroll"
+                href="/academy/contact"
                 className="block text-center w-full bg-[#1e7380] text-white hover:bg-[#165a64] transition-colors py-4 rounded-full text-[16px] font-medium"
               >
                 Enroll Now
