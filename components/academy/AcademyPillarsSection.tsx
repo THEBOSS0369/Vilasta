@@ -39,7 +39,7 @@ export default function AcademyPillarsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl md:text-6xl font-bold text-[#111827] tracking-tight leading-[1.1]"
+            className="text-5xl md:text-6xl font-medium text-[#111827] tracking-tight leading-[1.1]"
           >
             Our Four Pillars <br className="hidden md:block"/> Of Success.
           </motion.h2>
@@ -71,7 +71,7 @@ export default function AcademyPillarsSection() {
               <div className="w-[64px] h-[64px] rounded-[20px] bg-[#f2f7f8] border border-gray-100/50 flex items-center justify-center text-[#1e7380] mb-14 group-hover:bg-[#1e7380] group-hover:text-white transition-all duration-500 shadow-sm shadow-[#1e7380]/5">
                 <pillar.icon size={28} strokeWidth={1.5} />
               </div>
-              <h3 className="text-[28px] md:text-[32px] font-bold text-[#111827] tracking-tight mb-4 group-hover:text-[#1e7380] transition-colors duration-300">
+              <h3 className="text-[28px] md:text-[32px] font-medium text-[#111827] tracking-tight mb-4 group-hover:text-[#1e7380] transition-colors duration-300">
                 {pillar.title}
               </h3>
               <p className="text-gray-500 text-[16px] md:text-[18px] leading-relaxed max-w-[95%] font-light opacity-90 transition-opacity group-hover:opacity-100">

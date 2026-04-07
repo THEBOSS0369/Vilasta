@@ -15,7 +15,7 @@ export default function AcademyTestimonials() {
   const smoothScale = useSpring(scaleValue, { stiffness: 100, damping: 30 });
 
   return (
-    <section ref={containerRef} className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
+    <section ref={containerRef} className="py-24 px-6 lg:px-12 bg-[#edf3f5] overflow-hidden">
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-20">
