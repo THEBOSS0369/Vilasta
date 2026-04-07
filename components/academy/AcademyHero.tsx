@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Play, Star } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import Link from "next/link";
 
 export default function AcademyHero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,12 +39,12 @@ export default function AcademyHero() {
                 transition={{ delay: 0.5, y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
                 className="absolute -left-40 top-0 flex flex-col items-center gap-2 pointer-events-auto"
               >
-                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
-                  <p className="text-[14px] font-medium text-[#111827]">"Best online sales training!"</p>
+                <div className="bg-white px-5 py-1 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Best marketing training!"</p>
                   <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
                 </div>
-                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                  <img src="https://i.pravatar.cc/100?img=12" alt="Avatar" className="w-full h-full object-cover" />
+                <div className="w-14 h-14 bg-[#9bc8db] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/zaid-schwartz" alt="Avatar" className="w-full h-full object-cover" />
                 </div>
               </motion.div>
 
@@ -58,8 +59,8 @@ export default function AcademyHero() {
                   <p className="text-[14px] font-medium text-[#111827]">"Course is amazing!"</p>
                   <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
                 </div>
-                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                  <img src="https://i.pravatar.cc/100?img=44" alt="Avatar" className="w-full h-full object-cover" />
+                <div className="w-14 h-14 bg-[#faaab6] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/owen-harding" alt="Avatar" className="w-full h-full object-cover" />
                 </div>
               </motion.div>
 
@@ -70,12 +71,12 @@ export default function AcademyHero() {
                 transition={{ delay: 0.6, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
                 className="absolute -right-40 top-5 flex flex-col items-center gap-2 pointer-events-auto"
               >
-                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
+                <div className="bg-white px-2 py-1 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
                   <p className="text-[14px] font-medium text-[#111827]">"Unmatched value here."</p>
                   <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
                 </div>
-                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                  <img src="https://i.pravatar.cc/100?img=33" alt="Avatar" className="w-full h-full object-cover" />
+                <div className="w-14 h-14 bg-[#e0ac80] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/lyle-kauffman" alt="Avatar" className="w-full h-full object-cover" />
                 </div>
               </motion.div>
 
@@ -86,12 +87,12 @@ export default function AcademyHero() {
                 transition={{ delay: 0.8, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
                 className="absolute -right-40 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
               >
-                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
+                <div className="bg-white px-4 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
                   <p className="text-[14px] font-medium text-[#111827]">"Learned so much!"</p>
                   <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
                 </div>
-                <div className="w-11 h-11 rounded-full border-2 border-white shadow-lg overflow-hidden">
-                  <img src="https://i.pravatar.cc/100?img=26" alt="Avatar" className="w-full h-full object-cover" />
+                <div className="w-14 h-14 rounded-full border-2 border-white bg-yellow-500 shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/ashwin-santiago" alt="Avatar" className="w-full h-full object-cover" />
                 </div>
               </motion.div>
             </div>
@@ -121,15 +122,15 @@ export default function AcademyHero() {
               transition={{ delay: 0.3 }}
               className="flex flex-col sm:flex-row items-center gap-4 relative z-20"
             >
-              <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
+              <Link href="/academy/courses" className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
                 Explore Courses
-              </button>
-              <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-10 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+              </Link>
+              <Link href="/academy/contact" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-10 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
                 {/* <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
                   <Play size={10} fill="currentColor" className="ml-0.5" />
                 </div> */}
                 Contact Us Now
-              </button>
+              </Link>
             </motion.div>
           </div>
         </div>

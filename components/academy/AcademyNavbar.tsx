@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Home", href: "/academy" },
   { label: "About Us", href: "/academy/about" },
   { label: "Courses", href: "/academy/courses" },
-  { label: "FAQs", href: "/academy/#faq" },
+  // { label: "FAQs", href: "/academy/#faq" },
   { label: "Contact Us", href: "/academy/contact" },
 ];
 
