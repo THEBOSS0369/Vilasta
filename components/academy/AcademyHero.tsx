@@ -121,14 +121,14 @@ export default function AcademyHero() {
               transition={{ delay: 0.3 }}
               className="flex flex-col sm:flex-row items-center gap-4 relative z-20"
             >
-              <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-4 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
+              <button className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
                 Explore Courses
               </button>
-              <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#1e7380] text-[#1e7380] hover:bg-teal-50 px-10 py-4 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
-                <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
+              <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-10 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+                {/* <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
                   <Play size={10} fill="currentColor" className="ml-0.5" />
-                </div>
-                Watch Preview
+                </div> */}
+                Contact Us Now
               </button>
             </motion.div>
           </div>
