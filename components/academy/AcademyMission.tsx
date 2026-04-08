@@ -47,7 +47,7 @@ export default function AcademyMission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] border-8 md:border-[12px] border-[#e7eff2] overflow-hidden z-10 shadow-2xl origin-top-right"
+            className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] overflow-hidden z-10 shadow-2xl origin-top-right"
           >
             <Image 
               src="/images/Learning_Hero_2.png"
@@ -65,7 +65,7 @@ export default function AcademyMission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl lg:text-[3.25rem] font-semibold text-gray-900 leading-[1.15] tracking-tight mb-6"
+            className="text-4xl md:text-5xl lg:text-[3.25rem] font-medium text-gray-900 leading-[1.15] tracking-tight mb-6"
           >
             We ensure the best practical learning.
           </motion.h2>
@@ -87,7 +87,7 @@ export default function AcademyMission() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">Our Mission</h3>
+              <h3 className="text-2xl font-medium text-gray-900 mb-3 tracking-tight">Our Mission</h3>
               <p className="text-gray-500 leading-relaxed">
                 Our mission is to empower individuals across the globe with actionable property selling strategies and market insights.
               </p>
@@ -99,7 +99,7 @@ export default function AcademyMission() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">Our Vision</h3>
+              <h3 className="text-2xl font-medium text-gray-900 mb-3 tracking-tight">Our Vision</h3>
               <p className="text-gray-500 leading-relaxed">
                 At Vilasta, our vision is to transform the way people learn real estate, creating top-tier agents everywhere.
               </p>
