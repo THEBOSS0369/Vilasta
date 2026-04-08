@@ -14,9 +14,9 @@ export default function HomeFooter() {
           {/* Brand Info */}
           <div className="flex flex-col gap-6 md:pr-8">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex items-center justify-center text-[#A57C27]">
+              {/* <div className="flex items-center justify-center text-[#A57C27]">
                  <Hexagon size={24} fill="currentColor" fillOpacity={0.2} strokeWidth={2} />
-              </div>
+              </div> */}
               <span className="text-2xl font-bold text-[#111827] tracking-tight">Vilasta</span>
             </Link>
             <div className="text-gray-500 text-[15px] leading-relaxed mt-2">
@@ -84,7 +84,7 @@ export default function HomeFooter() {
           </div>
 
           <div className="flex items-center gap-6">
-            <a href="#" className="w-8 h-8 rounded-full bg-[#A57C27] flex items-center justify-center text-white hover:-translate-y-1 transition-transform">
+            <a href="#" className="w-8 h-8 rounded-full bg-black/80 flex items-center justify-center text-white hover:-translate-y-1 transition-transform">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
             </a>
             <a href="#" className="text-gray-800 hover:-translate-y-1 transition-transform">

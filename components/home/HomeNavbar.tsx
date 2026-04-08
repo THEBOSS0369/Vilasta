@@ -92,7 +92,7 @@ export default function HomeNavbar() {
             </a>
             <Link
               href="/academy"
-              className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
+              className="bg-black hover:bg-black/80 text-white px-9 py-3 text-[15px] font-medium rounded-full transition-colors"
             >
              Join Academy 
             </Link>
@@ -157,7 +157,7 @@ export default function HomeNavbar() {
                 <a 
                   href="/contact" 
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 group text-gray-900 py-2"
+                  className="flex items-center justify-start gap-2 group text-gray-900 py-2"
                 >
                   <Phone size={17} strokeWidth={2.5} className="text-gray-800" />
                   <span className="text-[16px] font-medium border-b border-gray-900 pb-[0.5px]">
@@ -167,7 +167,7 @@ export default function HomeNavbar() {
                 <Link
                   href="/academy"
                   onClick={() => setMobileOpen(false)}
-                  className="bg-[#A0701F] text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-[#8A5F19] transition-colors"
+                  className="bg-black text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-black/80 transition-colors"
                 >
                   Join Academy
                 </Link>

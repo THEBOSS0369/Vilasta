@@ -1,224 +1,219 @@
 "use client";
 
+import { useRef } from "react";
+import { Play, Star } from "lucide-react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Link from "next/link";
-import { Search, BookOpen, Flame, Clock, ArrowRight, Sparkles } from "lucide-react";
-
-const categories = [
-  "All Courses",
-  "Investment",
-  "Law & Compliance",
-  "Property Management",
-  "Interior Design",
-  "NRI Guide",
-  "Commercial",
-];
 
 export default function AcademyHero() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const visualRef = useRef<HTMLElement>(null);
+  
+  // Apple-style scroll reveal for the large hero image
+  const { scrollYProgress } = useScroll({
+    target: visualRef,
+    offset: ["start end", "center center"], // Animates as it enters the viewport
+  });
+
+  // Scale from 0.8 to 1 and fade in
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+  const opacityValue = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+  
+  // Apply smooth spring physics
+  const scale = useSpring(scaleValue, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const opacity = useSpring(opacityValue, { stiffness: 100, damping: 30 });
+
+  const logos = ['COURSERA', 'LOGITECH G', 'TRUSTPILOT', 'COURSERA', 'ÛDEMY', 'TEACH:ABLE'];
+
   return (
-    <section
-      id="academy-hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "var(--academy-bg)" }}
-    >
-      {/* Background layers */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 90% 60% at 50% -5%, rgba(124,58,237,0.2) 0%, transparent 65%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 40% 40% at 80% 30%, rgba(6,182,212,0.08) 0%, transparent 60%)",
-        }}
-      />
-
-      {/* Floating blobs */}
-      <div
-        aria-hidden
-        className="absolute top-1/3 left-10 w-72 h-72 rounded-full pointer-events-none animate-float"
-        style={{
-          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
-          filter: "blur(40px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full pointer-events-none animate-float"
-        style={{
-          background: "radial-gradient(circle, rgba(6,182,212,0.07) 0%, transparent 70%)",
-          filter: "blur(50px)",
-          animationDelay: "2s",
-        }}
-      />
-
-      {/* Grid overlay */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.025]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(124,58,237,1) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,1) 1px, transparent 1px)",
-          backgroundSize: "70px 70px",
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <div
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase mb-8 animate-fade-in"
-          style={{
-            background: "rgba(124,58,237,0.12)",
-            border: "1px solid rgba(124,58,237,0.3)",
-            color: "#A78BFA",
-            fontFamily: "'Space Grotesk', sans-serif",
-          }}
-        >
-          <Sparkles size={12} />
-          India's #1 Real Estate Learning Platform
-        </div>
-
-        {/* Headline */}
-        <h1
-          className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 animate-fade-in-up"
-          style={{ fontFamily: "'Space Grotesk', sans-serif", color: "var(--academy-text)" }}
-        >
-          Master Real Estate.
-          <br />
-          <span
-            style={{
-              background: "linear-gradient(135deg, #7C3AED 0%, #9D5FF0 40%, #06B6D4 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            Build Wealth.
-          </span>
-        </h1>
-
-        <p
-          className="text-lg md:text-xl max-w-2xl mx-auto mb-12 animate-fade-in-up animate-delay-200"
-          style={{
-            color: "rgba(248,245,255,0.6)",
-            lineHeight: 1.8,
+    <div ref={containerRef} className="overflow-hidden">
+      {/* SECTION 1: Light Area (Text & Testimonials) */}
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-24 bg-white">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col items-center">
+          
+          {/* Text Area Container (Anchor for Testimonials) */}
+          <div className="relative text-center flex flex-col items-center z-10 w-full max-w-4xl mb-12">
             
-          }}
-        >
-          Expert-led courses on investment, property law, management & wealth
-          creation. Learn from India's top real estate professionals.
-        </p>
+            {/* Floating Testimonials - Hidden on mobile, visible on desktop */}
+            <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block">
+              {/* Card 1: Top Left */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+                transition={{ delay: 0.5, y: { repeat: Infinity, duration: 4, ease: "easeInOut" } }}
+                className="absolute -left-40 top-0 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-1 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-3 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Best marketing training!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-14 h-14 bg-[#9bc8db] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/zaid-schwartz" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
 
-        {/* Search */}
-        <div
-          className="max-w-2xl mx-auto rounded-2xl p-2.5 flex gap-3 mb-8 animate-fade-in-up animate-delay-300"
-          style={{
-            background: "rgba(19,9,51,0.8)",
-            border: "1px solid rgba(124,58,237,0.25)",
-            backdropFilter: "blur(16px)",
-          }}
-        >
-          <div className="flex-1 flex items-center gap-3 px-4">
-            <Search size={17} style={{ color: "var(--academy-purple-light)" }} />
-            <input
-              type="text"
-              placeholder="Search for a course, topic or skill..."
-              className="flex-1 bg-transparent text-sm outline-none"
-              style={{ color: "var(--academy-text)",  }}
-            />
-          </div>
-          <button
-            id="academy-search-btn"
-            className="btn-purple px-6 py-3 text-sm rounded-xl flex items-center gap-2"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
-            <Search size={15} />
-            Search
-          </button>
-        </div>
+              {/* Card 2: Bottom Left */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
+                transition={{ delay: 0.7, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}
+                className="absolute -left-40 bottom-10 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-5 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-6 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Course is amazing!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-14 h-14 bg-[#faaab6] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/owen-harding" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
 
-        {/* Category pills */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-14 animate-fade-in-up animate-delay-400">
-          {categories.map((cat, i) => (
-            <Link
-              key={cat}
-              href={`/academy/courses?category=${cat.toLowerCase().replace(/ /g, "-")}`}
-              className="px-4 py-2 rounded-full text-xs font-medium transition-all duration-200"
-              style={{
-                background: i === 0 ? "rgba(124,58,237,0.25)" : "rgba(124,58,237,0.06)",
-                border: `1px solid ${i === 0 ? "rgba(124,58,237,0.5)" : "rgba(124,58,237,0.15)"}`,
-                color: i === 0 ? "#A78BFA" : "rgba(248,245,255,0.55)",
-                fontFamily: "'Space Grotesk', sans-serif",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = "rgba(124,58,237,0.2)";
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,58,237,0.4)";
-                (e.currentTarget as HTMLElement).style.color = "#A78BFA";
-              }}
-              onMouseLeave={(e) => {
-                if (i !== 0) {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(124,58,237,0.06)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,58,237,0.15)";
-                  (e.currentTarget as HTMLElement).style.color = "rgba(248,245,255,0.55)";
-                }
-              }}
+              {/* Card 3: Top Right */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+                transition={{ delay: 0.6, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut" } }}
+                className="absolute -right-40 top-5 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-2 py-1 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative -rotate-3 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Unmatched value here."</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-14 h-14 bg-[#e0ac80] rounded-full border-2 border-white shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/lyle-kauffman" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+
+              {/* Card 4: Bottom Right */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 15, 0] }}
+                transition={{ delay: 0.8, y: { repeat: Infinity, duration: 6, ease: "easeInOut" } }}
+                className="absolute -right-40 bottom-15 flex flex-col items-center gap-2 pointer-events-auto"
+              >
+                <div className="bg-white px-4 py-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-gray-100/50 relative rotate-6 transition-transform hover:rotate-0 cursor-default">
+                  <p className="text-[14px] font-medium text-[#111827]">"Learned so much!"</p>
+                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-gray-100/50 rotate-45"></div>
+                </div>
+                <div className="w-14 h-14 rounded-full border-2 border-white bg-yellow-500 shadow-lg overflow-hidden">
+                  <img src="https://untitledui.com/images/avatars/transparent/ashwin-santiago" alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Headline - Exactly 7 Words */}
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-[36px] sm:text-[44px] md:text-[64px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-4xl relative z-20 px-2 sm:px-0"
             >
-              {cat}
-            </Link>
-          ))}
-        </div>
+              Master <span className="text-[#1e7380]">Real Estate Sales</span> <br className="hidden sm:block"/> and Build Wealth
+            </motion.h1>
 
-        {/* Quick stats */}
-        <div className="flex items-center justify-center gap-10 animate-fade-in-up animate-delay-500">
-          {[
-            { icon: BookOpen, val: "50+", label: "Courses" },
-            { icon: Flame, val: "10K+", label: "Students" },
-            { icon: Clock, val: "200+", label: "Hours of Content" },
-          ].map(({ icon: Icon, val, label }) => (
-            <div key={label} className="flex flex-col items-center gap-1">
-              <Icon size={17} style={{ color: "#A78BFA" }} />
-              <div
-                className="text-2xl font-bold"
-                style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  color: "var(--academy-text)",
-                }}
-              >
-                {val}
-              </div>
-              <div
-                className="text-xs"
-                style={{ color: "rgba(248,245,255,0.5)",  }}
-              >
-                {label}
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-gray-500 text-[16px] sm:text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8 relative z-20 px-4 sm:px-0"
+            >
+              Learn high-ticket negotiation and elite sales strategies to dominate the real estate market from India's top-performing brokers.
+            </motion.p>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 relative z-20 w-full sm:w-auto px-4 sm:px-0"
+            >
+              <Link href="/academy/courses" className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-8 sm:px-10 py-3.5 sm:py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
+                Explore Courses
+              </Link>
+              <Link href="/academy/contact" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-8 sm:px-10 py-3.5 sm:py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+                {/* <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
+                  <Play size={10} fill="currentColor" className="ml-0.5" />
+                </div> */}
+                Contact Us Now
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: Full-Width Visual Section (Deep Teal) */}
+      <section ref={visualRef} className="bg-[#1e7380] py-20 px-6 lg:px-12 relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto">
+          {/* Main Visual Container */}
+          <motion.div 
+            style={{ scale, opacity }}
+            className="relative w-full max-w-6xl mx-auto mb-16 md:mb-20 overflow-hidden rounded-[20px] md:rounded-[32px] shadow-[0_40px_100px_rgba(0,0,0,0.5)] transform-gpu"
+          >
+            <div className="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[21/10] bg-black">
+              <img 
+                src="/images/Academy_Hero.png" 
+                alt="Academy Masterclass" 
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-2/3 md:h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+
+              {/* Text Overlay for Offline Campus */}
+              <div className="absolute bottom-6 left-5 right-5 md:bottom-16 md:left-16 md:right-auto z-10 max-w-2xl text-left">
+                <motion.h3 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="text-2xl sm:text-3xl md:text-[40px] font-medium text-white mb-2 md:mb-4 tracking-tight leading-tight drop-shadow-lg"
+                >
+                  Experience elite in-person training.
+                </motion.h3>
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="text-[16px] md:text-[18px] text-gray-200 leading-relaxed font-light max-w-xl opacity-95 drop-shadow-md"
+                >
+                  Step inside our state-of-the-art offline campus. See firsthand how our industry-leading instructors transform raw ambition into actionable, high-ticket real estate closing strategies.
+                </motion.p>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+          </motion.div>
 
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in animate-delay-600"
-        style={{ color: "rgba(124,58,237,0.5)" }}
-      >
-        <span
-          className="text-[10px] tracking-widest uppercase"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          Explore
-        </span>
-        <div
-          className="w-px h-8 animate-pulse"
-          style={{ background: "rgba(124,58,237,0.4)" }}
-        />
-      </div>
-    </section>
+          {/* Infinite Scrolling Logo Slider (Left to Right) */}
+          <div className="relative w-full overflow-hidden mask-fade-edges">
+            <motion.div 
+              className="flex items-center gap-20 whitespace-nowrap"
+              animate={{ x: ["-100%", "0%"] }}
+              transition={{ 
+                duration: 25, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            >
+              {/* Double up the list for infinite animation */}
+              {[...logos, ...logos, ...logos].map((logo, idx) => (
+                <div key={idx} className="flex items-center gap-3">
+                  <span className="text-white/40 text-[20px] md:text-[24px] font-black tracking-tighter uppercase italic hover:text-white/60 transition-colors cursor-default">
+                    {logo === 'TRUSTPILOT' ? (
+                      <span className="flex items-center gap-1.5">
+                        <Star size={18} fill="currentColor" /> {logo}
+                      </span>
+                    ) : logo}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Global Mask effects for smooth infinite scrolling fade at edges */}
+        <style jsx>{`
+          .mask-fade-edges {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+          }
+        `}</style>
+      </section>
+    </div>
   );
 }

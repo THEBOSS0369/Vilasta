@@ -2,6 +2,7 @@ import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/academy/CourseAnimations";
 
 export default function ContactPage() {
   return (
@@ -9,12 +10,12 @@ export default function ContactPage() {
       <HomeNavbar />
       
       <section className="flex-1 pt-30 md:pt-40 pb-32">
-        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           <div className="flex flex-col lg:flex-row justify-between items-start gap-16 lg:gap-12 xl:gap-24">
             
             {/* Left Content Block */}
-            <div className="w-full lg:w-[45%]">
+            <StaggerItem className="w-full lg:w-[45%]">
               
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-5 h-5 rounded-full border border-gray-400 flex items-center justify-center">
@@ -62,10 +63,10 @@ export default function ContactPage() {
                 </div>
               </div>
 
-            </div>
+            </StaggerItem>
 
             {/* Right Form Block */}
-            <div className="w-full lg:w-[45%] xl:w-[40%] mt-8 lg:mt-0">
+            <StaggerItem className="w-full lg:w-[45%] xl:w-[40%] mt-8 lg:mt-0">
               <form className="flex flex-col gap-8">
                 
                 <div className="flex flex-col gap-3">
@@ -111,15 +112,19 @@ export default function ContactPage() {
                   Submit
                 </button>
               </form>
-            </div>
+            </StaggerItem>
 
           </div>
 
-        </div>
+        </StaggerContainer>
       </section>
 
-      <FAQSection />
-      <CTASection />
+      <FadeIn delay={0.1}>
+        <FAQSection />
+      </FadeIn>
+      <FadeIn delay={0.1}>
+        <CTASection />
+      </FadeIn>
       
       <HomeFooter />
     </main>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import PropertiesBrowser from "@/components/properties/PropertiesBrowser";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
+import { FadeIn } from "@/components/academy/CourseAnimations";
 
 export const metadata: Metadata = {
   title: "Latest Properties | Vilasta Real Estate",
@@ -17,10 +19,17 @@ export default function PropertiesPage() {
       <HomeNavbar />
       
       {/* Dynamic Properties Browser Dashboard */}
-      <PropertiesBrowser />
+      <Suspense fallback={<div className="h-[500px] flex items-center justify-center">Loading properties...</div>}>
+        <PropertiesBrowser />
+      </Suspense>
 
-      <FAQSection />
-      <CTASection />
+      <FadeIn delay={0.1}>
+        <FAQSection />
+      </FadeIn>
+      
+      <FadeIn delay={0.1}>
+        <CTASection />
+      </FadeIn>
 
       <HomeFooter />
     </main>

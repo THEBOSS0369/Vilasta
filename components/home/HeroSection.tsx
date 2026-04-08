@@ -3,10 +3,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Search, ChevronsUpDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 
-const CustomDropdown = ({ label, options, placeholder }: { label: string, options: string[], placeholder: string }) => {
+const CustomDropdown = ({ label, options, value, onChange }: { label: string, options: string[], value: string, onChange: (val: string) => void }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState(placeholder);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ const CustomDropdown = ({ label, options, placeholder }: { label: string, option
         className="w-full bg-[#f3f4f6] text-[15px] font-medium text-gray-600 rounded-[12px] px-6 py-4 cursor-pointer flex items-center justify-between transition-colors hover:bg-gray-200"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className="truncate pr-2">{selected}</span>
+        <span className="truncate pr-2">{value}</span>
         <ChevronsUpDown size={15} className="text-gray-400 flex-shrink-0" />
       </div>
 
@@ -42,9 +42,9 @@ const CustomDropdown = ({ label, options, placeholder }: { label: string, option
             {options.map((opt) => (
               <div 
                 key={opt}
-                className={`px-6 py-3 cursor-pointer text-[14px] font-medium transition-colors ${selected === opt ? 'bg-gray-50 text-gray-900' : 'text-gray-600 hover:bg-[#f3f4f6] hover:text-gray-900'}`}
+                className={`px-6 py-3 cursor-pointer text-[14px] font-medium transition-colors ${value === opt ? 'bg-gray-50 text-gray-900' : 'text-gray-600 hover:bg-[#f3f4f6] hover:text-gray-900'}`}
                 onClick={() => {
-                  setSelected(opt);
+                  onChange(opt);
                   setIsOpen(false);
                 }}
               >
@@ -59,6 +59,22 @@ const CustomDropdown = ({ label, options, placeholder }: { label: string, option
 };
 
 export default function HeroSection() {
+  const router = useRouter();
+  const [category, setCategory] = useState("Apartments");
+  const [type, setType] = useState("Sell");
+  const [price, setPrice] = useState("All");
+  const [location, setLocation] = useState("Manhattan");
+
+  const handleSearch = () => {
+    const params = new URLSearchParams();
+    if (category !== "All") params.set("category", category);
+    if (type !== "All") params.set("type", type);
+    if (price !== "All") params.set("price", price);
+    if (location !== "All") params.set("location", location);
+    
+    router.push(`/properties?${params.toString()}`);
+  };
+
   return (
     <section id="hero" className="relative w-full overflow-visible mb-20 md:mb-24">
       {/* Background Image (Normal flow to dictate section height perfectly without cropping) */}
@@ -69,37 +85,50 @@ export default function HeroSection() {
       />
 
       {/* Text Content */}
-      <div className="absolute inset-x-0 top-0 z-10 pt-32 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center animate-fade-in-up">
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-x-0 top-0 z-10 pt-32 md:pt-48 px-6 lg:px-10 flex flex-col items-center text-center"
+      >
         <h1
           className="text-[40px] leading-[1.2] md:text-6xl lg:text-[72px] font-bold mb-5 md:mb-6 tracking-tight md:leading-tight"
           style={{ color: "var(--home-text)" }}
         >
           Discover Homes Built on<br className="hidden md:block" /> Trust & Elegance
         </h1>
-        <p className="text-gray-700 font-medium max-w-[90%] md:max-w-2xl mx-auto text-[15px] md:text-[18px] leading-[1.6] md:leading-relaxed animate-delay-100 mb-10">
+        <p className="text-gray-700 font-medium max-w-[90%] md:max-w-2xl mx-auto text-[15px] md:text-[18px] leading-[1.6] md:leading-relaxed mb-10">
           Find your dream home with ease. We offer an extensive selection of premium
           properties across India to suit every lifestyle and budget.
         </p>
-      </div>
+      </motion.div>
 
       {/* Floating Search Bar */}
       <div className="relative -mt-8 z-20 w-full max-w-[1600px] mx-auto px-6 lg:px-12 md:mt-0 md:absolute md:-bottom-[66px] md:left-1/2 md:-translate-x-1/2">
-        <div className="bg-white rounded-[24px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-white rounded-[24px] p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col md:flex-row items-end justify-between gap-5 border border-gray-50"
+        >
           
-          <CustomDropdown label="Building Type" placeholder="Apartment" options={["Apartment", "Villa", "Penthouse", "Townhouse", "Studio"]} />
-          <CustomDropdown label="Category" placeholder="Buy" options={["Buy", "Rent", "Lease", "Sublet"]} />
-          <CustomDropdown label="Price" placeholder="$100k - $1M" options={["$100k - $1M", "$1M - $5M", "$5M+", "Custom Range"]} />
-          <CustomDropdown label="Location" placeholder="Canada" options={["Canada", "United States", "United Kingdom", "Australia", "UAE"]} />
+          <CustomDropdown label="Category" value={category} onChange={setCategory} options={["All", "Apartments", "Houses", "Villas", "Condos"]} />
+          <CustomDropdown label="Type" value={type} onChange={setType} options={["All", "Buy", "Rent"]} />
+          <CustomDropdown label="Price" value={price} onChange={setPrice} options={["All", "Under $5k", "$5k - $500k", "Over $500k"]} />
+          <CustomDropdown label="Location" value={location} onChange={setLocation} options={["All", "Staten Island", "Queens", "Manhattan", "Brooklyn", "The Bronx"]} />
 
           {/* Search Button (Exactly equal width to dropdowns) */}
           <div className="flex-1 w-full flex flex-col justify-end">
-            <button className="bg-[#A0701F] hover:bg-[#8A5F19] text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md">
+            <button 
+              onClick={handleSearch}
+              className="bg-black hover:bg-black/80 text-white px-10 py-4 h-[56px] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-medium transition-colors w-full shadow-md"
+            >
               <Search size={19} strokeWidth={2.5} />
               Search
             </button>
           </div>
 
-        </div>
+        </motion.div>
       </div>
     </section>
   );

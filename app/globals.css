@@ -19,20 +19,20 @@
     --home-text-dim: #9CA3AF;
     --home-navy: #1F2937; /* Used for dark inverted sections */
 
-    /* ── Academy Palette (Modern EdTech) ── */
-    --academy-bg: #09031A;
-    --academy-bg-2: #0F0527;
-    --academy-surface: #130933;
-    --academy-surface-2: #1C1045;
-    --academy-border: rgba(124, 58, 237, 0.2);
-    --academy-purple: #7C3AED;
-    --academy-purple-light: #9D5FF0;
-    --academy-purple-dim: rgba(124, 58, 237, 0.15);
-    --academy-cyan: #06B6D4;
-    --academy-cyan-dim: rgba(6, 182, 212, 0.15);
-    --academy-text: #F8F5FF;
-    --academy-text-muted: #A78BFA;
-    --academy-text-dim: #7C3AED;
+    /* ── Academy Palette (Light Premium Redesign) ── */
+    --academy-bg: #fbf7ef;
+    --academy-bg-2: #fbf7ef;
+    --academy-surface: #FFFFFF;
+    --academy-surface-2: #F9FAFB;
+    --academy-border: #E5E7EB;
+    --academy-purple: #1e7380; /* Updated to Teal Blue */
+    --academy-purple-light: #2d96a6;
+    --academy-purple-dim: rgba(30, 115, 128, 0.08);
+    --academy-cyan: #A0701F; /* Recycled for Vilasta Gold */
+    --academy-cyan-dim: rgba(160, 112, 31, 0.1);
+    --academy-text: #111827;
+    --academy-text-muted: #4B5563;
+    --academy-text-dim: #9CA3AF;
 
     /* ── Shared ── */
     --radius-sm: 8px;

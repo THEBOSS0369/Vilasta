@@ -38,7 +38,6 @@ export default function ServicesSection() {
           <div className="flex items-start md:mt-2">
             <p className="text-gray-500 text-[16px] leading-[1.6] max-w-[90%]">
               At <span className="font-medium text-gray-900">Vilasta</span>, our services are built to support every stage—buying, selling, renting, <br/> or investing with smart tools, expert support, and solutions tailored to <br/> your lifestyle goals.
-
             </p>
           </div>
         </div>

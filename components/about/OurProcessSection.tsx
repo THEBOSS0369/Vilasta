@@ -8,19 +8,19 @@ const steps = [
     id: "01",
     title: "Discover",
     description: "We start by understanding your goals and lifestyle, then curate properties that match.",
-    image: "https://images.unsplash.com/photo-1628012198083-207dca261c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
+    image: "https://framerusercontent.com/images/k1BVwa7P0UUIAQeaPYJTCqXdg.jpg?scale-down-to=2048&width=3000&height=3000"
   },
   {
     id: "02",
     title: "Experience",
     description: "Guided viewings and expert insights help you explore the best options with confidence.",
-    image: "https://images.unsplash.com/photo-1600607687931-cebc5a7dd22a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
+    image: "https://framerusercontent.com/images/RAuf1jBXohHeeGGCq1Q6SRRB0iw.jpg?scale-down-to=2048&width=3840&height=3840"
   },
   {
     id: "03",
     title: "Secure",
     description: "From negotiation to closing, we ensure a seamless, stress-free transaction.",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
+    image: "https://framerusercontent.com/images/py0QAvqxLnHGBd5SX4zTyrvKzcU.jpg?scale-down-to=2048&width=3990&height=3990"
   }
 ];
 
