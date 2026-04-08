@@ -57,7 +57,7 @@ export default function AcademyPillarsSection() {
         </div>
 
         {/* Pillars Grid with Staggered Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           {pillars.map((pillar, i) => (
             <motion.div
               key={i}
@@ -65,16 +65,15 @@ export default function AcademyPillarsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8 }}
-              className="border border-gray-100/80 rounded-[40px] p-10 md:p-14 flex flex-col items-start transition-all duration-500 hover:shadow-[0_32px_64px_-12px_rgba(0,0,0,0.08)] bg-[#fcfcfc] group"
+              className="border border-gray-300 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm bg-white"
             >
-              <div className="w-[64px] h-[64px] rounded-[20px] bg-[#f2f7f8] border border-gray-100/50 flex items-center justify-center text-[#1e7380] mb-14 group-hover:bg-[#1e7380] group-hover:text-white transition-all duration-500 shadow-sm shadow-[#1e7380]/5">
-                <pillar.icon size={28} strokeWidth={1.5} />
+              <div className="w-[52px] h-[52px] rounded-full bg-[#f2f7f8] border border-gray-200 flex items-center justify-center text-[#1e7380] mb-12">
+                <pillar.icon size={22} strokeWidth={1.5} />
               </div>
-              <h3 className="text-[28px] md:text-[32px] font-medium text-[#111827] tracking-tight mb-4 group-hover:text-[#1e7380] transition-colors duration-300">
+              <h3 className="text-[26px] font-medium text-[#111827] tracking-tight mb-3">
                 {pillar.title}
               </h3>
-              <p className="text-gray-500 text-[16px] md:text-[18px] leading-relaxed max-w-[95%] font-light opacity-90 transition-opacity group-hover:opacity-100">
+              <p className="text-gray-500 text-[15px] leading-relaxed max-w-[90%]">
                 {pillar.desc}
               </p>
             </motion.div>
