@@ -20,9 +20,9 @@ export default function HomeFooter() {
               <span className="text-2xl font-bold text-[#111827] tracking-tight">Vilasta</span>
             </Link>
             <div className="text-gray-500 text-[15px] leading-relaxed mt-2">
-              Vilasta Real Estate LLC<br />
-              Office 903, The Binary Tower by Omniyat<br />
-              Business Bay, Dubai, UAE
+              Vilasta Real Estate Private Limited<br />
+              Level 4, Rectangle One, Saket District Centre<br />
+              New Delhi, Delhi 110017, India
             </div>
           </div>
 

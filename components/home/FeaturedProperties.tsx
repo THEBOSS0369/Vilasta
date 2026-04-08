@@ -28,7 +28,7 @@ export default function FeaturedProperties() {
     { label: "Apartments", icon: <Building2 size={16} strokeWidth={1.5} /> },
   ];
 
-  const locations = ["All Locations", "Staten Island", "Queens", "Manhattan", "Brooklyn", "The Bronx"];
+  const locations = ["All Locations", "South Delhi", "North Delhi", "East Delhi", "West Delhi", "Gurgaon", "Noida"];
 
   const filteredProperties = useMemo(() => {
     let list = allProperties;

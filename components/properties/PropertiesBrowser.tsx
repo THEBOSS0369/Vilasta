@@ -37,9 +37,10 @@ export default function PropertiesBrowser() {
       const locMatch = activeLocation === "All" || p.location === activeLocation;
       
       let priceMatch = true;
-      if (activePrice === "Under $5k") priceMatch = p.price < 5000;
-      if (activePrice === "$5k - $500k") priceMatch = p.price >= 5000 && p.price <= 500000;
-      if (activePrice === "Over $500k") priceMatch = p.price > 500000;
+      if (activePrice === "Under 2 Cr") priceMatch = p.price < 2;
+      if (activePrice === "2 Cr - 5 Cr") priceMatch = p.price >= 2 && p.price <= 5;
+      if (activePrice === "5 Cr - 10 Cr") priceMatch = p.price > 5 && p.price <= 10;
+      if (activePrice === "Above 10 Cr") priceMatch = p.price > 10;
       
       return typeMatch && catMatch && locMatch && priceMatch;
     });
@@ -99,7 +100,7 @@ export default function PropertiesBrowser() {
               <div>
                 <h3 className="text-[18px] font-medium text-[#111827] mb-4">Type</h3>
                 <div className="flex flex-wrap gap-3">
-                  {["All", "Sell", "Rent"].map(t => (
+                  {["All", "Buy", "Rent"].map(t => (
                     <FilterPill key={t} label={t} isActive={activeType === t} onClick={() => setActiveType(t)} />
                   ))}
                 </div>
@@ -119,7 +120,7 @@ export default function PropertiesBrowser() {
               <div>
                 <h3 className="text-[18px] font-medium text-[#111827] mb-4">Location</h3>
                 <div className="flex flex-wrap gap-3">
-                  {["All", "Brooklyn", "Manhattan", "Queens", "Staten Island", "The Bronx"].map(l => (
+                  {["All", "South Delhi", "North Delhi", "East Delhi", "West Delhi", "Gurgaon", "Noida"].map(l => (
                     <FilterPill key={l} label={l} isActive={activeLocation === l} onClick={() => setActiveLocation(l)} />
                   ))}
                 </div>
@@ -129,7 +130,7 @@ export default function PropertiesBrowser() {
               <div>
                 <h3 className="text-[18px] font-medium text-[#111827] mb-4">Price</h3>
                 <div className="flex flex-wrap gap-3">
-                  {["All", "Under $5k", "$5k - $500k", "Over $500k"].map(p => (
+                  {["All", "Under 2 Cr", "2 Cr - 5 Cr", "5 Cr - 10 Cr", "Above 10 Cr"].map(p => (
                     <FilterPill key={p} label={p} isActive={activePrice === p} onClick={() => setActivePrice(p)} />
                   ))}
                 </div>
