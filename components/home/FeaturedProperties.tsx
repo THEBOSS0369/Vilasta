@@ -184,7 +184,7 @@ export default function FeaturedProperties() {
                       </div>
                     </div>
 
-                    <div className="w-full block text-center bg-white text-black py-3.5 rounded-[14px] text-[15px] font-medium shadow-md group-hover:bg-white/90 transition-colors">
+                    <div className="hidden md:block w-full text-center bg-white text-black py-3.5 rounded-[14px] text-[15px] font-medium shadow-md group-hover:bg-white/90 transition-colors">
                       Details
                     </div>
                   </div>
