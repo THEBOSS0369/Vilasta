@@ -163,7 +163,7 @@ export default function AcademyHero() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-3xl md:text-[40px] font-bold text-white mb-4 tracking-tight leading-tight drop-shadow-lg"
+                  className="text-3xl md:text-[40px] font-medium text-white mb-4 tracking-tight leading-tight drop-shadow-lg"
                 >
                   Experience elite in-person training.
                 </motion.h3>
