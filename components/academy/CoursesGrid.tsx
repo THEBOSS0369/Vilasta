@@ -43,77 +43,75 @@ export default function CoursesGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8 }}
-              className="group bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/80 hover:shadow-[0_32px_64px_rgba(30,115,128,0.12)] transition-all duration-500 flex flex-col h-full"
+              className="group bg-white rounded-[40px] p-4 md:p-5 border border-gray-200 hover:shadow-[0_32px_64px_-12px_rgba(30,115,128,0.12)] transition-all duration-500 flex flex-col h-full relative"
             >
-              {/* Card Header (Image + Badge) */}
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <Link href={`/academy/courses/${course.id}`} className="absolute inset-0 z-20" aria-label={`View ${course.title}`}></Link>
+
+              {/* Inset Image */}
+              <div className="relative w-full aspect-[16/10] rounded-[28px] overflow-hidden mb-8">
                 <img
                   src={course.image}
                   alt={course.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div className="absolute top-4 left-4 z-10 flex gap-2">
-                  <span className="bg-white text-[#111827] text-[13px] px-4 py-1.5 rounded-full font-medium">{course.category}</span>
+                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div className="absolute top-5 left-5 z-10 flex gap-2">
+                  <span className="bg-white/95 backdrop-blur-md text-[#111827] text-[13px] px-5 py-2 rounded-full font-medium shadow-sm">
+                    {course.category}
+                  </span>
                 </div>
               </div>
 
               {/* Card Body */}
-              <div className="p-6 md:p-8 flex flex-col flex-1">
+              <div className="px-3 md:px-5 pb-3 flex flex-col flex-1">
                 {/* Location */}
-                <div className="flex items-center gap-2 text-gray-400 text-[13px] mb-3 font-medium tracking-wide">
-                  <MapPin size={14} className="text-[#1e7380]" />
-                  <span className="uppercase">{course.location}</span>
+                <div className="flex items-center gap-2 text-[#1e7380] text-[13px] mb-4 font-semibold tracking-wider uppercase">
+                  <MapPin size={14} />
+                  <span>{course.location}</span>
                 </div>
                 
                 {/* Title */}
-                <h3 className="text-[22px] md:text-[24px] font-bold text-[#111827] mb-3 leading-tight group-hover:text-[#1e7380] transition-colors duration-300">
+                <h3 className="text-[26px] md:text-[28px] font-medium text-[#111827] mb-6 leading-tight group-hover:text-[#1e7380] transition-colors duration-300">
                   {course.title}
                 </h3>
 
-                {/* Rating Row (Mocked for visual parity) */}
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        size={16}
-                        className="text-[#FBBF24]"
-                        fill="currentColor"
-                        stroke="transparent"
-                      />
-                    ))}
-                  </div>
-                  <span className="text-gray-400 text-[14px] font-light">
-                    5.0/5 Student Rating
-                  </span>
-                </div>
-
                 {/* Info Row (Duration | Format) */}
-                <div className="flex items-center gap-6 mb-8 mt-auto">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mb-10">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-[#f0f7f8] flex items-center justify-center">
-                      <Clock size={14} className="text-[#1e7380]" />
-                    </div>
-                    <span className="text-[14px] text-gray-600 font-medium">{course.duration}</span>
+                    <Clock size={18} strokeWidth={1.5} className="text-gray-400" />
+                    <span className="text-[15px] text-gray-600 font-light">{course.duration}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-[#f0f7f8] flex items-center justify-center">
-                      <Users size={14} className="text-[#1e7380]" />
-                    </div>
-                    <span className="text-[14px] text-gray-600 font-medium">{course.format}</span>
+                    <Users size={18} strokeWidth={1.5} className="text-gray-400" />
+                    <span className="text-[15px] text-gray-600 font-light">{course.format}</span>
                   </div>
                 </div>
 
-                {/* Action Button */}
-                <Link 
-                  href={`/academy/courses/${course.id}`}
-                  className="w-full bg-black hover:bg-gray-800 text-white py-4 rounded-full text-[15px] font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-black/5"
-                >
-                  View Course Details
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </Link>
+                {/* Footer Row (Rating + Circular Link) */}
+                <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={15}
+                          className="text-[#FBBF24]"
+                          fill="currentColor"
+                          stroke="transparent"
+                        />
+                      ))}
+                    </div>
+                    <span className="text-[13px] text-gray-400 font-light">
+                      5.0/5 Student Rating
+                    </span>
+                  </div>
+
+                  <div 
+                    className="w-[52px] h-[52px] rounded-full bg-[#f2f7f8] flex items-center justify-center text-[#1e7380] group-hover:bg-[#1e7380] group-hover:text-white transition-colors duration-300 shadow-sm"
+                  >
+                    <ArrowRight size={22} strokeWidth={1.5} className="group-hover:-rotate-45 transition-transform duration-300" />
+                  </div>
+                </div>
               </div>
             </motion.div>
           ))}

@@ -99,14 +99,14 @@ export default function AcademyAboutClient() {
               style={{ scale: smoothScale, y: smoothY1 }}
               className="col-span-1 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
             >
-              <img src="/images/Learning_Hero_1.png" alt="Training Session" className="w-full h-full object-cover" />
+              <img src="https://framerusercontent.com/images/NF52iQ1h9pFkfBs6EWMTTUTBoU.jpg?scale-down-to=1024&width=3648&height=5472" alt="Training Session" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </motion.div>
             <motion.div 
               style={{ scale: smoothScale, y: smoothY2 }}
               className="col-span-1 md:col-span-2 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
             >
-              <img src="/images/Academy_Hero_2.png" alt="Collaborative Learning" className="w-full h-full object-cover" />
+              <img src="https://framerusercontent.com/images/hfhQ9zuTHLTOsYEuVgV8nrmdAQ.jpg?scale-down-to=2048&width=4240&height=2832" alt="Collaborative Learning" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </motion.div>
           </div>
