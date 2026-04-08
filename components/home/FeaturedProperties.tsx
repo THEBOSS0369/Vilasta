@@ -150,9 +150,9 @@ export default function FeaturedProperties() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 key={prop.id}
-                className="w-full"
               >
-                <div className="rounded-[32px] overflow-hidden relative group h-[500px] lg:h-[600px] shadow-sm cursor-pointer border border-transparent hover:border-gray-200 bg-gray-100 w-full">
+                <Link href={`/properties/${prop.id}`} className="block group h-full">
+                  <div className="rounded-[32px] overflow-hidden relative h-[500px] lg:h-[600px] shadow-sm border border-transparent hover:border-gray-200 bg-gray-100 w-full">
                   <img 
                     src={prop.image} 
                     alt={prop.title} 
@@ -164,32 +164,33 @@ export default function FeaturedProperties() {
                     <span className="bg-white text-black text-[13px] px-4 py-1.5 rounded-full font-medium shadow-sm">{prop.type}</span>
                   </div>
 
-                  {/* Glassy Overlay (Hover Reveal) */}
-                  <div className="absolute inset-x-4 bottom-4 h-[240px] bg-black/40 backdrop-blur-[12px] rounded-[24px] p-6 flex flex-col justify-end border border-white/10 shadow-xl opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out">
-                    <h3 className="text-[26px] font-medium text-white mb-2 leading-tight">{prop.title}</h3>
-                    <div className="flex justify-between items-center mb-6">
-                      <p className="flex items-center gap-1.5 text-gray-300 text-[15px]"><MapPin size={16}/> {prop.location}</p>
-                      <p className="text-[22px] font-semibold text-white tracking-tight">{prop.priceDisplay}</p>
+                  {/* Glassy Overlay - Visible by default on mobile, Hover reveal on desktop */}
+                  <div className="absolute inset-x-4 bottom-4 h-auto pt-8 md:pt-0 md:h-[240px] bg-black/40 backdrop-blur-[12px] rounded-[24px] p-6 flex flex-col justify-end border border-white/10 shadow-xl opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-8 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-500 ease-out">
+                    <h3 className="text-[22px] md:text-[26px] font-medium text-white mb-2 leading-tight">{prop.title}</h3>
+                    <div className="flex justify-between items-center mb-4 md:mb-6">
+                      <p className="flex items-center gap-1.5 text-gray-300 text-[14px] md:text-[15px]"><MapPin size={16}/> {prop.location}</p>
+                      <p className="text-[20px] md:text-[22px] font-semibold text-white tracking-tight">{prop.priceDisplay}</p>
                     </div>
 
-                    <div className="flex items-center gap-4 text-gray-200 text-[14px] mb-6 font-light">
+                    <div className="hidden md:flex items-center gap-3 md:gap-4 text-gray-200 text-[13px] md:text-[14px] mb-4 md:mb-6 font-light">
                       <div className="flex items-center gap-1.5">
-                        <Bed size={16} strokeWidth={1.5}/> <span>{prop.beds} Beds</span>
+                        <Bed size={16} strokeWidth={1.5}/> <span>{prop.beds} <span className="hidden sm:inline">Beds</span></span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Bath size={16} strokeWidth={1.5}/> <span>{prop.baths} Baths</span>
+                        <Bath size={16} strokeWidth={1.5}/> <span>{prop.baths} <span className="hidden sm:inline">Baths</span></span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Square size={14} strokeWidth={1.5}/> <span>{prop.sqft} Sqft</span>
+                        <Square size={14} strokeWidth={1.5}/> <span>{prop.sqft} <span className="hidden sm:inline">Sqft</span></span>
                       </div>
                     </div>
 
-                    <Link href={`/properties/${prop.id}`} className="w-full block text-center bg-white text-black py-3.5 rounded-[14px] text-[15px] font-medium shadow-md hover:bg-white/80 transition-colors">
+                    <div className="w-full block text-center bg-white text-black py-3.5 rounded-[14px] text-[15px] font-medium shadow-md group-hover:bg-white/90 transition-colors">
                       Details
-                    </Link>
+                    </div>
                   </div>
                 </div>
-              </motion.div>
+              </Link>
+            </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
