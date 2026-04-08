@@ -111,7 +111,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative w-full pt-4">
             
             {/* Absolute horizontal line through all dots */}
-            <div className="hidden md:block absolute top-[111px] left-0 right-0 h-[2px] bg-gray-200" />
+            <div className="hidden md:block absolute top-[126px] left-0 right-0 h-[2px] bg-gray-200" />
             
             {/* 2005 */}
             <StaggerItem className="flex flex-col relative z-10 w-full">
