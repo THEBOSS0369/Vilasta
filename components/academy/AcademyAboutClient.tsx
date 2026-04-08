@@ -40,7 +40,7 @@ export default function AcademyAboutClient() {
   const smoothScale = useSpring(scaleValue, { stiffness: 100, damping: 30 });
   
   const yParallax1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const yParallax2 = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const yParallax2 = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const smoothY1 = useSpring(yParallax1, { stiffness: 100, damping: 30 });
   const smoothY2 = useSpring(yParallax2, { stiffness: 100, damping: 30 });
 
@@ -94,17 +94,17 @@ export default function AcademyAboutClient() {
           </div>
 
           {/* Images Row with Enhanced Scroll Scaling & Parallax */}
-          <div className="grid grid-cols-3 md:grid-cols-3 gap-2 md:gap-8 mb-20 md:mb-36 h-[250px] sm:h-[450px] md:h-[700px]">
+          <div className="grid grid-cols-3 md:grid-cols-3 gap-1 md:gap-8 mb-20 md:mb-36 h-[250px] sm:h-[450px] md:h-[700px]">
             <motion.div 
               style={{ scale: smoothScale, y: smoothY1 }}
-              className="col-span-1 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
+              className="col-span-1 rounded-[14px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
             >
               <img src="https://framerusercontent.com/images/NF52iQ1h9pFkfBs6EWMTTUTBoU.jpg?scale-down-to=1024&width=3648&height=5472" alt="Training Session" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </motion.div>
             <motion.div 
               style={{ scale: smoothScale, y: smoothY2 }}
-              className="col-span-2 md:col-span-2 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
+              className="col-span-2 md:col-span-2 rounded-[14px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
             >
               <img src="https://framerusercontent.com/images/hfhQ9zuTHLTOsYEuVgV8nrmdAQ.jpg?scale-down-to=2048&width=4240&height=2832" alt="Collaborative Learning" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
