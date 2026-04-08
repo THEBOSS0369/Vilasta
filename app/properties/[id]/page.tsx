@@ -82,7 +82,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
           </StaggerItem>
 
           {/* Massive Hero Image */}
-          <StaggerItem className="w-full aspect-[21/9] rounded-[32px] overflow-hidden bg-gray-100 mb-16 relative">
+          <StaggerItem className="w-full aspect-[7/5] md:aspect-[21/9] rounded-[32px] overflow-hidden bg-gray-100 mb-16 relative">
             <ImageReveal className="w-full h-full">
               <img src={property.image} alt={property.title} className="w-full h-full object-cover" />
             </ImageReveal>
