@@ -59,8 +59,8 @@ export default function FeaturedProperties() {
         <div className="flex flex-col xl:flex-row items-center justify-center relative gap-6 mb-12 w-full">
           {/* Main Search / Filters (Centered) */}
           <div className="flex flex-wrap items-center justify-center gap-3 w-full xl:w-auto">
-            {/* Location Dropdown */}
-            <div className="relative">
+            {/* Location Dropdown - Hidden on Mobile */}
+            <div className="relative hidden xl:block">
               <div 
                 onClick={() => setIsLocationOpen(!isLocationOpen)}
                 className="flex items-center justify-between gap-4 border border-gray-200 rounded-[14px] pl-2 pr-4 py-2 bg-white min-w-[220px] cursor-pointer hover:bg-gray-50 transition-colors"
@@ -108,8 +108,8 @@ export default function FeaturedProperties() {
               </AnimatePresence>
             </div>
 
-            {/* Categories */}
-            <div className="grid grid-cols-2 lg:flex lg:flex-row items-center gap-2 w-full lg:w-auto justify-center">
+            {/* Categories - Hidden on Mobile */}
+            <div className="grid grid-cols-2 lg:flex lg:flex-row items-center gap-2 w-full lg:w-auto justify-center hidden xl:flex">
               {categories.map((cat) => (
                 <button 
                   key={cat.label}
