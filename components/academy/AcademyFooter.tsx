@@ -34,9 +34,9 @@ export default function AcademyFooter() {
             <h4 className="text-[#111827] font-semibold tracking-wide text-[15px] uppercase">Academy</h4>
             <ul className="flex flex-col gap-4">
               <li><Link href="/academy/courses" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">All Courses</Link></li>
-              <li><Link href="/academy/instructors" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Instructors</Link></li>
-              <li><Link href="/academy/community" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Community</Link></li>
-              <li><Link href="/academy/certifications" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Certifications</Link></li>
+              <li><Link href="/academy/about" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Instructors</Link></li>
+              <li><Link href="/academy/courses" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Community</Link></li>
+              <li><Link href="/academy/courses" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Certifications</Link></li>
             </ul>
           </div>
 
@@ -55,10 +55,10 @@ export default function AcademyFooter() {
           <div className="flex flex-col gap-6">
             <h4 className="text-[#111827] font-semibold tracking-wide text-[15px] uppercase">Support</h4>
             <ul className="flex flex-col gap-4">
-              <li><Link href="/academy/help" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Help Center</Link></li>
-              <li><Link href="/academy/pricing" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Pricing</Link></li>
-              <li><Link href="/academy/refunds" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Refund Policy</Link></li>
-              <li><Link href="/contact" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Contact Us</Link></li>
+              <li><Link href="/academy/contact" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Help Center</Link></li>
+              <li><Link href="/academy/contact" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Pricing</Link></li>
+              <li><Link href="/academy/contact" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Refund Policy</Link></li>
+              <li><Link href="/academy/contact" className="text-gray-500 hover:text-[#1e7380] text-[15px] transition-colors">Contact Us</Link></li>
             </ul>
           </div>
         </div>
@@ -76,15 +76,15 @@ export default function AcademyFooter() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 text-[13px]">
           
           <div className="text-gray-500 uppercase tracking-wide">
-            ©VILASTA ACADEMY 2026 ALL RIGHT RESERVED
+            ©VILASTA 2026 ALL RIGHT RESERVED
           </div>
 
           <div className="flex flex-wrap justify-center gap-8 md:gap-12 font-medium text-gray-500 tracking-wide">
-            <Link href="/" className="hover:text-[#1e7380] uppercase">HOME</Link>
-            <Link href="/properties" className="hover:text-[#1e7380] uppercase">PROPERTY</Link>
+            <Link href="/academy" className="hover:text-[#1e7380] uppercase">HOME</Link>
             <Link href="/academy/courses" className="hover:text-[#1e7380] uppercase">COURSES</Link>
             <Link href="/academy/about" className="hover:text-[#1e7380] uppercase">ABOUT</Link>
             <Link href="/academy/contact" className="hover:text-[#1e7380] uppercase">ADMISSIONS</Link>
+            <Link href="/academy/contact" className="hover:text-[#1e7380] uppercase">CONTACT</Link>
           </div>
 
           <div className="flex items-center gap-6">
