@@ -50,7 +50,7 @@ export default function AcademyCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl md:text-5xl lg:text-[60px] font-bold text-white leading-[1.1] tracking-tight mb-12"
+            className="text-4xl md:text-5xl lg:text-[60px] font-medium text-white leading-[1.1] tracking-tight mb-12"
           >
             Are you ready to build your legacy?
           </motion.h2>

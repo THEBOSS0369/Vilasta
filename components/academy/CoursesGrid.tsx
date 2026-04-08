@@ -19,7 +19,7 @@ export default function CoursesGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[40px] md:text-[56px] font-medium text-[#111827] leading-[1.1] mb-6 tracking-tight"
+            className="text-[40px] md:text-[56px] font-medium text-[#111827] leading-[1.1] mb-4 tracking-tight"
           >
             Our Professional <span className="text-[#1e7380]">Courses</span>
           </motion.h2>

@@ -63,7 +63,7 @@ export default function AcademyFAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl md:text-5xl lg:text-[48px] font-medium text-gray-900 mb-6 tracking-tight leading-[1.1]"
+            className="text-4xl md:text-5xl lg:text-[48px] font-medium text-gray-900 mb-4 tracking-tight leading-[1.1]"
           >
             Frequently asked questions
           </motion.h2>
@@ -119,7 +119,7 @@ export default function AcademyFAQ() {
                     onClick={() => toggleFAQ(index)}
                     className="w-full flex items-center justify-between p-7 text-left focus:outline-none group"
                   >
-                    <span className={`font-bold text-[18px] pr-8 transition-colors duration-300 ${isOpen ? "text-[#1e7380]" : "text-gray-900 group-hover:text-[#1e7380]"}`}>
+                    <span className={`font-medium text-[20px] pr-8 transition-colors duration-300 ${isOpen ? "text-[#1e7380]" : "text-gray-900 group-hover:text-[#1e7380]"}`}>
                       {faq.question}
                     </span>
                     <div className={`p-2 rounded-full transition-all duration-500 ${isOpen ? "bg-[#1e7380] text-white rotate-180" : "bg-gray-100 text-gray-500 group-hover:bg-gray-200"}`}>
