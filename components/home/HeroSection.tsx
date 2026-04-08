@@ -60,10 +60,10 @@ const CustomDropdown = ({ label, options, value, onChange }: { label: string, op
 
 export default function HeroSection() {
   const router = useRouter();
-  const [category, setCategory] = useState("Apartments");
-  const [type, setType] = useState("Sell");
+  const [category, setCategory] = useState("All");
+  const [type, setType] = useState("All");
   const [price, setPrice] = useState("All");
-  const [location, setLocation] = useState("South Delhi");
+  const [location, setLocation] = useState("All");
 
   const handleSearch = () => {
     const params = new URLSearchParams();
