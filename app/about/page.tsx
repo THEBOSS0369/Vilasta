@@ -62,10 +62,10 @@ export default function AboutPage() {
           <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50 pb-12">
             
             <div className="flex flex-col gap-4 pt-8 pb-10 md:pt-0 md:pb-0 md:pr-8">
-              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>
+              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">₹1200 Cr+</h2>
               <h4 className="text-[18px] text-[#111827] font-medium">Properties sold</h4>
               <p className="text-gray-500 text-[15px] leading-relaxed font-light">
-                Over $150M in sales, helping clients find homes and investments with ease and confidence.
+                Over ₹1200 Crore in sales, helping clients find homes and investments with ease and confidence.
               </p>
             </div>
 
@@ -165,7 +165,7 @@ export default function AboutPage() {
               </div>
 
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                With $150M+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey.
+                With ₹1200 Cr+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey in India.
               </p>
             </StaggerItem>
 
