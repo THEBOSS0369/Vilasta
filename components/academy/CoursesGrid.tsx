@@ -19,7 +19,7 @@ export default function CoursesGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[40px] md:text-[56px] font-bold text-[#111827] leading-[1.1] mb-6 tracking-tight"
+            className="text-[40px] md:text-[56px] font-medium text-[#111827] leading-[1.1] mb-6 tracking-tight"
           >
             Our Professional <span className="text-[#1e7380]">Courses</span>
           </motion.h2>
@@ -55,7 +55,7 @@ export default function CoursesGrid() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute top-4 left-4 z-10 flex gap-2">
-                  <span className="bg-[#111827] text-white text-[13px] px-4 py-1.5 rounded-full font-medium">{course.category}</span>
+                  <span className="bg-white text-[#111827] text-[13px] px-4 py-1.5 rounded-full font-medium">{course.category}</span>
                 </div>
               </div>
 
