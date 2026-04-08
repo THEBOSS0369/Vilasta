@@ -66,7 +66,7 @@ export default function AcademyFooter() {
         {/* Large Image */}
         <div className="w-full h-[250px] md:h-[400px] mb-8">
           <img 
-            src="https://framerusercontent.com/images/Wj8H39ZP4sqIyT4FJemrZ2dYQ.jpg?scale-down-to=4096&width=6240&height=4160" 
+            src="https://framerusercontent.com/images/k1BVwa7P0UUIAQeaPYJTCqXdg.jpg?scale-down-to=2048&width=3000&height=3000" 
             alt="Vilasta Footer Architecture" 
             className="w-full h-full object-cover object-top"
           />
