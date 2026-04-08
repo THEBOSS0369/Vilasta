@@ -50,7 +50,7 @@ export default async function CourseDetailsPage({ params }: { params: Promise<{ 
             <div className="border-t border-gray-200/60 pt-6 flex flex-col md:flex-row items-start md:items-center gap-12 mb-12">
               <div>
                 <p className="text-gray-500 text-sm mb-2">Course Overview</p>
-                <div className="flex items-center gap-6 text-gray-500 text-[15px] font-light wrap">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-gray-500 text-[15px] font-light">
                   <div className="flex items-center gap-2">
                     <Clock size={18} strokeWidth={1.5} className="text-[#1e7380]"/> Duration: <span className="font-medium text-[#111827]">{course.duration}</span>
                   </div>
@@ -75,7 +75,7 @@ export default async function CourseDetailsPage({ params }: { params: Promise<{ 
 
           {/* Massive Hero Image */}
           <ImageReveal>
-            <div className="w-full aspect-[21/9] rounded-[32px] overflow-hidden bg-[#FAF9F6] mb-16 relative">
+            <div className="w-full aspect-[16/9] md:aspect-[21/9] rounded-[32px] overflow-hidden bg-[#FAF9F6] mb-16 relative">
               <Image src={course.image} alt={course.title} fill className="object-cover" />
             </div>
           </ImageReveal>
