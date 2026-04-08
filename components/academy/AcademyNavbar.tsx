@@ -145,22 +145,22 @@ export default function AcademyNavbar() {
                 );
               })}
               <div className="mt-4 flex flex-col gap-6">
-                <a 
-                  href="/contact" 
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 group text-gray-900 py-2"
-                >
-                  <Phone size={17} strokeWidth={2.5} className="text-gray-800" />
+                  <a 
+                    href="/" 
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-start gap-2 group text-gray-900 py-2"
+                  >
+                  {/* <Phone size={17} strokeWidth={2.5} className="text-gray-800" /> */}
                   <span className="text-[16px] font-medium border-b border-gray-900 pb-[0.5px]">
-                    Contact Us
+                     Vilasta Realty
                   </span>
                 </a>
                 <Link
-                  href="/academy/enroll"
+                  href="/academy/courses"
                   onClick={() => setMobileOpen(false)}
                   className="bg-[#1e7380] text-white px-5 py-3.5 text-[15px] font-medium rounded-full text-center hover:bg-[#165a64] transition-colors"
                 >
-                  Enroll Now
+                  Join our Course
                 </Link>
               </div>
             </motion.div>
