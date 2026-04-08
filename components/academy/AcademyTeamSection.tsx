@@ -9,28 +9,28 @@ const instructors = [
     name: "Vikram Malhotra",
     title: "Lead Mentor & Industry Veteran",
     description: "Bringing 15+ years of high-ticket real estate closing experience. Vikram leads our advanced negotiation and brokerage scaling workshops.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/ySy6aS5uM73dYJiJehkEpy1uCow.png?scale-down-to=1024&width=1000&height=1429"
   },
   {
     id: 2,
     name: "Ananya Sharma",
     title: "Property Law Specialist",
     description: "A seasoned legal advisor focused on Indian RERA regulations and due diligence. Ananya ensures our students build safe, legally sound businesses.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/zOCbjSytGmllYcdF16P4fiPofLo.png?scale-down-to=1024&width=1000&height=1429"
   },
   {
     id: 3,
     name: "Rajesh Iyer",
     title: "Marketing & Lead Gen Expert",
     description: "The mastermind behind some of the most successful digital real estate campaigns. Rajesh teaches students how to build a dominant personal brand.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/J7QuU662Ob4KjcgcSCaIFzDg8.jpg?scale-down-to=1024&width=2330&height=3500"
   },
   {
     id: 4,
     name: "Sneha Kapur",
     title: "Investment Portfolio Strategist",
     description: "Specializing in commercial and luxury residential portfolios. Sneha guides students on how to advise investors for maximum wealth creation.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    image: "https://framerusercontent.com/images/x4NWwLLxPjhKvtvhrqTOLTPnH2s.png?scale-down-to=1024&width=1000&height=1429"
   }
 ];
 

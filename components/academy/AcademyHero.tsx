@@ -34,7 +34,7 @@ export default function AcademyHero() {
           {/* Text Area Container (Anchor for Testimonials) */}
           <div className="relative text-center flex flex-col items-center z-10 w-full max-w-4xl mb-12">
             
-            {/* Floating Testimonials - Tightly anchored around text ONLY */}
+            {/* Floating Testimonials - Hidden on mobile, visible on desktop */}
             <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block">
               {/* Card 1: Top Left */}
               <motion.div
@@ -106,16 +106,16 @@ export default function AcademyHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-[44px] md:text-[64px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-4xl relative z-20"
+              className="text-[36px] sm:text-[44px] md:text-[64px] font-bold tracking-tight text-[#111827] leading-[1.1] mb-6 max-w-4xl relative z-20 px-2 sm:px-0"
             >
-              Master <span className="text-[#1e7380]">Real Estate Sales</span> <br/> and Build Wealth
+              Master <span className="text-[#1e7380]">Real Estate Sales</span> <br className="hidden sm:block"/> and Build Wealth
             </motion.h1>
 
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-gray-500 text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8 relative z-20"
+              className="text-gray-500 text-[16px] sm:text-lg md:text-[20px] font-light max-w-3xl leading-relaxed mb-8 relative z-20 px-4 sm:px-0"
             >
               Learn high-ticket negotiation and elite sales strategies to dominate the real estate market from India's top-performing brokers.
             </motion.p>
@@ -124,12 +124,12 @@ export default function AcademyHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center gap-4 relative z-20"
+              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 relative z-20 w-full sm:w-auto px-4 sm:px-0"
             >
-              <Link href="/academy/courses" className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-10 py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
+              <Link href="/academy/courses" className="w-full sm:w-auto bg-[#1e7380] hover:bg-[#165a64] text-white px-8 sm:px-10 py-3.5 sm:py-3 rounded-full text-[15px] font-semibold transition-all shadow-lg shadow-teal-500/10 active:scale-[0.98]">
                 Explore Courses
               </Link>
-              <Link href="/academy/contact" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-10 py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
+              <Link href="/academy/contact" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#e0eaee] text-black hover:bg-teal-50 px-8 sm:px-10 py-3.5 sm:py-3 rounded-full text-[15px] font-semibold transition-all active:scale-[0.98]">
                 {/* <div className="w-6 h-6 rounded-full border border-[#1e7380] flex items-center justify-center">
                   <Play size={10} fill="currentColor" className="ml-0.5" />
                 </div> */}
@@ -146,9 +146,9 @@ export default function AcademyHero() {
           {/* Main Visual Container */}
           <motion.div 
             style={{ scale, opacity }}
-            className="relative w-full max-w-6xl mx-auto mb-20 overflow-hidden rounded-[20px] md:rounded-[32px] shadow-[0_40px_100px_rgba(0,0,0,0.5)] transform-gpu"
+            className="relative w-full max-w-6xl mx-auto mb-16 md:mb-20 overflow-hidden rounded-[20px] md:rounded-[32px] shadow-[0_40px_100px_rgba(0,0,0,0.5)] transform-gpu"
           >
-            <div className="relative aspect-[16/12] md:aspect-[21/10] bg-black">
+            <div className="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[21/10] bg-black">
               <img 
                 src="/images/Academy_Hero.png" 
                 alt="Academy Masterclass" 
@@ -157,13 +157,13 @@ export default function AcademyHero() {
               <div className="absolute inset-x-0 bottom-0 h-2/3 md:h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
 
               {/* Text Overlay for Offline Campus */}
-              <div className="absolute bottom-8 left-6 md:bottom-16 md:left-16 z-10 max-w-2xl text-left">
+              <div className="absolute bottom-6 left-5 right-5 md:bottom-16 md:left-16 md:right-auto z-10 max-w-2xl text-left">
                 <motion.h3 
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-3xl md:text-[40px] font-medium text-white mb-4 tracking-tight leading-tight drop-shadow-lg"
+                  className="text-2xl sm:text-3xl md:text-[40px] font-medium text-white mb-2 md:mb-4 tracking-tight leading-tight drop-shadow-lg"
                 >
                   Experience elite in-person training.
                 </motion.h3>
