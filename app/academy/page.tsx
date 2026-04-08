@@ -19,8 +19,8 @@ export default function AcademyPage() {
     <>
       <AcademyHero />
       <AcademyWhyChooseUs />
-      <AcademyPillarsSection />
       <AcademyMission />
+      <AcademyPillarsSection />
       <CoursesGrid />
       <AcademyTestimonials />
       <AcademyFAQ />
