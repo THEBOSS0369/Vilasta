@@ -51,7 +51,7 @@ export default function AcademyAboutClient() {
         <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
           
           {/* Top Header Row */}
-          <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-20">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-6 md:gap-10 mb-20">
             <div className="flex-1 max-w-2xl">
               <motion.div 
                 initial={{ opacity: 0, x: -20 }}
@@ -81,7 +81,7 @@ export default function AcademyAboutClient() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex-1 max-w-md pt-2 md:pt-16"
+              className="flex-1 max-w-md pt-0 md:pt-16"
             >
               <p className="text-gray-500 text-[18px] md:text-[20px] leading-relaxed mb-10 font-light">
                 We're more than an academy — we're your professional launchpad. We equip you with the exact negotiating, marketing, and legal frameworks used by top-producing brokers in India's luxury market.
@@ -94,7 +94,7 @@ export default function AcademyAboutClient() {
           </div>
 
           {/* Images Row with Enhanced Scroll Scaling & Parallax */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-20 md:mb-36 h-[250px] sm:h-[450px] md:h-[700px]">
+          <div className="grid grid-cols-3 md:grid-cols-3 gap-2 md:gap-8 mb-20 md:mb-36 h-[250px] sm:h-[450px] md:h-[700px]">
             <motion.div 
               style={{ scale: smoothScale, y: smoothY1 }}
               className="col-span-1 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
@@ -104,7 +104,7 @@ export default function AcademyAboutClient() {
             </motion.div>
             <motion.div 
               style={{ scale: smoothScale, y: smoothY2 }}
-              className="col-span-1 md:col-span-2 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
+              className="col-span-2 md:col-span-2 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
             >
               <img src="https://framerusercontent.com/images/hfhQ9zuTHLTOsYEuVgV8nrmdAQ.jpg?scale-down-to=2048&width=4240&height=2832" alt="Collaborative Learning" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
