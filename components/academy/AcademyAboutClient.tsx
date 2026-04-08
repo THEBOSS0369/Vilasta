@@ -70,9 +70,9 @@ export default function AcademyAboutClient() {
                   initial={{ opacity: 0, y: 80 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.05] tracking-tight"
+                  className="text-[40px] sm:text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.05] tracking-tight"
                 >
-                  Empowering the next <br/>generation of leaders.
+                  Empowering the next <br className="hidden sm:block" />generation of leaders.
                 </motion.h1>
               </div>
             </div>
@@ -94,7 +94,7 @@ export default function AcademyAboutClient() {
           </div>
 
           {/* Images Row with Enhanced Scroll Scaling & Parallax */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-36 h-[500px] md:h-[700px]">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-20 md:mb-36 h-[250px] sm:h-[450px] md:h-[700px]">
             <motion.div 
               style={{ scale: smoothScale, y: smoothY1 }}
               className="col-span-1 rounded-[48px] overflow-hidden w-full h-full shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] relative border border-gray-100"
@@ -121,11 +121,11 @@ export default function AcademyAboutClient() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 pt-8 md:pt-0 md:pr-12"
             >
-              <h2 className="text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
+              <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={10000} suffix="+" />
               </h2>
-              <h4 className="text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Active Students</h4>
-              <p className="text-gray-500 text-[16px] leading-relaxed font-light opacity-80">
+              <h4 className="text-[16px] md:text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Active Students</h4>
+              <p className="text-gray-500 text-[14px] md:text-[16px] leading-relaxed font-light opacity-80">
                 Over 10,000 driven individuals actively mastering the art of high-ticket real estate sales and closing techniques across India.
               </p>
             </motion.div>
@@ -137,11 +137,11 @@ export default function AcademyAboutClient() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 pt-8 md:pt-0 md:px-14"
             >
-              <h2 className="text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
+              <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={200} suffix="+" />
               </h2>
-              <h4 className="text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Course Modules</h4>
-              <p className="text-gray-500 text-[16px] leading-relaxed font-light opacity-80">
+              <h4 className="text-[16px] md:text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Course Modules</h4>
+              <p className="text-gray-500 text-[14px] md:text-[16px] leading-relaxed font-light opacity-80">
                 More than 200 hours of premium curriculum spanning property law, lead generation, and elite marketing strategies.
               </p>
             </motion.div>
@@ -153,11 +153,11 @@ export default function AcademyAboutClient() {
               transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 pt-8 md:pt-0 md:pl-12"
             >
-              <h2 className="text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
+              <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={98} suffix="%" />
               </h2>
-              <h4 className="text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Success Rate</h4>
-              <p className="text-gray-500 text-[16px] leading-relaxed font-light opacity-80">
+              <h4 className="text-[16px] md:text-[20px] text-[#111827] font-semibold uppercase tracking-wider">Success Rate</h4>
+              <p className="text-gray-500 text-[14px] md:text-[16px] leading-relaxed font-light opacity-80">
                 An industry-leading success rate for our graduates transitioning directly into high-producing independent brokerages.
               </p>
             </motion.div>
