@@ -78,8 +78,10 @@ export default function CoursesGrid() {
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        size={14}
-                        className="text-[#A0701F] fill-[#A0701F]"
+                        size={16}
+                        className="text-[#FBBF24]"
+                        fill="currentColor"
+                        stroke="transparent"
                       />
                     ))}
                   </div>
