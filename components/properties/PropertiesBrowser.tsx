@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { Bed, Bath, Square, MapPin, ChevronDown, ChevronUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/academy/CourseAnimations";
+import { useSearchParams } from "next/navigation";
 
 import Link from "next/link";
 import { allProperties } from "@/lib/data/properties";
@@ -21,10 +22,12 @@ const FilterPill = ({ label, isActive, onClick }: { label: string, isActive: boo
 );
 
 export default function PropertiesBrowser() {
-  const [activeType, setActiveType] = useState("All");
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [activeLocation, setActiveLocation] = useState("All");
-  const [activePrice, setActivePrice] = useState("All");
+  const searchParams = useSearchParams();
+
+  const [activeType, setActiveType] = useState(searchParams.get("type") || "All");
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "All");
+  const [activeLocation, setActiveLocation] = useState(searchParams.get("location") || "All");
+  const [activePrice, setActivePrice] = useState(searchParams.get("price") || "All");
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const filteredProperties = useMemo(() => {

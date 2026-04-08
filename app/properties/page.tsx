@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeFooter from "@/components/home/HomeFooter";
 import PropertiesBrowser from "@/components/properties/PropertiesBrowser";
@@ -18,7 +19,9 @@ export default function PropertiesPage() {
       <HomeNavbar />
       
       {/* Dynamic Properties Browser Dashboard */}
-      <PropertiesBrowser />
+      <Suspense fallback={<div className="h-[500px] flex items-center justify-center">Loading properties...</div>}>
+        <PropertiesBrowser />
+      </Suspense>
 
       <FadeIn delay={0.1}>
         <FAQSection />
