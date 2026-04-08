@@ -2,43 +2,43 @@
 
 import React from "react";
 import { 
-  GraduationCap, 
-  MessageSquare, 
-  FileText, 
-  TrendingUp, 
-  Briefcase, 
-  Users 
+  Users, 
+  Handshake, 
+  ScrollText, 
+  LineChart, 
+  Target, 
+  Building2 
 } from "lucide-react";
 import * as motion from "framer-motion/client";
 
 const features = [
   {
-    icon: GraduationCap,
+    icon: Users,
     title: "In-Person Mentorship",
     description: "Learn face-to-face from seasoned real estate and legal professionals who bring years of practical, on-the-ground experience in the local market.",
   },
   {
-    icon: MessageSquare,
+    icon: Handshake,
     title: "Advanced Negotiation",
     description: "Master the art of closing deals. Role-play real-life scenarios to build confidence and develop tactics for handling difficult buyers and sellers.",
   },
   {
-    icon: FileText,
+    icon: ScrollText,
     title: "Legal & Documentation",
     description: "Navigate property laws safely in India. Learn to draft watertight agreements, perform thorough due diligence, and avoid critical legal pitfalls.",
   },
   {
-    icon: TrendingUp,
+    icon: LineChart,
     title: "Market Analysis & Pricing",
     description: "Develop the ability to evaluate property values accurately. Learn to conduct comparative market analysis (CMA) and price properties for maximum return.",
   },
   {
-    icon: Briefcase,
+    icon: Target,
     title: "Lead Generation",
     description: "Discover proven strategies to build a robust pipeline of qualified leads, market exclusive listings effectively, and grow your personal brand.",
   },
   {
-    icon: Users,
+    icon: Building2,
     title: "Networking & Deal Building",
     description: "Connect with a cohort of driven peers during our offline sessions. Build a powerful local network that can lead to lucrative partnerships and off-market deals.",
   }
@@ -103,18 +103,17 @@ export default function AcademyWhyChooseUs() {
               <motion.div 
                 key={index}
                 variants={itemVariants}
-                whileHover={{ y: -5 }}
-                className="group flex flex-col p-8 rounded-[24px] border border-gray-100/80 bg-white hover:bg-[#f2f7f8]/30 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-12px_rgba(30,115,128,0.1)] transition-all duration-500"
+                className="border border-gray-300 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm bg-white"
               >
-                <div className="w-14 h-14 rounded-[16px] bg-[#f0f7f8] flex items-center justify-center mb-8 group-hover:bg-[#1e7380] group-hover:scale-110 group-hover:shadow-[0_8px_20px_-6px_rgba(30,115,128,0.3)] transition-all duration-500 shrink-0">
-                  <Icon className="w-6 h-6 text-[#1e7380] group-hover:text-white transition-colors duration-500" strokeWidth={1.5} />
+                <div className="w-[52px] h-[52px] rounded-full bg-[#f2f7f8] border border-gray-200 flex items-center justify-center text-[#1e7380] mb-12">
+                  <Icon size={22} strokeWidth={1.5} />
                 </div>
                 
-                <h3 className="text-xl md:text-[22px] font-medium text-gray-900 mb-4 tracking-tight">
+                <h3 className="text-[26px] font-medium text-[#111827] tracking-tight mb-3">
                   {feature.title}
                 </h3>
                 
-                <p className="text-gray-500 leading-relaxed text-[16px] font-light">
+                <p className="text-gray-500 text-[15px] leading-relaxed max-w-[90%]">
                   {feature.description}
                 </p>
               </motion.div>
