@@ -59,7 +59,7 @@ export default function AboutPage() {
           </StaggerItem>
 
           {/* Stats Row */}
-          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200/60 pb-12">
+          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50 pb-12">
             
             <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pr-8">
               <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>

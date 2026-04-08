@@ -112,14 +112,14 @@ export default function AcademyAboutClient() {
           </div>
 
           {/* Stats Row with Reveal & Counters */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200/60 pb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50  pb-16">
             
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-6 pt-8 md:pt-0 md:pr-12"
+              className="flex flex-col gap-6 pt-8 pb-10 md:pt-0 md:pb-0 md:pr-12"
             >
               <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={10000} suffix="+" />
@@ -135,7 +135,7 @@ export default function AcademyAboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-6 pt-8 md:pt-0 md:px-14"
+              className="flex flex-col gap-6 pt-10 pb-10 md:pt-0 md:pb-0 md:px-14"
             >
               <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={200} suffix="+" />
@@ -151,7 +151,7 @@ export default function AcademyAboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-6 pt-8 md:pt-0 md:pl-12"
+              className="flex flex-col gap-6 pt-10 md:pt-0 md:pl-12"
             >
               <h2 className="text-[48px] sm:text-6xl md:text-[80px] font-semibold text-[#1e7380] leading-none tracking-tighter">
                 <AnimatedNumber value={98} suffix="%" />
