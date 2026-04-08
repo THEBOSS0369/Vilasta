@@ -61,7 +61,7 @@ export default function AboutPage() {
           {/* Stats Row */}
           <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50 pb-12">
             
-            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pr-8">
+            <div className="flex flex-col gap-4 pt-8 pb-10 md:pt-0 md:pb-0 md:pr-8">
               <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>
               <h4 className="text-[18px] text-[#111827] font-medium">Properties sold</h4>
               <p className="text-gray-500 text-[15px] leading-relaxed font-light">
@@ -69,7 +69,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:px-12">
+            <div className="flex flex-col gap-4 pt-10 pb-10 md:pt-0 md:pb-0 md:px-12">
               <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">500+</h2>
               <h4 className="text-[18px] text-[#111827] font-medium">Happy clients</h4>
               <p className="text-gray-500 text-[15px] leading-relaxed font-light">
@@ -77,7 +77,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 pt-8 md:pt-0 md:pl-12">
+            <div className="flex flex-col gap-4 pt-10 md:pt-0 md:pl-12">
               <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">20+</h2>
               <h4 className="text-[18px] text-[#111827] font-medium">Years of expertise</h4>
               <p className="text-gray-500 text-[15px] leading-relaxed font-light">
