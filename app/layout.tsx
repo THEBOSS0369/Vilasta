@@ -7,6 +7,7 @@ import {
   DM_Sans 
 } from "next/font/google";
 import "./globals.css";
+import ScrollToTop from "@/components/ScrollToTop";
 
 // 1. Inter
 const inter = Inter({ subsets: ["latin"], fallback: ["sans-serif"] });
@@ -58,6 +59,7 @@ export default function RootLayout({
       </head>
       {/* We apply the selected activeFont's className to the body so the whole site inherits it */}
       <body className={`min-h-full antialiased ${activeFont.className}`}>
+        <ScrollToTop />
         {children}
       </body>
     </html>
