@@ -60,16 +60,21 @@ export default function OurProcessSection() {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Only start the timer once the section is scrolled into view
+  const sectionRef = useRef<HTMLElement>(null);
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.3 });
+
   useEffect(() => {
+    if (!sectionInView) return; // don't start until section is in view
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [activeStep, isPaused]);
+  }, [activeStep, isPaused, sectionInView]);
 
   return (
-    <section className="py-24 bg-white">
+    <section ref={sectionRef} className="py-24 bg-white">
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
 
