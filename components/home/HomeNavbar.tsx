@@ -25,6 +25,28 @@ export default function HomeNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Handles anchor links (e.g. /#services, /#faq):
+  // - If already on the target page, smooth-scroll to the section
+  // - Otherwise let the <Link> navigate normally (browser scrolls to anchor after load)
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return; // not an anchor link, do nothing extra
+
+    const targetPath = href.slice(0, hashIndex) || "/";
+    const hash = href.slice(hashIndex + 1);
+
+    // Only intercept if we're already on the target page
+    if (pathname === targetPath) {
+      e.preventDefault();
+      const el = document.getElementById(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    // else: let normal navigation happen — browser will scroll to anchor after load
+    setMobileOpen(false);
+  }
+
   return (
     <>
       <header
@@ -71,6 +93,7 @@ export default function HomeNavbar() {
                   )}
                   <Link
                     href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className={`relative z-10 text-[15px] font-medium transition-colors duration-200 px-7 py-2.5 rounded-full flex items-center justify-center ${
                       isActive ? 'text-white' : 'text-gray-900 hover:bg-gray-50'
                     }`}
@@ -147,7 +170,7 @@ export default function HomeNavbar() {
                     style={{
                       borderColor: isActive ? "var(--home-text)" : "var(--home-surface-2)",
                     }}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => { handleNavClick(e, link.href); setMobileOpen(false); }}
                   >
                     {link.label}
                   </Link>
