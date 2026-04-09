@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   title: "Vilasta – Luxury Real Estate",
   description:
     "Vilasta is a premium real estate platform connecting discerning buyers with exceptional properties and world-class real estate education through Vilasta Academy.",
+  icons: {
+    icon: "/Logo/Vilasta.png",
+    apple: "/Logo/Vilasta.png",
+  },
 };
 
 export default function RootLayout({
