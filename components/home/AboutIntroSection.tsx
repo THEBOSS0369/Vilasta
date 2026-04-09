@@ -104,7 +104,7 @@ function AchievementCard({
 export default function AboutIntroSection() {
   return (
     <section className="pt-24 pb-20 bg-white relative">
-      <div className="max-w-[1240px] w-full px-6 lg:px-10 mx-auto text-center flex flex-col items-center">
+      <div className="max-w-[1400px] w-full px-6 lg:px-10 mx-auto text-center flex flex-col items-center">
 
         {/* Pill */}
         <FadeUp className="mb-14">
