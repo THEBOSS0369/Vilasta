@@ -150,7 +150,7 @@ export default function AcademyHero() {
           >
             <div className="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[21/10] bg-black">
               <img 
-                src="/images/Academy_Hero.png" 
+                src="/images/Academy_Hero_3.webp" 
                 alt="Academy Masterclass" 
                 className="w-full h-full object-cover object-center"
               />

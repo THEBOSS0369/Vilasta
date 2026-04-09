@@ -14,7 +14,7 @@ export const allProperties = [
     category: "Villas",
     agent: {
       name: "Sanjay Sharma",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80",
+      image: "https://framerusercontent.com/images/5x1fT5ziyBiBDdp5DW7yYQ2FaBQ.jpg?width=608&height=766",
       officePhone: "+91 11 4444 5557",
       mobilePhone: "+91 98100 22225",
       whatsapp: "9810022225",
@@ -66,7 +66,7 @@ export const allProperties = [
       whatsapp: "9710022227",
       email: "rajesh@vilasta.com"
     },
-    image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1600&q=80"
+    image: "https://framerusercontent.com/images/QWTInfwWXgc7MsmnbO9EznFP4A0.jpg?scale-down-to=4096&width=6697&height=4465"
   },
   {
     id: "punjabi_bagh_penthouse",
@@ -83,7 +83,7 @@ export const allProperties = [
     category: "Condos",
     agent: {
       name: "Sanjay Sharma",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80",
+      image: "https://framerusercontent.com/images/5x1fT5ziyBiBDdp5DW7yYQ2FaBQ.jpg?width=608&height=766",
       officePhone: "+91 11 4444 5557",
       mobilePhone: "+91 98100 22225",
       whatsapp: "9810022225",
@@ -106,7 +106,7 @@ export const allProperties = [
     category: "Villas",
     agent: {
       name: "Emma Johnson",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
+      image: "https://framerusercontent.com/images/xm1NND3cu7D3f8HHKpnN3vpNBV4.jpg?width=608&height=766",
       officePhone: "+91 11 4444 5550",
       mobilePhone: "+91 96100 22220",
       whatsapp: "9610022220",

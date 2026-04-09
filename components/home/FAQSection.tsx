@@ -118,7 +118,7 @@ export default function FAQSection() {
           {/* Right: Image */}
           <FadeUp delay={0.15} className="w-full h-[500px] md:h-[600px] rounded-[32px] overflow-hidden">
             <img 
-              src="/Images/FAQ_Apartment.png" 
+              src="/Images/FAQ_Apartment.webp" 
               alt="FAQ Apartment" 
               className="w-full h-full object-cover"
             />

@@ -20,7 +20,7 @@ export default function VideoTourSection() {
           transition={{ duration: 1.1, ease: EASE }}
         >
           <img 
-            src="/Images/Apartments.png" 
+            src="/Images/Apartments.webp" 
             alt="Vilasta Apartments" 
             className="absolute inset-0 w-full h-full object-cover"
           />

@@ -83,7 +83,7 @@ export default function AcademyFAQ() {
             className="relative w-full aspect-square lg:aspect-[4/5] rounded-[32px] overflow-hidden sticky top-32 shadow-2xl"
           >
             <Image 
-              src="/Images/Academy_Faq_1.png"
+              src="/Images/Academy_Faq_1.webp"
               alt="Instructor recording a session"
               fill
               className="object-cover"

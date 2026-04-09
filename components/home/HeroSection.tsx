@@ -123,7 +123,7 @@ export default function HeroSection() {
 
       {/* Background Image */}
       <motion.img
-        src="/images/Hero_2.png"
+        src="/images/Hero_2.webp"
         alt="Modern luxury homes"
         initial={{ opacity: 0, scale: 1.04 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -140,7 +140,7 @@ export default function HeroSection() {
       >
         <motion.h1
           variants={textLine}
-          className="text-[40px] leading-[1.2] md:text-6xl lg:text-[72px] font-bold mb-5 md:mb-6 tracking-tight md:leading-tight"
+          className="text-[40px] leading-[1.2] md:text-[52px] lg:text-[72px] font-bold mb-5 md:mb-6 tracking-tight leading-tight"
           style={{ color: "var(--home-text)" }}
         >
           Discover Homes Built on<br className="hidden md:block" /> Trust &amp; Elegance
@@ -148,7 +148,7 @@ export default function HeroSection() {
 
         <motion.p
           variants={textLine}
-          className="text-gray-700 font-medium max-w-[90%] md:max-w-2xl mx-auto text-[15px] md:text-[18px] leading-[1.6] md:leading-relaxed mb-10"
+          className="text-gray-700 font-medium max-w-[90%] md:max-w-xl lg:max-w-2xl mx-auto text-[15px] md:text-[17px] lg:text-[18px] leading-[1.6] md:leading-relaxed mb-10"
         >
           Find your dream home with ease. We offer an extensive selection of premium
           properties across India to suit every lifestyle and budget.
