@@ -1,10 +1,28 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { Bed, Bath, Square, MapPin, ChevronDown, ChevronUp } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { FadeIn } from "@/components/academy/CourseAnimations";
 import { useSearchParams } from "next/navigation";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function FadeUp({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 36, filter: "blur(4px)" }}
+      transition={{ duration: 0.85, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 import Link from "next/link";
 import { allProperties } from "@/lib/data/properties";
@@ -52,24 +70,23 @@ export default function PropertiesBrowser() {
         
         {/* Top Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-16">
-          <div className="flex-1 max-w-2xl">
+          <FadeUp className="flex-1 max-w-2xl" delay={0}>
             <div className="flex items-center gap-2 mb-6">
               <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
                 <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
               </div>
               <span className="text-[14px] font-semibold text-[#111827] tracking-widest uppercase mb-0">LATEST PROPERTIES</span>
             </div>
-
             <h1 className="text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.1] tracking-tight">
               Fresh on the market
             </h1>
-          </div>
+          </FadeUp>
 
-          <div className="flex-1 max-w-md pt-2 text-left md:text-right">
+          <FadeUp className="flex-1 max-w-md pt-2 text-left md:text-right" delay={0.15}>
             <p className="text-gray-600 text-[18px] md:text-[20px] leading-relaxed font-light md:text-left">
               Stay ahead of the curve with our newest listings <br/> — handpicked homes and investments recently added to the market.
             </p>
-          </div>
+          </FadeUp>
         </div>
 
         {/* Dashboard Frame */}
