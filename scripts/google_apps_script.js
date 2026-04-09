@@ -46,8 +46,10 @@ function doPost(e) {
     }
 
     // Append the row: Timestamp | Name | Email | Phone | Message
+    // Phone is prefixed with ' to force Google Sheets to treat it as plain text
+    // and prevent values like +91... being parsed as formulas.
     const timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-    sheet.appendRow([timestamp, name || "", email || "", phone || "", message || ""]);
+    sheet.appendRow([timestamp, name || "", email || "", "'" + (phone || ""), message || ""]);
 
     return buildResponse({ result: "success", message: "Form submitted successfully." });
 
