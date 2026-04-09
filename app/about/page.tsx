@@ -58,7 +58,7 @@ export default function AboutPage() {
           {/* Images Row */}
           <FadeIn delay={0.25} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
             <ImageReveal className="col-span-1 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
-              <img src="/Images/Hero.png" alt="Interior Details" className="w-full h-full object-cover" />
+              <img src="/Images/Hero_2.webp" alt="Interior Details" className="w-full h-full object-cover" />
             </ImageReveal>
             <ImageReveal className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
               <img src="/Images/Apartments.webp" alt="Modern House Exterior" className="w-full h-full object-cover" />
