@@ -113,7 +113,7 @@ export default function AcademyNavbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 lg:hidden flex justify-end"
+            className="fixed inset-0 z-[60] lg:hidden flex justify-end"
             onClick={() => setMobileOpen(false)}
           >
             <motion.div 
@@ -128,10 +128,18 @@ export default function AcademyNavbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-72 h-full bg-white flex flex-col pt-24 px-8 gap-6 shadow-2xl"
+              className="relative w-72 h-full bg-white flex flex-col pt-8 px-8 gap-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               style={{ borderLeft: "1px solid #e5e7eb" }}
             >
+              {/* Close button */}
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="self-end p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-900 mb-2"
+                aria-label="Close menu"
+              >
+                <X size={22} />
+              </button>
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
