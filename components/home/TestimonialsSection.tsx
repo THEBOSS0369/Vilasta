@@ -1,6 +1,26 @@
 "use client";
 
+import { useRef } from "react";
 import { Star } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function FadeUp({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+      transition={{ duration: 0.85, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const testimonials = [
   {
@@ -132,7 +152,7 @@ export default function TestimonialsSection() {
 
       <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
         {/* Header Block */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <FadeUp className="flex flex-col items-center text-center mb-16">
           <div className="flex items-center gap-2 border border-gray-200/60 bg-white rounded-full px-4 py-1.5 mb-6 shadow-sm">
             <div className="w-2 h-2 rounded-full bg-gray-400"></div>
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest">Testimonials</span>
@@ -141,17 +161,15 @@ export default function TestimonialsSection() {
           <p className="text-gray-500 text-[16px] max-w-xl">
             Real stories from homeowners and investors who trusted us to guide their real estate journey.
           </p>
-        </div>
+        </FadeUp>
       </div>
 
       {/* Marquee Rows Container */}
-      <div 
-        className="w-full overflow-hidden flex flex-col gap-6"
-        style={{
+      <FadeUp delay={0.2}>
+        <div className="w-full overflow-hidden flex flex-col gap-6" style={{
           maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-        }}
-      >
+        }}>
         {/* Top Row (Right to Left) */}
         <div className="flex w-max animate-marquee gap-6 py-2 px-6">
           {[...testimonials, ...testimonials].map((t, i) => (
@@ -202,6 +220,7 @@ export default function TestimonialsSection() {
           ))}
         </div>
       </div>
+      </FadeUp>
     </section>
   );
 }
