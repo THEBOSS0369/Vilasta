@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Plus, Minus } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const faqs = [
   {
@@ -38,40 +40,31 @@ const faqs = [
 
 export default function AcademyFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const containerRef = useRef<HTMLElement>(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "center center"],
-  });
-
-  const scaleValue = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
-  const smoothScale = useSpring(scaleValue, { stiffness: 100, damping: 30 });
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section ref={containerRef} className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
+    <section className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <motion.h2
+            initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: EASE }}
             className="text-4xl md:text-5xl lg:text-[48px] font-medium text-gray-900 mb-4 tracking-tight leading-[1.1]"
           >
             Frequently asked questions
           </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          <motion.p
+            initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
             className="text-gray-500 text-lg md:text-[20px] font-light"
           >
             Find the information you need about our real estate programs.
@@ -82,12 +75,11 @@ export default function AcademyFAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           
           {/* Left Column: Image */}
-          <motion.div 
-            style={{ scale: smoothScale }}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1.0, ease: EASE }}
             className="relative w-full aspect-square lg:aspect-[4/5] rounded-[32px] overflow-hidden sticky top-32 shadow-2xl"
           >
             <Image 

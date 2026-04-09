@@ -9,7 +9,9 @@ import {
   Target, 
   Building2 
 } from "lucide-react";
-import * as motion from "framer-motion/client";
+import { motion } from "framer-motion";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const features = [
   {
@@ -44,82 +46,60 @@ const features = [
   }
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 }
-  },
-};
-
 export default function AcademyWhyChooseUs() {
   return (
     <section className="py-24 px-6 lg:px-12 bg-white overflow-hidden">
       <div className="max-w-[1600px] mx-auto flex flex-col items-center">
+
         {/* Header */}
         <div className="text-center max-w-2xl mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <motion.h2
+            initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: EASE }}
             className="text-4xl md:text-5xl lg:text-[48px] font-medium text-gray-900 mb-4 tracking-tight leading-[1.1]"
           >
             Why choose Vilasta Academy.
           </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          <motion.p
+            initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
             className="text-gray-500 text-lg md:text-[20px] font-light max-w-xl mx-auto"
           >
             We provide the elite resources and frameworks needed to achieve your career goals in real estate.
           </motion.p>
         </div>
 
-        {/* Cards Grid */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full"
-        >
+        {/* Cards Grid — staggered */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <motion.div 
+              <motion.div
                 key={index}
-                variants={itemVariants}
+                initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.85, ease: EASE, delay: index * 0.08 }}
                 className="border border-gray-300 rounded-[32px] p-8 md:p-10 flex flex-col items-start transition-shadow duration-300 hover:shadow-sm bg-white"
               >
                 <div className="w-[52px] h-[52px] rounded-full bg-[#f2f7f8] border border-gray-200 flex items-center justify-center text-[#1e7380] mb-12">
                   <Icon size={22} strokeWidth={1.5} />
                 </div>
-                
                 <h3 className="text-[26px] font-medium text-[#111827] tracking-tight mb-3">
                   {feature.title}
                 </h3>
-                
                 <p className="text-gray-500 text-[15px] leading-relaxed max-w-[90%]">
                   {feature.description}
                 </p>
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
+
       </div>
     </section>
   );
