@@ -3,28 +3,28 @@ import React from "react";
 const teamMembers = [
   {
     id: 1,
-    name: "Michael Carter",
+    name: "Sanjay Sharma",
     title: "Founder & Lead Consultant",
-    description: "With over 20 years in real estate, Michael specializes in luxury homes and investments, helping clients make smart property decisions.",
+    description: "With over 20 years in real estate, Sanjay specializes in luxury homes and investments, helping clients make smart property decisions.",
     image: "https://framerusercontent.com/images/ySy6aS5uM73dYJiJehkEpy1uCow.png?scale-down-to=1024&width=1000&height=1429"
   },
   {
     id: 2,
-    name: "Sophia Martinez",
+    name: "Priya Kapoor",
     title: "Senior Property Advisor",
-    description: "Expert in residential sales, Sophia is known for personalized service and matching families with their dream homes.",
+    description: "Expert in residential sales, Priya is known for personalized service and matching families with their dream homes.",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 3,
-    name: "Daniel Wong",
+    name: "Rajesh Gupta",
     title: "Investment Specialist",
-    description: "Focused on high-return opportunities, Daniel provides insights into market trends and portfolio growth.",
+    description: "Focused on high-return opportunities, Rajesh provides insights into market trends and portfolio growth.",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 4,
-    name: "Emma Johnson",
+    name: "Anjali Mehta",
     title: "Client Relations Manager",
     description: "Ensures every client receives clear communication, seamless support, and a stress-free experience.",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"

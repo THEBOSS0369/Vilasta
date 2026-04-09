@@ -62,10 +62,10 @@ export default function AboutPage() {
           <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50 pb-12">
             
             <div className="flex flex-col gap-4 pt-8 pb-10 md:pt-0 md:pb-0 md:pr-8">
-              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">$150M+</h2>
+              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">₹1200 Cr+</h2>
               <h4 className="text-[18px] text-[#111827] font-medium">Properties sold</h4>
               <p className="text-gray-500 text-[15px] leading-relaxed font-light">
-                Over $150M in sales, helping clients find homes and investments with ease and confidence.
+                Over ₹1200 Crore in sales, helping clients find homes and investments with ease and confidence.
               </p>
             </div>
 
@@ -110,15 +110,18 @@ export default function AboutPage() {
           {/* Timeline Grid */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative w-full pt-4">
             
-            {/* Absolute horizontal line through all dots */}
-            <div className="hidden md:block absolute top-[111px] left-0 right-0 h-[2px] bg-gray-200" />
+            {/* Absolute horizontal line through all dots - Desktop */}
+            <div className="hidden md:block absolute top-[126px] left-0 right-0 h-[2px] bg-gray-200" />
             
+            {/* Absolute vertical line - Mobile */}
+            <div className="md:hidden absolute left-[19px] top-4 bottom-4 w-[2px] bg-gray-200" />
+
             {/* 2005 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2005</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">FOUNDED</span>
               
-              <div className="flex items-center mb-10 w-full">
+              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
                 <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
               </div>
 
@@ -128,11 +131,11 @@ export default function AboutPage() {
             </StaggerItem>
 
             {/* 2010 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2010</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">BUILDING REPUTATION</span>
               
-              <div className="flex items-center mb-10 w-full">
+              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
                 <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
               </div>
 
@@ -142,11 +145,11 @@ export default function AboutPage() {
             </StaggerItem>
 
             {/* 2015 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2015</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">EXPANDING HORIZONS</span>
               
-              <div className="flex items-center mb-10 w-full">
+              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
                 <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
               </div>
 
@@ -156,16 +159,16 @@ export default function AboutPage() {
             </StaggerItem>
 
             {/* 2025 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full">
+            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
               <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2025</h3>
               <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">LEADING TODAY</span>
               
-              <div className="flex items-center mb-10 w-full">
+              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
                 <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
               </div>
 
               <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                With $150M+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey.
+                With ₹1200 Cr+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey in India.
               </p>
             </StaggerItem>
 

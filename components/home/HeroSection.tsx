@@ -60,10 +60,10 @@ const CustomDropdown = ({ label, options, value, onChange }: { label: string, op
 
 export default function HeroSection() {
   const router = useRouter();
-  const [category, setCategory] = useState("Apartments");
-  const [type, setType] = useState("Sell");
+  const [category, setCategory] = useState("All");
+  const [type, setType] = useState("All");
   const [price, setPrice] = useState("All");
-  const [location, setLocation] = useState("Manhattan");
+  const [location, setLocation] = useState("All");
 
   const handleSearch = () => {
     const params = new URLSearchParams();
@@ -114,8 +114,8 @@ export default function HeroSection() {
           
           <CustomDropdown label="Category" value={category} onChange={setCategory} options={["All", "Apartments", "Houses", "Villas", "Condos"]} />
           <CustomDropdown label="Type" value={type} onChange={setType} options={["All", "Buy", "Rent"]} />
-          <CustomDropdown label="Price" value={price} onChange={setPrice} options={["All", "Under $5k", "$5k - $500k", "Over $500k"]} />
-          <CustomDropdown label="Location" value={location} onChange={setLocation} options={["All", "Staten Island", "Queens", "Manhattan", "Brooklyn", "The Bronx"]} />
+          <CustomDropdown label="Price" value={price} onChange={setPrice} options={["All", "Under 2 Cr", "2 Cr - 5 Cr", "5 Cr - 10 Cr", "Above 10 Cr"]} />
+          <CustomDropdown label="Location" value={location} onChange={setLocation} options={["All", "South Delhi", "North Delhi", "East Delhi", "West Delhi", "Gurgaon", "Noida"]} />
 
           {/* Search Button (Exactly equal width to dropdowns) */}
           <div className="flex-1 w-full flex flex-col justify-end">
