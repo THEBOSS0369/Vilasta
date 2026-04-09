@@ -116,19 +116,19 @@ export default function AboutIntroSection() {
 
         {/* Headline */}
         <FadeUp delay={0.1}>
-          <h2 className="text-3xl md:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1.3] md:leading-[1.12] tracking-tight mb-12 w-full mx-auto text-center md:flex md:flex-col md:items-center md:justify-center">
-            <span className="inline md:block md:whitespace-nowrap">
+          <h2 className="text-3xl md:text-[40px] lg:text-[50px] xl:text-[56px] leading-[1.3] md:leading-[1.15] tracking-tight mb-12 w-full mx-auto text-center flex flex-col items-center justify-center">
+            <span className="block">
               <span className="text-[#a1a1aa] font-medium">We are a team of passionate experts </span>
               <span className="text-[#111827] font-medium">creating </span>
             </span>
-            <span className="inline md:block md:whitespace-nowrap">
+            <span className="block">
               <span className="text-[#111827] font-medium">thoughtful, sustainable, and inspiring spaces. </span>
             </span>
-            <span className="inline md:block md:whitespace-nowrap">
+            <span className="block">
               <span className="text-[#111827] font-medium">from search to settlement, </span>
               <span className="text-[#a1a1aa] font-medium">we work with purpose </span>
             </span>
-            <span className="inline md:block md:whitespace-nowrap">
+            <span className="block">
               <span className="text-[#a1a1aa] font-medium">and precision to bring </span>
               <span className="text-[#111827] font-medium">your dream house to life.</span>
             </span>
