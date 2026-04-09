@@ -88,6 +88,7 @@ export default function HomeNavbar() {
                     <motion.div
                       layoutId="active-nav-pill"
                       className="absolute inset-0 bg-black rounded-full z-0"
+                      initial={false}
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}

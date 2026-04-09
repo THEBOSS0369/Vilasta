@@ -60,6 +60,7 @@ export default function AcademyNavbar() {
                     <motion.div
                       layoutId="active-nav-pill-academy"
                       className="absolute inset-0 bg-white rounded-full z-0 shadow-sm"
+                      initial={false}
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
