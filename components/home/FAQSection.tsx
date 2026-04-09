@@ -1,7 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function FadeUp({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+      transition={{ duration: 0.85, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const faqs = [
   {
@@ -43,21 +62,23 @@ export default function FAQSection() {
         
         {/* Header Block */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 items-start">
-          <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] tracking-tight leading-[1.1]">
-            Frequently Asked <br className="hidden md:block"/> Question
-          </h2>
-          <div className="flex items-start md:mt-4">
+          <FadeUp>
+            <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] tracking-tight leading-[1.1]">
+              Frequently Asked <br className="hidden md:block"/> Question
+            </h2>
+          </FadeUp>
+          <FadeUp delay={0.1} className="flex items-start md:mt-4">
             <p className="text-gray-500 text-[16px] leading-[1.6] max-w-[90%]">
               Absolutely. We work with trusted lenders to help you find the best financing options tailored to your needs. From property search, financing, negotiation, to final closing
             </p>
-          </div>
+          </FadeUp>
         </div>
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 w-full items-start">
           
-          {/* Left: FAQs */}
-          <div className="flex flex-col w-full mt-4">
+          {/* Left: FAQs — staggered */}
+          <FadeUp className="flex flex-col w-full mt-4">
             {faqs.map((faq, i) => {
               const isOpen = openIndex === i;
               return (
@@ -73,24 +94,35 @@ export default function FAQSection() {
                       {isOpen ? <ChevronUp size={22} /> : <ChevronDown size={22} />}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="mt-6 text-[15px] text-gray-500 leading-relaxed pr-8 animate-fade-in">
-                      {faq.v}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="answer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.4, ease: EASE }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-6 text-[15px] text-gray-500 leading-relaxed pr-8">
+                          {faq.v}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
-          </div>
+          </FadeUp>
 
           {/* Right: Image */}
-          <div className="w-full h-[500px] md:h-[600px] rounded-[32px] overflow-hidden">
+          <FadeUp delay={0.15} className="w-full h-[500px] md:h-[600px] rounded-[32px] overflow-hidden">
             <img 
               src="/Images/FAQ_Apartment.png" 
               alt="FAQ Apartment" 
               className="w-full h-full object-cover"
             />
-          </div>
+          </FadeUp>
 
         </div>
 

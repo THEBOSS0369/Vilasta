@@ -53,10 +53,10 @@ export default function AcademyAboutClient() {
           {/* Top Header Row */}
           <div className="flex flex-col md:flex-row justify-between items-start gap-6 md:gap-10 mb-20">
             <div className="flex-1 max-w-2xl">
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              <motion.div
+                initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                 className="flex items-center gap-2 mb-6"
               >
                 <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
@@ -66,10 +66,10 @@ export default function AcademyAboutClient() {
               </motion.div>
               
               <div className="overflow-hidden">
-                <motion.h1 
-                  initial={{ opacity: 0, y: 80 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                <motion.h1
+                  initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
                   className="text-[40px] sm:text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.05] tracking-tight"
                 >
                   Empowering the next <br className="hidden sm:block" />generation of leaders.
@@ -77,10 +77,10 @@ export default function AcademyAboutClient() {
               </div>
             </div>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            <motion.div
+              initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
               className="flex-1 max-w-md pt-0 md:pt-16"
             >
               <p className="text-gray-500 text-[18px] md:text-[20px] leading-relaxed mb-10 font-light">

@@ -7,7 +7,8 @@ import OurTeamSection from "@/components/about/OurTeamSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
-import { FadeIn, StaggerContainer, StaggerItem, ImageReveal } from "@/components/academy/CourseAnimations";
+import { FadeIn, ImageReveal } from "@/components/academy/CourseAnimations";
+import AboutStatsSection from "@/components/about/AboutStatsSection";
 
 export const metadata: Metadata = {
   title: "About Us | Vilasta Real Estate",
@@ -20,84 +21,65 @@ export default function AboutPage() {
     <main className="home-page">
       <HomeNavbar />
 
-      {/* Hero & Stats Unified Section */}
+      {/* ── Hero & Stats ── */}
       <section className="pt-30 md:pt-40 pb-24 bg-white">
-        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
-          
-          {/* Top Header Row */}
-          <StaggerItem className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
-            <div className="flex-1 max-w-2xl">
+        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+
+          {/* Top Header Row — left and right stagger independently */}
+          <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
+
+            {/* Left: label + heading */}
+            <FadeIn delay={0} className="flex-1 max-w-2xl">
               <div className="flex items-center gap-2 mb-6">
                 <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
+                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full" />
                 </div>
                 <span className="text-[14px] font-semibold text-[#111827] tracking-widest uppercase">ABOUT US</span>
               </div>
               <h1 className="text-5xl md:text-[64px] lg:text-[72px] font-medium text-[#111827] leading-[1.1] tracking-tight">
-                Building dreams, <br/>one home at a time
+                Building dreams, <br />one home at a time
               </h1>
-            </div>
-            
-            <div className="flex-1 max-w-md pt-2 md:pt-16">
+            </FadeIn>
+
+            {/* Right: subtext + CTA */}
+            <FadeIn delay={0.15} className="flex-1 max-w-md pt-2 md:pt-16">
               <p className="text-gray-600 text-[18px] md:text-[20px] leading-relaxed mb-8 font-light">
-                We're more than real estate agents — we're your trusted partners, helping you find the right property with confidence and ease.
+                We&apos;re more than real estate agents — we&apos;re your trusted partners, helping you find the right property with confidence and ease.
               </p>
-              <Link href="/contact" className="bg-[#111827] text-white px-8 py-3.5 rounded-full text-[15px] font-medium hover:bg-gray-800 transition-colors inline-block shadow-lg">
+              <Link
+                href="/contact"
+                className="bg-[#111827] text-white px-8 py-3.5 rounded-full text-[15px] font-medium hover:bg-gray-800 transition-colors inline-block shadow-lg"
+              >
                 Contact us
               </Link>
-            </div>
-          </StaggerItem>
+            </FadeIn>
+          </div>
 
           {/* Images Row */}
-          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
+          <FadeIn delay={0.25} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 h-[400px] md:h-[600px]">
             <ImageReveal className="col-span-1 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
               <img src="/Images/Hero.png" alt="Interior Details" className="w-full h-full object-cover" />
             </ImageReveal>
             <ImageReveal className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
               <img src="/Images/Apartments.png" alt="Modern House Exterior" className="w-full h-full object-cover" />
             </ImageReveal>
-          </StaggerItem>
+          </FadeIn>
 
-          {/* Stats Row */}
-          <StaggerItem className="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-400/50 pb-12">
-            
-            <div className="flex flex-col gap-4 pt-8 pb-10 md:pt-0 md:pb-0 md:pr-8">
-              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">₹1200 Cr+</h2>
-              <h4 className="text-[18px] text-[#111827] font-medium">Properties sold</h4>
-              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
-                Over ₹1200 Crore in sales, helping clients find homes and investments with ease and confidence.
-              </p>
-            </div>
+          {/* Stats Row — count-up animation triggered on scroll */}
+          <AboutStatsSection />
 
-            <div className="flex flex-col gap-4 pt-10 pb-10 md:pt-0 md:pb-0 md:px-12">
-              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">500+</h2>
-              <h4 className="text-[18px] text-[#111827] font-medium">Happy clients</h4>
-              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
-                More than 500 satisfied clients trust us to make their real estate journey smooth and successful.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-4 pt-10 md:pt-0 md:pl-12">
-              <h2 className="text-5xl md:text-[64px] font-medium text-[#111827] leading-none">20+</h2>
-              <h4 className="text-[18px] text-[#111827] font-medium">Years of expertise</h4>
-              <p className="text-gray-500 text-[15px] leading-relaxed font-light">
-                Over 20 years of experience guiding clients with market insight and professional advice.
-              </p>
-            </div>
-
-          </StaggerItem>
-
-        </StaggerContainer>
+        </div>
       </section>
-      {/* Our History Section */}
+
+      {/* ── Our History ── */}
       <section className="py-24 bg-[#FAF9F6]">
-        <StaggerContainer className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
-          
+        <div className="max-w-[1600px] w-full mx-auto px-6 lg:px-12">
+
           {/* Header */}
-          <StaggerItem className="flex flex-col items-center text-center mb-24">
+          <FadeIn delay={0} className="flex flex-col items-center text-center mb-24">
             <div className="flex items-center gap-2 mb-6">
               <div className="w-4 h-4 rounded-full border-[2px] border-gray-400 flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
+                <div className="w-1.5 h-1.5 bg-gray-500 rounded-full" />
               </div>
               <span className="text-[14px] font-semibold text-[#111827] tracking-widest uppercase">OUR HISTORY</span>
             </div>
@@ -105,87 +87,41 @@ export default function AboutPage() {
             <p className="text-gray-500 text-[18px] md:text-[20px] max-w-3xl leading-relaxed font-light">
               From a small vision to a trusted real estate partner, our journey has been defined by dedication, growth, and client success.
             </p>
-          </StaggerItem>
+          </FadeIn>
 
-          {/* Timeline Grid */}
+          {/* Timeline Grid — each milestone staggered */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative w-full pt-4">
-            
-            {/* Absolute horizontal line through all dots - Desktop */}
+
+            {/* Absolute horizontal line — Desktop */}
             <div className="hidden md:block absolute top-[126px] left-0 right-0 h-[2px] bg-gray-200" />
-            
-            {/* Absolute vertical line - Mobile */}
+            {/* Absolute vertical line — Mobile */}
             <div className="md:hidden absolute left-[19px] top-4 bottom-4 w-[2px] bg-gray-200" />
 
-            {/* 2005 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2005</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">FOUNDED</span>
-              
-              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Started with a simple mission: to make real estate transparent, accessible, and client-focused.
-              </p>
-            </StaggerItem>
-
-            {/* 2010 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2010</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">BUILDING REPUTATION</span>
-              
-              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Earned trust through successful transactions and expanded services in residential and commercial real estate.
-              </p>
-            </StaggerItem>
-
-            {/* 2015 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2015</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">EXPANDING HORIZONS</span>
-              
-              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                Reached 250+ closed deals and introduced specialized support for investors and luxury buyers.
-              </p>
-            </StaggerItem>
-
-            {/* 2025 */}
-            <StaggerItem className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
-              <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">2025</h3>
-              <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">LEADING TODAY</span>
-              
-              <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
-                <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
-              </div>
-
-              <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">
-                With ₹1200 Cr+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey in India.
-              </p>
-            </StaggerItem>
+            {[
+              { year: "2005", label: "FOUNDED", text: "Started with a simple mission: to make real estate transparent, accessible, and client-focused." },
+              { year: "2010", label: "BUILDING REPUTATION", text: "Earned trust through successful transactions and expanded services in residential and commercial real estate." },
+              { year: "2015", label: "EXPANDING HORIZONS", text: "Reached 250+ closed deals and introduced specialized support for investors and luxury buyers." },
+              { year: "2025", label: "LEADING TODAY", text: "With ₹1200 Cr+ in sales and 500+ clients served, we stand as a trusted partner in every real estate journey in India." },
+            ].map((item, i) => (
+              <FadeIn key={item.year} delay={i * 0.12} className="flex flex-col relative z-10 w-full pl-14 md:pl-0">
+                <h3 className="text-4xl font-medium text-[#111827] mb-2 leading-none">{item.year}</h3>
+                <span className="text-[13px] font-semibold text-gray-500 uppercase tracking-widest mb-10">{item.label}</span>
+                <div className="flex items-center absolute left-[12px] top-2 md:relative md:left-0 md:top-auto md:mb-10 w-full">
+                  <div className="w-4 h-4 rounded-full bg-[#F59E0B] border-[3px] border-[#FAF9F6] outline outline-[2px] outline-[#F59E0B]/30 relative z-10 shrink-0 shadow-sm" />
+                </div>
+                <p className="text-gray-500 text-[16px] leading-[1.6] md:pr-4 font-light">{item.text}</p>
+              </FadeIn>
+            ))}
 
           </div>
-        </StaggerContainer>
+        </div>
       </section>
 
-      {/* Values */}
       {/* Our Process Section */}
-      <FadeIn delay={0.1}>
-        <OurProcessSection />
-      </FadeIn>
+      <OurProcessSection />
 
       {/* Our Team Section */}
-      <FadeIn delay={0.1}>
-        <OurTeamSection />
-      </FadeIn>
+      <OurTeamSection />
 
       <FadeIn delay={0.1}>
         <TestimonialsSection />

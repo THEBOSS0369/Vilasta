@@ -42,11 +42,11 @@ export default function AcademyTeamSection() {
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-20">
           <div className="flex-1 max-w-2xl">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            <motion.div
+              initial={{ opacity: 0, y: 36, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-center gap-2 mb-6"
             >
               <div className="w-4 h-4 rounded-full border-[2px] border-[#1e7380] flex items-center justify-center">
