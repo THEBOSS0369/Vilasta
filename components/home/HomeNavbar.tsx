@@ -78,7 +78,7 @@ export default function HomeNavbar() {
           </Link>
 
           {/* Desktop Nav (Perfect Nestora Style White Pill) */}
-          <ul className="hidden md:flex items-center bg-white rounded-full shadow-sm overflow-hidden p-1.5">
+          <ul className="hidden lg:flex items-center bg-white rounded-full shadow-sm overflow-hidden p-1.5">
             {navLinks.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
               
@@ -107,7 +107,7 @@ export default function HomeNavbar() {
           </ul>
 
           {/* Contact & CTA */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             <a href="/contact" className="flex items-center gap-2 group text-gray-900 hover:text-black">
               <Phone size={17} strokeWidth={2.5} className="text-gray-800 group-hover:text-black" />
               <span className="text-[15px] font-medium border-b hover:border-b-[1.5px] border-gray-900 group-hover:border-black pb-[0.5px]">
@@ -124,7 +124,7 @@ export default function HomeNavbar() {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden p-2 rounded-lg transition-colors"
+            className="lg:hidden p-2 rounded-lg transition-colors"
             style={{ color: "var(--home-text)" }}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
@@ -142,7 +142,7 @@ export default function HomeNavbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden flex justify-end"
+            className="fixed inset-0 z-40 lg:hidden flex justify-end"
             onClick={() => setMobileOpen(false)}
           >
             <motion.div 
