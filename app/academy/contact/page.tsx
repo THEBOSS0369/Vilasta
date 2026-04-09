@@ -1,14 +1,48 @@
+"use client";
+
+import { useState } from "react";
 import type { Metadata } from "next";
 import AcademyFAQ from "@/components/academy/AcademyFAQ";
 import AcademyCTA from "@/components/academy/AcademyCTA";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/academy/CourseAnimations";
+import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Contact Admissions | Vilasta Academy",
-  description: "Get in touch with the Vilasta Academy admissions team to learn more about our real estate courses.",
-};
+const APPS_SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_URL || "";
 
 export default function AcademyContactPage() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim()) { setErrorMsg("Name is required."); setStatus("error"); return; }
+    if (!form.phone.trim()) { setErrorMsg("Phone number is required."); setStatus("error"); return; }
+
+    setStatus("loading");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ ...form, formType: "academy" }),
+      });
+
+      if (!res.ok) throw new Error("Submission failed.");
+      const data = await res.json();
+      if (data.result === "success") {
+        setStatus("success");
+        setForm({ name: "", email: "", phone: "", message: "" });
+      } else {
+        throw new Error(data.message || "Something went wrong.");
+      }
+    } catch (err: any) {
+      setErrorMsg(err.message || "An unexpected error occurred. Please try again.");
+      setStatus("error");
+    }
+  };
+
   return (
     <div className="bg-white min-h-screen flex flex-col">
       <section className="flex-1 pt-32 lg:pt-40 pb-32">
@@ -73,55 +107,106 @@ export default function AcademyContactPage() {
 
             {/* Right Form Block */}
             <FadeIn delay={0.2} className="w-full lg:w-[45%] xl:w-[40%] mt-8 lg:mt-0">
-              <form>
-                <StaggerContainer className="flex flex-col gap-8">
-                  
-                  <StaggerItem className="flex flex-col gap-3">
-                    <label className="text-[15px] text-[#111827] font-light tracking-wide">Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="Your name*" 
-                      className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
-                    />
-                  </StaggerItem>
 
-                  <StaggerItem className="flex flex-col gap-3">
-                    <label className="text-[15px] text-[#111827] font-light tracking-wide">Email</label>
-                    <input 
-                      type="email" 
-                      placeholder="Your email*" 
-                      className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
-                    />
-                  </StaggerItem>
+              {/* Success State */}
+              {status === "success" ? (
+                <div className="flex flex-col items-start gap-5 py-16">
+                  <div className="w-16 h-16 rounded-full bg-teal-50 flex items-center justify-center">
+                    <CheckCircle size={32} className="text-[#1e7380]" />
+                  </div>
+                  <h2 className="text-[32px] font-medium text-[#111827] leading-tight">Inquiry Sent!</h2>
+                  <p className="text-[17px] text-gray-500 font-light leading-relaxed max-w-sm">
+                    Thank you for reaching out. Our admissions team will get back to you within 24 hours.
+                  </p>
+                  <button
+                    onClick={() => setStatus("idle")}
+                    className="mt-4 text-[15px] text-[#1e7380] font-medium underline underline-offset-4 hover:opacity-70 transition-opacity"
+                  >
+                    Send another inquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit}>
+                  <StaggerContainer className="flex flex-col gap-8">
+                    
+                    <StaggerItem className="flex flex-col gap-3">
+                      <label className="text-[15px] text-[#111827] font-light tracking-wide">
+                        Name <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        id="academy-contact-name"
+                        type="text" 
+                        placeholder="Your name" 
+                        value={form.name}
+                        onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                        className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
+                      />
+                    </StaggerItem>
 
-                  <StaggerItem className="flex flex-col gap-3">
-                    <label className="text-[15px] text-[#111827] font-light tracking-wide">Phone</label>
-                    <input 
-                      type="tel" 
-                      placeholder="Your phone*" 
-                      className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
-                    />
-                  </StaggerItem>
+                    <StaggerItem className="flex flex-col gap-3">
+                      <label className="text-[15px] text-[#111827] font-light tracking-wide">Email</label>
+                      <input 
+                        id="academy-contact-email"
+                        type="email" 
+                        placeholder="Your email (optional)" 
+                        value={form.email}
+                        onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                        className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
+                      />
+                    </StaggerItem>
 
-                  <StaggerItem className="flex flex-col gap-3">
-                    <label className="text-[15px] text-[#111827] font-light tracking-wide">Message</label>
-                    <textarea 
-                      rows={6}
-                      placeholder="How can our admissions team help you?" 
-                      className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all resize-none font-light placeholder:text-gray-400"
-                    ></textarea>
-                  </StaggerItem>
+                    <StaggerItem className="flex flex-col gap-3">
+                      <label className="text-[15px] text-[#111827] font-light tracking-wide">
+                        Phone <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        id="academy-contact-phone"
+                        type="tel" 
+                        placeholder="Your phone number" 
+                        value={form.phone}
+                        onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+                        className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all font-light placeholder:text-gray-400"
+                      />
+                    </StaggerItem>
 
-                  <StaggerItem>
-                    <button 
-                      type="submit" 
-                      className="mt-2 w-full sm:w-[240px] bg-[#1e7380] text-white px-8 py-4.5 rounded-full text-[16px] font-medium hover:bg-[#165a64] transition-colors self-start"
-                    >
-                      Submit Inquiry
-                    </button>
-                  </StaggerItem>
-                </StaggerContainer>
-              </form>
+                    <StaggerItem className="flex flex-col gap-3">
+                      <label className="text-[15px] text-[#111827] font-light tracking-wide">Message</label>
+                      <textarea 
+                        id="academy-contact-message"
+                        rows={6}
+                        placeholder="How can our admissions team help you? (optional)" 
+                        value={form.message}
+                        onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+                        className="w-full bg-[#f4f4f4] border border-transparent rounded-[12px] px-5 py-4 text-[16px] text-[#111827] outline-none focus:bg-white focus:border-gray-300 transition-all resize-none font-light placeholder:text-gray-400"
+                      ></textarea>
+                    </StaggerItem>
+
+                    {/* Error message */}
+                    {status === "error" && (
+                      <div className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-[12px] px-4 py-3">
+                        <XCircle size={18} className="text-red-500 shrink-0" />
+                        <p className="text-[14px] text-red-600 font-light">{errorMsg}</p>
+                      </div>
+                    )}
+
+                    <StaggerItem>
+                      <button 
+                        id="academy-contact-submit"
+                        type="submit"
+                        disabled={status === "loading"}
+                        className="mt-2 w-full sm:w-[240px] bg-[#1e7380] text-white px-8 py-4 rounded-full text-[16px] font-medium hover:bg-[#165a64] transition-colors self-start disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      >
+                        {status === "loading" ? (
+                          <>
+                            <Loader2 size={18} className="animate-spin" />
+                            Sending...
+                          </>
+                        ) : "Submit Inquiry"}
+                      </button>
+                    </StaggerItem>
+                  </StaggerContainer>
+                </form>
+              )}
             </FadeIn>
 
           </div>
@@ -131,7 +216,6 @@ export default function AcademyContactPage() {
 
       <AcademyFAQ />
       <AcademyCTA />
-      
     </div>
   );
 }
