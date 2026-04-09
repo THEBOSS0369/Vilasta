@@ -61,7 +61,7 @@ export default function AboutPage() {
               <img src="/Images/Hero.png" alt="Interior Details" className="w-full h-full object-cover" />
             </ImageReveal>
             <ImageReveal className="col-span-1 md:col-span-2 rounded-[32px] overflow-hidden w-full h-full shadow-sm">
-              <img src="/Images/Apartments.png" alt="Modern House Exterior" className="w-full h-full object-cover" />
+              <img src="/Images/Apartments.webp" alt="Modern House Exterior" className="w-full h-full object-cover" />
             </ImageReveal>
           </FadeIn>
 

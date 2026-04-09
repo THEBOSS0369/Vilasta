@@ -62,7 +62,7 @@ export default function HomeFooter() {
         {/* Large Image */}
         <div className="w-full h-[250px] md:h-[400px] mb-8">
           <img 
-            src="/Images/Footer_Apartment.png" 
+            src="/Images/Footer_Apartment.webp" 
             alt="Vilasta Footer Architecture" 
             className="w-full h-full object-cover object-top"
           />

@@ -43,7 +43,7 @@ export default function CTASection() {
           transition={{ duration: 1.0, ease: EASE, delay: 0 }}
         >
           <img
-            src="/Images/Contact_Apartment.png"
+            src="/Images/Contact_Apartment.webp"
             alt="Ready to find your dream home"
             className="absolute inset-0 w-full h-full object-cover"
           />

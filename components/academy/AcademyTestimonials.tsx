@@ -61,7 +61,7 @@ export default function AcademyTestimonials() {
             className="relative w-full h-[400px] lg:h-full rounded-[32px] overflow-hidden shadow-sm"
           >
             <Image
-              src="/images/Academy_Student_1.png"
+              src="/images/Academy_Student_1.webp"
               alt="Happy student"
               fill
               className="object-cover"
@@ -111,7 +111,7 @@ export default function AcademyTestimonials() {
             className="relative w-full h-[400px] lg:h-full rounded-[32px] overflow-hidden shadow-sm"
           >
             <Image
-              src="/images/Academy_Student_2.png"
+              src="/images/Academy_Student_2.webp"
               alt="Happy student"
               fill
               className="object-cover"
