@@ -23,7 +23,7 @@ export default function AcademyVideoSection() {
         >
           {/* Background Image/Placeholder for Video */}
           <img 
-            src="/images/Academy_Hero_3.webp" 
+            src="/Images/Academy_Hero_3.webp" 
             alt="Academy Masterclass Preview" 
             className="absolute inset-0 w-full h-full object-cover"
           />

@@ -123,7 +123,7 @@ export default function HeroSection() {
 
       {/* Background Image */}
       <motion.img
-        src="/images/Hero_2.webp"
+        src="/Images/Hero_2.webp"
         alt="Modern luxury homes"
         initial={{ opacity: 0, scale: 1.04 }}
         animate={{ opacity: 1, scale: 1 }}
