@@ -39,7 +39,7 @@ export default function AcademyMission() {
             className="absolute top-0 left-0 w-[85%] h-[85%] rounded-[24px] overflow-hidden shadow-lg origin-bottom-left"
           >
             <Image
-              src="/images/Learning_Hero_1.webp"
+              src="/Images/Learning_Hero_1.webp"
               alt="Real estate training session"
               fill
               className="object-cover"
@@ -55,7 +55,7 @@ export default function AcademyMission() {
             className="absolute bottom-0 right-0 w-[65%] h-[45%] rounded-[24px] overflow-hidden z-10 shadow-2xl origin-top-right"
           >
             <Image
-              src="/images/Learning_Hero_2.webp"
+              src="/Images/Learning_Hero_2.webp"
               alt="Team discussion"
               fill
               className="object-cover"
